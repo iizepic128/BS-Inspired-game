@@ -572,7 +572,12 @@
       if (revision !== routeRevision) updateStaticMesh();
       const eye = [world.player.x, world.player.y, 1.62 + Math.sin(world.player.walkBob) * 0.025];
       const direction = [Math.cos(world.player.angle), Math.sin(world.player.angle)];
-      const target = [eye[0] + direction[0], eye[1] + direction[1], eye[2] - 0.12];
+      const horizontalLook = Math.cos(world.player.pitch);
+      const target = [
+        eye[0] + direction[0] * horizontalLook,
+        eye[1] + direction[1] * horizontalLook,
+        eye[2] + Math.sin(world.player.pitch)
+      ];
       const viewMatrix = lookAt(eye, target, [0, 0, 1]);
       const projectionMatrix = perspective(Math.PI / 2.4, canvas.width / canvas.height, 0.08, 90);
       gl.uniformMatrix4fv(uniforms.projection, false, projectionMatrix);

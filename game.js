@@ -8,6 +8,11 @@
   const mapCtx = mapCanvas.getContext("2d");
   const W = 30;
   const H = 20;
+  const MAX_LOOK_PITCH = Math.PI / 3;
+  const INITIAL_LOOK_PITCH = -0.12;
+  const KEY_LOOK_SPEED = 1.45;
+  const MOUSE_LOOK_SENSITIVITY = 0.0024;
+  const DRAG_LOOK_SENSITIVITY = 0.003;
   const grid = Array.from({ length: H }, () => Array(W).fill("#"));
   const keyState = new Set();
   const rayStep = 2;
@@ -98,7 +103,7 @@
     lastTime: 0
   };
 
-  const player = { x: 3.6, y: 15.2, angle: 0, walkBob: 0, damageFlash: 0 };
+  const player = { x: 3.6, y: 15.2, angle: 0, pitch: INITIAL_LOOK_PITCH, walkBob: 0, damageFlash: 0 };
 
   const anchor = { id: "west", x: 16.4, y: 8.45, name: "West Vine Anchor", type: "anchor" };
   const farAnchor = { id: "east", x: 17.45, y: 8.45, name: "East Vine Anchor", type: "anchor" };
@@ -165,6 +170,11 @@
     while (value > Math.PI) value -= Math.PI * 2;
     while (value < -Math.PI) value += Math.PI * 2;
     return value;
+  }
+
+  function adjustLook(screenDeltaX, screenDeltaY) {
+    player.angle = normalizeAngle(player.angle - screenDeltaX);
+    player.pitch = Math.max(-MAX_LOOK_PITCH, Math.min(MAX_LOOK_PITCH, player.pitch - screenDeltaY));
   }
 
   function lineClear(x1, y1, x2, y2) {
@@ -1018,9 +1028,11 @@
   function update(dt) {
     if (!state.started || state.finished || !ui.choice.hidden) return;
     state.elapsed += dt;
-    const turnSpeed = 1.85 * dt;
-    if (keyState.has("ArrowLeft")) player.angle -= turnSpeed;
-    if (keyState.has("ArrowRight")) player.angle += turnSpeed;
+    const turnSpeed = KEY_LOOK_SPEED * dt;
+    if (keyState.has("ArrowLeft")) adjustLook(-turnSpeed, 0);
+    if (keyState.has("ArrowRight")) adjustLook(turnSpeed, 0);
+    if (keyState.has("ArrowUp")) adjustLook(0, -turnSpeed);
+    if (keyState.has("ArrowDown")) adjustLook(0, turnSpeed);
 
     let forward = 0;
     let strafe = 0;
@@ -1037,8 +1049,10 @@
       strafe /= length;
       const dirX = Math.cos(player.angle);
       const dirY = Math.sin(player.angle);
-      const dx = (dirX * forward - dirY * strafe) * speed;
-      const dy = (dirY * forward + dirX * strafe) * speed;
+      const rightX = Math.sin(player.angle);
+      const rightY = -Math.cos(player.angle);
+      const dx = (dirX * forward + rightX * strafe) * speed;
+      const dy = (dirY * forward + rightY * strafe) * speed;
       moveEntity(player, dx, dy, 0.2);
       player.walkBob += dt * (sprint ? 13 : 8);
     }
@@ -1103,6 +1117,7 @@
     player.x = 3.6;
     player.y = 15.2;
     player.angle = 0;
+    player.pitch = INITIAL_LOOK_PITCH;
     player.damageFlash = 0;
     warden.x = 19.4;
     warden.y = 14.45;
@@ -1138,18 +1153,20 @@
   document.addEventListener("keyup", event => keyState.delete(event.code));
   document.addEventListener("mousemove", event => {
     if (document.pointerLockElement === worldCanvas && state.started && !state.finished && ui.choice.hidden) {
-      player.angle += event.movementX * 0.0024;
+      adjustLook(event.movementX * MOUSE_LOOK_SENSITIVITY, event.movementY * MOUSE_LOOK_SENSITIVITY);
     }
   });
   worldCanvas.addEventListener("pointerdown", event => {
     if (!state.started || state.finished || !ui.choice.hidden || document.pointerLockElement === worldCanvas) return;
-    dragLook = { id: event.pointerId, x: event.clientX };
+    dragLook = { id: event.pointerId, x: event.clientX, y: event.clientY };
   });
   document.addEventListener("pointermove", event => {
     if (!dragLook || dragLook.id !== event.pointerId || !state.started || state.finished || !ui.choice.hidden) return;
     const delta = event.clientX - dragLook.x;
+    const verticalDelta = event.clientY - dragLook.y;
     dragLook.x = event.clientX;
-    player.angle += delta * 0.006;
+    dragLook.y = event.clientY;
+    adjustLook(delta * DRAG_LOOK_SENSITIVITY, verticalDelta * DRAG_LOOK_SENSITIVITY);
   });
   document.addEventListener("pointerup", event => {
     if (dragLook && dragLook.id === event.pointerId) dragLook = null;

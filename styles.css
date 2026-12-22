@@ -29,7 +29,7 @@ body {
 button { font: inherit; }
 
 .game-shell {
-  width: min(1200px, 100%);
+  width: min(1200px, 100%, calc(177.778vh - 224px));
   border: 1px solid rgba(205, 225, 197, .15);
   background: #101714;
   box-shadow: 0 28px 90px rgba(0, 0, 0, .48);
