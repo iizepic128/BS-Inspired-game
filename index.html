@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a16">
+  <title>Second Growth — Calyx</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="renderer3d.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">SG</span><span>SECOND GROWTH</span></div>
+      <div class="location"><span class="live-dot"></span> CALYX · OUTER CANOPY</div>
+      <button id="sound-toggle" class="quiet-button" type="button" aria-label="Toggle ambient sound">SOUND OFF</button>
+    </header>
+
+    <section class="viewport" aria-label="Playable first-person game">
+      <canvas id="world3d" width="960" height="540" aria-label="True 3D first-person jungle game. Use keyboard and mouse to move."></canvas>
+      <canvas id="view" width="960" height="540" aria-label="First-person jungle game. Use keyboard and mouse to move."></canvas>
+      <div class="vignette" aria-hidden="true"></div>
+      <div id="reticle" class="reticle" aria-hidden="true"><i></i><i></i></div>
+
+      <div class="hud-top">
+        <section class="mission-card">
+          <div class="eyebrow">CURRENT OBJECTIVE</div>
+          <div id="objective">Reach the Rain Mast</div>
+          <div id="objective-detail">The upper span is cut. Water rises through the lower rootworks.</div>
+        </section>
+        <canvas id="minimap" width="170" height="118" aria-label="Local route map"></canvas>
+      </div>
+
+      <div class="hud-bottom">
+        <div class="vitals">
+          <div class="vital-label"><span>CONDITION</span><b id="health-value">100</b></div>
+          <div class="bar"><span id="health-bar"></span></div>
+          <div class="vital-label tool-label"><span>GRAFTING FORK</span><b id="fork-status">GRAFT READY</b></div>
+          <div id="function-mode" class="function-mode">ONLY FUNCTION · GRAFT</div>
+        </div>
+        <div id="interaction" class="interaction" aria-live="polite"></div>
+        <div class="coordinates"><span id="route-state">ROUTES: UNCHARTED</span><span id="clock">MONSOON · 06:18</span></div>
+      </div>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+      <section id="start-screen" class="screen-card">
+        <div class="eyebrow">A FIRST-PERSON IMMERSIVE-SIM PROTOTYPE</div>
+        <h1>SECOND<br><em>GROWTH</em></h1>
+        <p class="screen-location">CALYX · THE OUTER CANOPY</p>
+        <p class="screen-copy">Mara's plane is down in the outer canopy. The Rain Mast still signals through the storm. Her grafting fork is calibrated for Graft—and the route ahead has come apart.</p>
+        <div class="control-grid">
+          <span><kbd>W / S</kbd> Forward / back</span>
+          <span><kbd>A / D</kbd> Strafe</span>
+          <span><kbd>ARROWS / DRAG</kbd> Look</span>
+          <span><kbd>E</kbd> Graft / interact</span>
+          <span><kbd>SHIFT</kbd> Sprint</span>
+          <span><kbd>ESC</kbd> Release cursor</span>
+        </div>
+        <button id="start-button" class="primary-button" type="button">ENTER THE CANOPY <span>→</span></button>
+        <p class="fine-print">Real-time 3D · Runs in your browser with WebGL</p>
+      </section>
+
+      <section id="choice-screen" class="screen-card compact-card" hidden>
+        <div class="eyebrow">RAIN MAST CONTROL</div>
+        <h2>What should the beacon carry?</h2>
+        <p>The storm-warning network can protect the outer wards, or the mast can broadcast the residents' unapproved escape route.</p>
+        <div class="choice-list">
+          <button class="choice-button" data-ending="warning" type="button"><kbd>1</kbd><span><b>Restore storm warnings</b><small>Keep the outer wards informed; the Turning schedule stays on the civic network.</small></span></button>
+          <button class="choice-button" data-ending="escape" type="button"><kbd>2</kbd><span><b>Broadcast the hidden route</b><small>Give residents a way out; the official warning network goes dark.</small></span></button>
+        </div>
+        <p class="fine-print">Choose with 1 / 2, or click an option.</p>
+      </section>
+
+      <section id="ending-screen" class="screen-card compact-card" hidden>
+        <div class="eyebrow">THE FIRST TURNING</div>
+        <h2 id="ending-title">The canopy remembers.</h2>
+        <p id="ending-copy"></p>
+        <button id="restart-button" class="primary-button" type="button">PLAY AGAIN <span>↻</span></button>
+      </section>
+    </section>
+
+    <footer class="footer">
+      <span>Rain on resin. Roots underfoot.</span>
+      <span>WASD MOVE · E GRAFT/INTERACT · SHIFT SPRINT</span>
+    </footer>
+  </main>
+</body>
+</html>
