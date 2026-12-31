@@ -10,7 +10,7 @@ export function lookTarget(world, player, reach = REACH) {
   const hit = physics.castRay(new RAPIER.Ray(origin, dir), reach, true, undefined, undefined, player.collider, undefined,
     collider => {
       const e = world.entityForCollider(collider);
-      return !!e && !(e.piece.tags ?? []).includes("invisible");
+      return !!e && !e.hidden && !(e.piece.tags ?? []).includes("invisible");
     });
   if (!hit) return null;
   return { entity: world.entityForCollider(hit.collider), point: add(origin, scale(dir, hit.timeOfImpact)) };

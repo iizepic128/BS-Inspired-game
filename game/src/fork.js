@@ -25,7 +25,7 @@ const ANCHOR = "anchor";
 
 const labelOf = entity => entity.piece.name ?? entity.piece.id;
 const tagsOf = entity => entity.piece.tags ?? [];
-const graftable = entity => !!entity && !!entity.body && !tagsOf(entity).includes("invisible") && !tagsOf(entity).includes("nograft");
+const graftable = entity => !!entity && !!entity.body && !entity.hidden && !tagsOf(entity).includes("invisible") && !tagsOf(entity).includes("nograft");
 
 export class GraftingFork {
   constructor(world, player, run) {
@@ -91,6 +91,7 @@ export class GraftingFork {
     const result = this.world.sever(target.entity, target.point);
     if (!result.ok) return `Nothing on the ${labelOf(target.entity).toLowerCase()} to cut.`;
     this.run.spend("prune");
+    if (target.entity.piece.storyFlag) this.run.flags[target.entity.piece.storyFlag] = true;
     this.events.push({ type: "pruned", entity: target.entity, points: result.cuts, kind: result.kind });
     if (result.kind === "span") return "The shears bite through. Both halves recoil and swing back to their posts. The scar stays.";
     if (result.kind === "growth") return "You cut the growth away. It withers. The scar stays.";
@@ -156,6 +157,7 @@ export class GraftingFork {
     this.run.spend("graft");
     span.graftedTo = target.piece.id;
     span.graftLanding = landing;
+    if (span.piece.storyFlag) this.run.flags[span.piece.storyFlag] = true;
     this.seated = null;
     this.events.push({ type: "fused", a: span, b: target, points: [root, landing] });
     return tagsOf(span).includes(LIVING)

@@ -5,6 +5,8 @@ import { GameWorld } from "../src/world.js";
 import { Player } from "../src/player.js";
 import { opening } from "../src/levels/opening.js";
 import { center } from "../src/levels/center.js";
+import { wetCrown } from "../src/levels/wet-crown.js";
+import { fallenPetal } from "../src/levels/fallen-petal.js";
 import { GraftingFork } from "../src/fork.js";
 import { Run } from "../src/run.js";
 import { interact } from "../src/interact.js";
@@ -546,6 +548,87 @@ check("calyx center: fuse the crates into a staircase, climb in, read the ledger
   lookAt(g.player, 0, 0.8, -1.8);
   const msg = press();
   expect(g.run.state.ending === "window", `ledgers: ${msg}`);
+});
+
+check("wet crown: learn Divert; the spring feeds the shelter line or the trough, never both", () => {
+  const g = fresh(wetCrown.entries.center, wetCrown);
+  run(g, 0.5);
+  const press = () => interact(g.world, g.player, g.fork, g.run);
+  lookAt(g.player, 1.6, 0.25, -0.6);
+  const kit = press();
+  expect(g.run.knows.divert, `kit: ${kit}`);
+  g.run.resin = 6;
+  climbTo(g, 0, -26.2, 9);
+  lookAt(g.player, 0, 0.3, -28);
+  const sampled = press();
+  expect(g.run.sample, `sample: ${sampled}`);
+  climbTo(g, -4.0, -30.0, 3);
+  lookAt(g.player, -4.6, 0.1, -31.5);
+  const fed = press();
+  expect(g.run.flags["wet-crown.shelter"] && g.run.resin === 4, `shelter: ${fed}, resin ${g.run.resin}`);
+  g.run.sample = { from: "wc-spring", name: "Spring" };
+  const both = g.run.use(ent(g, "wc-trough-bed"));
+  expect(!g.run.flags["wet-crown.trough"] && /both/i.test(both), `trough after shelter: ${both}`);
+});
+
+check("wet crown: grove path, records and winch combine into the monsoon outcome", () => {
+  const g = fresh({ pos: [3.5, 0.05, -31.6], yaw: 0 }, wetCrown);
+  run(g, 0.5);
+  g.run.resin = 6;
+  g.run.knows.prune = true;
+  lookAt(g.player, 3.5, 0.1, -33.15); g.fork.tap();
+  lookAt(g.player, 5.0, 0.8, -39.4);
+  const graft = g.fork.tap();
+  expect(g.run.flags["wet-crown.grove"], `grove: ${graft}`);
+  g.run.use(ent(g, "wc-records"));
+  run(g, 0.1);
+  climbTo(g, 5.2, -26.2, 3);
+  lookAt(g.player, 5.2, 2.6, -24.6);
+  const cut = g.fork.prune();
+  expect(g.run.flags["wet-crown.winch"], `winch: ${cut}`);
+  g.run.use(ent(g, "wc-eaves"));
+  const waited = g.run.events.find(e => e.type === "waited");
+  expect(waited && waited.lines.length === 3, `outcome: ${JSON.stringify(waited?.lines)}`);
+});
+
+check("wet crown: residents answer to the strand Mara came by", () => {
+  const g = fresh(wetCrown.entries.center, wetCrown);
+  run(g, 0.5);
+  climbTo(g, -4.25, -1.5, 3);
+  climbTo(g, -7, -1.5, 2);
+  climbTo(g, -7, -8, 4);
+  run(g, 0.2, () => { g.run.noteStrand(g.player.position); return {}; });
+  expect(g.run.strand["wet-crown"] === "root", `strand: ${g.run.strand["wet-crown"]}`);
+  const line = g.run.use(ent(g, "wc-ines"));
+  expect(/root way/i.test(line), line);
+});
+
+check("fallen petal: the ghost span takes only on the anchor Trace reveals", () => {
+  const g = fresh(fallenPetal.entries.center, fallenPetal);
+  run(g, 0.5);
+  g.run.resin = 6;
+  lookAt(g.player, -1.6, 0.6, -0.4);
+  const learned = interact(g.world, g.player, g.fork, g.run);
+  expect(g.run.knows.trace, `stump: ${learned}`);
+  climbTo(g, -4.25, -1.5, 3);
+  climbTo(g, -7, -1.5, 2);
+  climbTo(g, -7, -9.4, 5);
+  lookAt(g.player, -7, 0.1, -10.15); g.fork.tap();
+  expect(g.fork.seated?.entity === ent(g, "fp-ghost-span"), "didn't seat on the ghost span");
+  lookAt(g.player, -5.6, 0.8, -16.4);
+  const before = g.fork.tap();
+  expect(!ent(g, "fp-ghost-span").body.isFixed(), `took before Trace: ${before}`);
+  g.fork.lift();
+  const pulse = g.run.trace(g.player.eye);
+  expect(!ent(g, "fp-ghost-anchor").hidden, `trace: ${pulse}`);
+  run(g, 0.1);
+  lookAt(g.player, -7, 0.1, -10.15); g.fork.tap();
+  lookAt(g.player, -5.6, 0.8, -16.4);
+  const after = g.fork.tap();
+  expect(ent(g, "fp-ghost-span").body.isFixed(), `after Trace: ${after}`);
+  run(g, 0.2);
+  climbTo(g, -7, -24, 6);
+  expect(g.player.position.z < -22 && g.player.grounded, `didn't reach the yard: ${fmt(g.player.position)}`);
 });
 
 let failed = 0;

@@ -58,8 +58,20 @@ export class GameWorld {
       entity.body = this.physics.createRigidBody(bodyDesc);
       this.attachCollider(entity, entity.body, entity.local);
     }
+    if (piece.hidden && entity.collider) entity.collider.setEnabled(false);
+    entity.hidden = !!piece.hidden;
     this.entities.set(piece.id, entity);
     return entity;
+  }
+
+  // Trace shows what was hidden: ghost strands, cut points, the anchors a ghost span can take.
+  reveal(id) {
+    const entity = this.entities.get(id);
+    if (!entity || !entity.hidden) return false;
+    entity.hidden = false;
+    entity.collider?.setEnabled(true);
+    this.events.push({ type: "revealed", entity });
+    return true;
   }
 
   attachCollider(entity, body, local) {

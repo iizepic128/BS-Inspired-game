@@ -39,6 +39,17 @@ export class Hud {
     this.conditionEl.hidden = !word;
   }
 
+  // A district's closing card: a title and a few lines. Any key or click closes it.
+  card(title, lines) {
+    const el = document.getElementById("card");
+    document.getElementById("card-title").textContent = title;
+    const list = document.getElementById("card-lines");
+    list.replaceChildren(...lines.map(text => Object.assign(document.createElement("p"), { textContent: text })));
+    el.hidden = false;
+    const close = () => { el.hidden = true; window.removeEventListener("keydown", close); el.removeEventListener("click", close); };
+    setTimeout(() => { window.addEventListener("keydown", close); el.addEventListener("click", close); }, 600);
+  }
+
   blackout() {
     this.fadeEl.classList.remove("out");
     this.fadeEl.classList.add("in");

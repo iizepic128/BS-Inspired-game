@@ -74,6 +74,9 @@ async function start() {
       if (msg && !fork.events.some(e => e.type === "pruned")) sound.play("refuse");
     }
     if (sample.store) { const msg = store(world, player, run); if (msg) hud.toast(msg); }
+    if (sample.trace) { const msg = run.trace(player.eye); if (msg) hud.toast(msg); }
+    run.tick(STEP);
+    run.noteStrand(player.position);
     if (sample.use) {
       hud.toast(interact(world, player, fork, run));
       sound.play(fork.events.length || run.events.length ? "tap" : "refuse");
@@ -92,7 +95,8 @@ async function start() {
     view.handleForkEvents(forkEvents);
 
     const runEvents = run.events.splice(0);
-    for (const e of runEvents) sound.play({ harvest: "harvest", drain: "seal", hurt: "hurt", learned: "seat", "door-open": "seal" }[e.type]);
+    for (const e of runEvents) sound.play({ harvest: "harvest", drain: "seal", hurt: "hurt", learned: "seat", "door-open": "seal",
+      trace: "seat", diverted: "seal", drained: "harvest", sampled: "tap", story: "seat" }[e.type]);
     for (const e of runEvents) {
       if (e.type === "objective-done") hud.setObjective(level.objectiveDone, level.objectiveDoneDetail);
       if (e.type === "blackout") {
@@ -101,12 +105,13 @@ async function start() {
       }
       if (e.type === "travel") travelTo = e;
       if (e.type === "ending") showEnding(e.route);
+      if (e.type === "waited") hud.card(`${level.name}: after the monsoon`, e.lines);
     }
     for (const e of world.events) if (e.type === "withered") run.markGone(e.entity.piece.id);
     view.handleWorldEvents(world.events.splice(0));
     view.handleRunEvents(runEvents);
     hud.setPrompt(interactPrompt(world, player, fork, run));
-    hud.setForkStatus(fork.status, run.resinText);
+    hud.setForkStatus(run.sample ? `Carrying: ${run.sample.name}` : fork.status, run.resinText);
     hud.setVitality(run.health, run.condition);
     hud.update(dt);
 

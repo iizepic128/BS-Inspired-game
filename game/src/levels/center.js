@@ -42,7 +42,14 @@ export const center = {
   objectiveDone: "The Archive is read",
   objectiveDoneDetail: "",
   entries: {
-    gondola: { pos: [0, 0.05, 40], yaw: 0 }
+    gondola: { pos: [0, 0.05, 40], yaw: 0 },
+    // Coming back through a petal gate: just inside the ring, facing the moat.
+    ...Object.fromEntries(PETALS.map(p => {
+      const [x, , z] = p.pos;
+      const pos = Math.abs(x) === 16.5 ? [Math.sign(x) * 14.6, 0.05, z] : [x, 0.05, Math.sign(z) * 14.6];
+      const yaw = x === -16.5 ? -Math.PI / 2 : x === 16.5 ? Math.PI / 2 : Math.PI;
+      return [`gate-${p.id}`, { pos, yaw }];
+    }))
   },
   fallLimitY: -5,
   sky: { fog: 0x162320, density: 0.018 },

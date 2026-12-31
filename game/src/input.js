@@ -13,6 +13,7 @@ export class Input {
     this.useQueued = false;
     this.pruneQueued = false;
     this.storeQueued = false;
+    this.traceQueued = false;
     this.locked = false;
     this.dragging = false;   // fallback look: hold the mouse button and drag, if pointer lock is refused
 
@@ -22,6 +23,7 @@ export class Input {
       if (e.code === "KeyE" && !e.repeat) this.useQueued = true;
       if (e.code === "KeyQ" && !e.repeat) this.pruneQueued = true;
       if (e.code === "KeyF" && !e.repeat) this.storeQueued = true;
+      if (e.code === "KeyT" && !e.repeat) this.traceQueued = true;
       this.keys.add(e.code);
     });
     window.addEventListener("keyup", e => this.keys.delete(e.code));
@@ -61,6 +63,7 @@ export class Input {
       use: this.useQueued,
       prune: this.pruneQueued,
       store: this.storeQueued,
+      trace: this.traceQueued,
       sprint: this.keys.has("ShiftLeft") || this.keys.has("ShiftRight")
     };
     this.mouseX = 0;
@@ -69,6 +72,7 @@ export class Input {
     this.useQueued = false;
     this.pruneQueued = false;
     this.storeQueued = false;
+    this.traceQueued = false;
     return input;
   }
 }

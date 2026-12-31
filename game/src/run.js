@@ -29,6 +29,11 @@ export class Run {
     this.gone = new Map();   // district id -> ids that stay gone for the rest of the run
     this.knows.divert = false;
     this.knows.trace = false;
+    this.knows.drain = false;
+    this.sample = null;          // a water sample the fork carries for Divert: { from: id, name }
+    this.traceCooldown = 0;
+    this.strand = {};            // district id -> "civic" | "root": the strand Mara last walked there
+    this.flags = {};             // district story flags, e.g. flags["wet-crown.grove"] = true
     this.state = {
       sluiceSealed: false, mastReached: false,
       floodgateDrained: false, seamTraced: false, doorOpen: false, ending: null
@@ -77,6 +82,40 @@ export class Run {
     this.events.push({ type: "healed", amount });
   }
 
+  tick(dt) {
+    this.traceCooldown = Math.max(0, this.traceCooldown - dt);
+  }
+
+  // T: a pulse that lights hidden routes, weak supports and planned cut points nearby.
+  // 1 resin, 1.5 s cooldown, learned at a listening root.
+  trace(position) {
+    if (!this.knows.trace) return null;
+    if (this.traceCooldown > 0) return "";
+    if (!this.spend("trace")) return "A trace pulse needs 1 resin.";
+    this.traceCooldown = 1.5;
+    const found = [];
+    for (const [id, e] of this.world.entities) {
+      if (!e.hidden) continue;
+      const [x, y, z] = e.piece.pos;
+      if (Math.hypot(x - position.x, y - position.y, z - position.z) <= (e.piece.traceRadius ?? 14) && this.world.reveal(id)) found.push(e);
+    }
+    this.events.push({ type: "trace", found: found.length });
+    if (!found.length) return "The pulse runs out through the wood and finds nothing hidden.";
+    return `The pulse lights what was cut: ${found.map(e => e.piece.name.toLowerCase()).join(", ")}.`;
+  }
+
+  // Which strand Mara is walking, from the zones a district marks.
+  noteStrand(position) {
+    for (const e of this.world.entities.values()) {
+      const zone = e.piece.zone;
+      if (!zone) continue;
+      const [x, y, z] = e.piece.pos, [w, h, d] = e.piece.size;
+      if (Math.abs(position.x - x) <= w / 2 && Math.abs(position.y - y) <= h / 2 && Math.abs(position.z - z) <= d / 2) {
+        this.strand[this.world.level.id] = zone;
+      }
+    }
+  }
+
   // Is this entity something to use rather than graft?
   usable(entity) {
     return !!entity?.piece.use && !this.used.has(entity.piece.id);
@@ -97,6 +136,12 @@ export class Run {
       case "floodgate": return this.state.floodgateDrained ? "" : "E · Floodgate";
       case "seam": return this.state.seamTraced ? "" : "E · Counterweight seam";
       case "ledgers": return this.state.ending ? "" : "E · Read the ledgers";
+      case "talk": return `E · Talk to ${entity.piece.name}`;
+      case "learn": return `E · ${entity.piece.learn.prompt}`;
+      case "water-source": return this.knows.divert ? (this.sample ? "" : `E · Sample the ${entity.piece.name.toLowerCase()}`) : "";
+      case "dry-bed": return this.sample && this.knows.divert ? `E · Lead the water into the ${entity.piece.name.toLowerCase()}` : "";
+      case "story": return this.flags[entity.piece.story.flag] ? "" : `E · ${entity.piece.story.prompt}`;
+      case "wait": return `E · ${entity.piece.wait.prompt}`;
       default: return "";
     }
   }
@@ -120,6 +165,12 @@ export class Run {
       case "floodgate": return this.tryFloodgate();
       case "seam": return this.trySeam();
       case "ledgers": return this.readLedgers();
+      case "talk": return this.talk(entity);
+      case "learn": return this.learn(entity);
+      case "water-source": return this.takeSample(entity);
+      case "dry-bed": return this.divertInto(entity);
+      case "story": return this.storyBeat(entity);
+      case "wait": return this.waitOut(entity);
       default: return "";
     }
   }
@@ -179,10 +230,79 @@ export class Run {
       : "You came in by the clerestory, on a staircase of fused crates. The ledgers list the spent districts, each Turning signed before anyone chose.";
   }
 
-  // F on a usable thing. Only pods take it for now; Drain will.
+  // F: store a pod, or (after Dead Head) drain a living plant.
   store(entity) {
     if (entity?.piece.use === "pod" && this.usable(entity)) return this.storePod(entity);
+    if (entity && (entity.piece.tags ?? []).includes("sap")) return this.drain(entity);
     return null;
+  }
+
+  // Drain: +35 health from sap plants, +25 from other growth. Drained plants brown for good.
+  drain(entity) {
+    if (!this.knows.drain) return null;
+    const id = entity.piece.id;
+    if (this.gone.get(this.world.level.id)?.has(id)) return "Nothing left in it. It's brown and dry.";
+    const amount = entity.piece.sapRich ? 35 : 25;
+    this.markGone(id);
+    this.heal(amount);
+    this.events.push({ type: "drained", entity });
+    return `You draw the sap out (+${amount}). The plant browns. It won't come back.`;
+  }
+
+  talk(entity) {
+    const lines = entity.piece.lines ?? {};
+    const strand = this.strand[this.world.level.id];
+    const flagLine = Object.entries(lines.ifFlag ?? {}).find(([flag]) => this.flags[flag]);
+    const line = flagLine?.[1] ?? (strand && lines[strand]) ?? lines.default ?? "…";
+    this.events.push({ type: "talk", entity });
+    return `${entity.piece.name}: “${line}”`;
+  }
+
+  learn(entity) {
+    const { verb, message } = entity.piece.learn;
+    if (this.knows[verb]) return entity.piece.learn.again ?? "You've learned what this has to teach.";
+    this.knows[verb] = true;
+    this.events.push({ type: "learned", verb });
+    return message;
+  }
+
+  takeSample(entity) {
+    if (!this.knows.divert) return "";
+    if (this.sample) return "The fork already carries a sample.";
+    this.sample = { from: entity.piece.id, name: entity.piece.name };
+    this.events.push({ type: "sampled" });
+    return `The vial fills from the ${entity.piece.name.toLowerCase()}. Now lead it somewhere dry.`;
+  }
+
+  divertInto(entity) {
+    if (!this.sample) return "Nothing to lead here. Take a water sample first.";
+    const divert = entity.piece.divert; // { from, flag, message, fill: [ids], dry: [ids], remove: [ids], excludes }
+    if (divert.from && divert.from !== this.sample.from) return "This bed won't take water from there.";
+    if (divert.excludes && this.flags[divert.excludes]) return "The spring is already led the other way. Water can't feed both.";
+    if (!this.spend("divert")) return "Diverting takes 2 resin.";
+    this.sample = null;
+    this.flags[divert.flag] = true;
+    for (const id of divert.remove ?? []) { this.world.removePiece(id); this.markGone(id); }
+    this.events.push({ type: "diverted", fill: divert.fill ?? [], dry: divert.dry ?? [] });
+    return divert.message;
+  }
+
+  storyBeat(entity) {
+    const story = entity.piece.story; // { flag, prompt, message, needs?: flag|verb, refuse? }
+    if (this.flags[story.flag]) return "";
+    if (story.needsVerb && !this.knows[story.needsVerb]) return story.refuse;
+    this.flags[story.flag] = true;
+    this.events.push({ type: "story", flag: story.flag });
+    return story.message;
+  }
+
+  // Waiting out the monsoon closes a district's slice; what happened depends on what Mara did.
+  waitOut(entity) {
+    const wait = entity.piece.wait; // { flag, outcomes: [{ if: [flags], unless: [flags], text }] , fallback }
+    const lines = wait.outcomes.filter(o => (o.if ?? []).every(f => this.flags[f]) && !(o.unless ?? []).some(f => this.flags[f])).map(o => o.text);
+    this.flags[wait.flag] = true;
+    this.events.push({ type: "waited", lines: lines.length ? lines : [wait.fallback] });
+    return "You wait out the monsoon under the eaves.";
   }
 
   // Moves to a new district's world. Things taken or cleared there before stay gone.

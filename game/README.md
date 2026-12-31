@@ -48,6 +48,8 @@ channel, the gap being unjumpable, and loose crates. Playing it is still the rea
 - `src/audio.js`, `src/storm.js`, `src/intro.js`: synthesized sound, the monsoon, the arrival captions.
 - `src/levels/opening.js`: the crash deck, both routes and the Rain Mast, as plain data.
 - `src/levels/center.js`: Calyx Center and the Archive. `src/levels/index.js` lists every district.
+- `src/levels/shell.js`: the shared frame of a petal (arrival, civic strand, root strand, node).
+- `src/levels/wet-crown.js`, `src/levels/fallen-petal.js`: the petals built so far.
 - `tests/run-tests.mjs`: headless checks.
 - `vendor/`: three.js r188 and Rapier 0.21 (compat build), with their licences.
 
@@ -79,6 +81,15 @@ Done (Calyx Center):
 - reading the ledgers ends the run and says how Mara got in; Begin again restarts
 - resin in the Center: two blooms, a pod, the larger tank (+2 capacity, once per run)
 
-Next: the six petal districts, residents, Trace, Divert, Drain, then the art pass.
+Done (petals, so far):
+- Wet Crown: learn Divert at the diverter's kit; the spring feeds the Lower Ward shelter line or the
+  renewal crew trough, never both; graft the grove path, pin up the real consent records, or cut the
+  winch cable; waiting out the monsoon shows what came of it
+- Fallen Petal: learn Trace (T) at the listening stump; the civic walk is cut; the ghost root span
+  takes only on the anchor Trace reveals; the Removal Yard's Turning Order and chalked ghost map
+- residents turn to Mara and answer to the strand she came by and what she's done
+- every petal has a civic strand and a root strand that rejoin at its node
+
+Next: Strangler Ward, Dead Head (Drain), Firstbloom, Thornwood, then the art pass.
 Decided (Ivy, Dec 31): crate-to-crate grafts stay allowed, unlike the Spark code (one side living),
 so the Archive's hard way (six crates fused into a staircase) works.
