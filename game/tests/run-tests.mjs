@@ -914,18 +914,42 @@ check("firstbloom: the root way opens only to Prune, through both ornamental cur
   expect(g.run.state.goals?.firstbloom === "root", `goal: ${JSON.stringify(g.run.state.goals)} at ${fmt(g.player.position)} | ${cut2}`);
 });
 
-check("thornwood: a registered cut needs a writ; the writ covers it; the root way is free", () => {
-  const g = enterAt("thornwood", [0, 0.05, -7.4], 0);
+check("thornwood: each registered briar needs a writ from the desk; two writs open the walkway to the Court square", () => {
+  const g = enterAt("thornwood", [0, 12.05, 23.2], Math.PI);
   run(g, 0.5);
-  g.run.resin = 3;
+  g.run.resin = 4;
   expect(/shears/i.test(g.run.use(ent(g, "tw-desk"))), "clerk sold a writ without Prune");
   g.run.knows.prune = true;
-  lookAt(g.player, 0, 1.1, -9);
-  expect(/writ/i.test(g.fork.prune()) && ent(g, "tw-briar-civic").body, "cut without a writ");
-  g.run.use(ent(g, "tw-desk"));
-  expect(g.run.writs === 1 && g.run.resin === 2, `writ: ${g.run.writs}, resin ${g.run.resin}`);
+  lookAt(g.player, 0, 13.2, 21);
+  expect(/writ/i.test(g.fork.prune()) && ent(g, "tw-briar-civic-1").body, "cut without a writ");
+  g.run.use(ent(g, "tw-desk")); g.run.use(ent(g, "tw-desk"));
+  expect(g.run.writs === 2 && g.run.resin === 2, `writs: ${g.run.writs}, resin ${g.run.resin}`);
   const cut = g.fork.prune();
-  expect(!ent(g, "tw-briar-civic").body && g.run.resin === 2 && g.run.writs === 0, `covered cut: ${cut}, resin ${g.run.resin}`);
+  expect(!ent(g, "tw-briar-civic-1").body && g.run.writs === 1, `covered cut: ${cut}`);
+  const walk = (x, z, t) => run(g, t, () => { g.run.noteStrand(g.player.position); const p = g.player.position; if (Math.hypot(p.x - x, p.z - z) < 0.35) return {}; face(g.player, x, z); return { forward: 1 }; });
+  walk(0, 17, 3);
+  lookAt(g.player, 0, 13.2, 15);
+  const cut2 = g.fork.prune();
+  expect(!ent(g, "tw-briar-civic-2").body && g.run.writs === 0, `second cut: ${cut2}`);
+  walk(0, 6, 5); walk(-2.5, 3, 2);
+  expect(g.run.state.goals?.thornwood === "civic", `goal: ${JSON.stringify(g.run.state.goals)} at ${fmt(g.player.position)}`);
+});
+
+check("thornwood: the smugglers' span knits to the unregistered root knot, and the root way skips every writ", () => {
+  const g = enterAt("thornwood", [-6.3, 12.05, 20.5], Math.PI);
+  run(g, 0.5);
+  g.run.resin = 3;
+  const s = ent(g, "tw-span").piece.pos;
+  lookAt(g.player, s[0], s[1], s[2]);
+  const a = g.fork.tap();
+  expect(g.fork.seated?.entity === ent(g, "tw-span"), `sample: ${a}`);
+  lookAt(g.player, -5.4, 12.6, 20.4);
+  const b = g.fork.tap();
+  expect(g.world.entities.get("tw-span-knit") && g.run.writs === 0, `knit: ${b}`);
+  run(g, 0.3);
+  const walk = (x, z, t) => run(g, t, () => { g.run.noteStrand(g.player.position); const p = g.player.position; if (Math.hypot(p.x - x, p.z - z) < 0.35) return {}; face(g.player, x, z); return { forward: 1 }; });
+  walk(-6.5, 8, 6); walk(-4, 3, 3);
+  expect(g.run.state.goals?.thornwood === "root", `goal: ${JSON.stringify(g.run.state.goals)} at ${fmt(g.player.position)}`);
 });
 
 let failed = 0;
