@@ -9,6 +9,8 @@ import { GraftingFork } from "./fork.js";
 import { Run } from "./run.js";
 import { interact, interactPrompt, store } from "./interact.js";
 import { FALL_DAMAGE } from "./run.js";
+import { Sound } from "./audio.js";
+import { playIntro } from "./intro.js";
 import { opening } from "./levels/opening.js";
 
 const STEP = 1 / 60;
@@ -21,7 +23,8 @@ async function start() {
   const player = new Player(world, opening.spawn);
   const run = new Run(world);
   const fork = new GraftingFork(world, player, run);
-  const view = new View(canvas, world);
+  const sound = new Sound();
+  const view = new View(canvas, world, sound);
   const input = new Input(canvas);
   const hud = new Hud();
   hud.setObjective(opening.objective, opening.objectiveDetail);
@@ -32,8 +35,15 @@ async function start() {
 
   const begin = () => {
     startScreen.hidden = true;
-    running = true;
+    sound.start();
     input.lock();
+    playIntro({
+      onFlare: () => view.flare(),
+      onDone: () => {
+        running = true;
+        hud.toast("WASD move · mouse look · E graft or use · F store · Space jump · Shift sprint", 6);
+      }
+    });
   };
   document.getElementById("start-button").addEventListener("click", begin);
   canvas.addEventListener("click", () => running && input.lock());
@@ -54,9 +64,12 @@ async function start() {
       while (acc >= STEP && steps < MAX_STEPS_PER_FRAME) {
         const sample = input.sample(STEP);
         player.update(STEP, sample);
-        if (sample.prune) { const msg = fork.prune(); if (msg) hud.toast(msg); }
+        if (sample.prune) { const msg = fork.prune(); if (msg) hud.toast(msg); if (msg && !fork.events.some(e => e.type === "pruned")) sound.play("refuse"); }
         if (sample.store) { const msg = store(world, player, run); if (msg) hud.toast(msg); }
-        if (sample.use) hud.toast(interact(world, player, fork, run));
+        if (sample.use) {
+          hud.toast(interact(world, player, fork, run));
+          sound.play(fork.events.length || run.events.length ? "tap" : "refuse");
+        }
         world.step(STEP);
         acc -= STEP;
         steps += 1;
@@ -67,8 +80,11 @@ async function start() {
         const outcome = run.hurt(FALL_DAMAGE, "fall");
         if (outcome !== "blackout") hud.toast("You catch yourself on firmer footing. Something tore.");
       }
-      view.handleForkEvents(fork.events.splice(0));
+      const forkEvents = fork.events.splice(0);
+      for (const e of forkEvents) sound.play({ fused: "graft", seated: "seat", pruned: "cut" }[e.type]);
+      view.handleForkEvents(forkEvents);
       const runEvents = run.events.splice(0);
+      for (const e of runEvents) sound.play({ harvest: "harvest", drain: "seal", hurt: "hurt", learned: "seat" }[e.type]);
       if (runEvents.some(e => e.type === "objective-done")) hud.setObjective(opening.objectiveDone, opening.objectiveDoneDetail);
       const blackout = runEvents.find(e => e.type === "blackout");
       if (blackout) {
@@ -82,7 +98,7 @@ async function start() {
       hud.setVitality(run.health, run.condition);
       hud.update(dt);
     }
-    view.render(player, fork);
+    view.render(player, fork, dt);
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);

@@ -1,10 +1,11 @@
 // Draws a level with three.js and keeps moving pieces in step with physics.
 import * as THREE from "three";
+import { Storm } from "./storm.js";
 
 const FOG = 0x0d1a17;
 
 export class View {
-  constructor(canvas, world) {
+  constructor(canvas, world, sound) {
     this.world = world;
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -20,6 +21,8 @@ export class View {
     this.camera.rotation.order = "YXZ";
 
     this.addLights();
+    this.storm = new Storm(this.scene, this.hemi, sound);
+    this.beacons = [];
     this.meshes = new Map(); // piece id -> mesh
     this.knots = [];         // graft knots: { mesh, entity, local } riding on a fused body
     this.tine = this.makeTine();
@@ -30,7 +33,8 @@ export class View {
 
   addLights() {
     // Grey-green sky light filtered through canopy, warm bounce from the bark below.
-    this.scene.add(new THREE.HemisphereLight(0x8fb3a4, 0x2a1d14, 1.1));
+    this.hemi = new THREE.HemisphereLight(0x8fb3a4, 0x2a1d14, 1.1);
+    this.scene.add(this.hemi);
     const sun = new THREE.DirectionalLight(0xf2e2c0, 1.6);
     sun.position.set(-20, 40, 12);
     sun.target.position.set(6, 0, 4);
@@ -73,6 +77,7 @@ export class View {
       const light = new THREE.PointLight(0xffb45a, tags.includes("beacon") ? 60 : 18, 14, 2);
       light.position.set(...piece.pos);
       this.scene.add(light);
+      if (tags.includes("beacon")) this.beacons.push({ light, base: light.intensity });
     }
   }
 
@@ -149,7 +154,15 @@ export class View {
     this.camera.updateProjectionMatrix();
   }
 
-  render(player, fork) {
+  // The Rain Mast's beacon flares, then settles.
+  flare() {
+    this.flareT = 1;
+  }
+
+  render(player, fork, dt = 1 / 60) {
+    this.storm.update(dt, this.camera);
+    if (this.flareT > 0) this.flareT = Math.max(0, this.flareT - dt / 2.5);
+    for (const b of this.beacons) b.light.intensity = b.base * (1 + 8 * (this.flareT ?? 0)) * (0.85 + 0.15 * Math.sin(performance.now() / 300));
     const pos = new THREE.Vector3();
     const quat = new THREE.Quaternion();
     for (const [id, entity] of this.world.entities) {
@@ -172,7 +185,7 @@ export class View {
     if (this.draining?.mesh) {
       // The flood sinks over three seconds, then is gone.
       const d = this.draining;
-      d.t = Math.min(1, d.t + 1 / 180);
+      d.t = Math.min(1, d.t + dt / 3);
       d.base ??= { y: d.mesh.position.y, h: d.mesh.scale.y };
       d.mesh.scale.y = Math.max(0.02, 1 - d.t);
       d.mesh.position.y = d.base.y - (1 - d.mesh.scale.y) * (d.mesh.geometry.parameters.height / 2);

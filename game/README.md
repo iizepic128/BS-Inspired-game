@@ -45,6 +45,7 @@ channel, the gap being unjumpable, and loose crates. Playing it is still the rea
 - `src/interact.js`: one E key: use the thing under the reticle, or graft.
 - `src/math.js`: small vector and quaternion helpers.
 - `src/input.js`, `src/hud.js`: keyboard and mouse; objective, prompt, fork status and messages.
+- `src/audio.js`, `src/storm.js`, `src/intro.js`: synthesized sound, the monsoon, the arrival captions.
 - `src/levels/opening.js`: the crash deck, both routes and the Rain Mast, as plain data.
 - `tests/run-tests.mjs`: headless checks.
 - `vendor/`: three.js r188 and Rapier 0.21 (compat build), with their licences.
@@ -64,6 +65,9 @@ Done (the opening, crash deck to Rain Mast):
 - Prune (Q), earned from the graftwright's tool roll: splits a grafted span (halves recoil to their
   posts), frees a fused piece, cuts prunable growth; every cut leaves a scar knot
 
-Next: intro captions and the storm, then the gondola, Calyx Center and the petals.
-Open question: the Spark code says one side of a graft must be living growth, but the design doc's
-Archive "hard way" fuses six crates into a staircase. This build lets loose props fuse to each other.
+- intro: fade from black, three captions, the beacon flares; any key skips
+- storm: rain around the camera, lightning, thunder; synthesized sounds for the fork (no audio files)
+
+Next: the gondola, Calyx Center and the petals.
+Decided (Ivy, Dec 31): crate-to-crate grafts stay allowed, unlike the Spark code (one side living),
+so the Archive's hard way (six crates fused into a staircase) works.

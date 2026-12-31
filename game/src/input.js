@@ -28,11 +28,13 @@ export class Input {
     window.addEventListener("blur", () => this.keys.clear());
     document.addEventListener("pointerlockchange", () => {
       this.locked = document.pointerLockElement === canvas;
+      if (this.locked) this.ignoreMouse = 2; // the first moves after capture jump; skip them
     });
     canvas.addEventListener("mousedown", () => { this.dragging = true; });
     window.addEventListener("mouseup", () => { this.dragging = false; });
     document.addEventListener("mousemove", e => {
       if (!this.locked && !this.dragging) return;
+      if (this.ignoreMouse > 0) { this.ignoreMouse -= 1; return; }
       this.mouseX += e.movementX;
       this.mouseY += e.movementY;
     });
