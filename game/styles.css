@@ -63,3 +63,15 @@ kbd { font-family: var(--display); font-size: 12px; color: var(--gold); border: 
 #fork-status { font-family: var(--display); color: var(--gold); font-size: 15px; margin-top: 2px; }
 #resin-status { color: #e9a94a; font-size: 14px; margin-top: 4px; }
 #resin-status[hidden] { display: none; }
+#condition { font-family: var(--display); color: #e07a6a; font-size: 13px; letter-spacing: 0.08em; margin-top: 4px; }
+#condition[hidden] { display: none; }
+.vignette {
+  position: fixed; inset: 0; pointer-events: none; opacity: 0; transition: opacity 0.4s;
+  background: radial-gradient(ellipse at center, transparent 45%, rgba(120, 8, 8, 0.55) 80%, rgba(60, 0, 0, 0.9) 100%);
+}
+.vignette.pulse { animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 50% { filter: brightness(1.5); } }
+.fade { position: fixed; inset: 0; background: #000; opacity: 0; pointer-events: none; }
+.fade.in { opacity: 1; transition: opacity 0.25s; }
+.fade.out { opacity: 0; transition: opacity 1.6s; }
+@media (prefers-reduced-motion: reduce) { .vignette.pulse { animation: none; } }

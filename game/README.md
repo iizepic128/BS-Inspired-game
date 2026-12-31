@@ -58,6 +58,12 @@ Done (the opening, crash deck to Rain Mast):
 - rootworks route: harvest the Resin Bloom (learn Resin, tank 3/6), seal the sluice (1 resin), the flood drains
 - Rain Mast climb: fuse the loose step, lock the broken lift on its rail, swing the bridge plank to the mast anchor
 - Rain Mast console ends the opening objective
+- Spark's resin economy: tank 6, a run starts with 3, graft/prune/seal 1; blooms +2 (a full tank refuses)
+- resin pods: F stores one (+1 resin), E eats one (+40 health), never both
+- vitality: no health bar; crimson edge, status words; falling hurts; blackout spills 2 resin
+- Prune (Q), earned from the graftwright's tool roll: splits a grafted span (halves recoil to their
+  posts), frees a fused piece, cuts prunable growth; every cut leaves a scar knot
 
-Next: Prune and the graftwright's tool roll, health and pods, then Calyx Center and the petals.
-Open question: whether grafts cost resin before Resin is learned.
+Next: intro captions and the storm, then the gondola, Calyx Center and the petals.
+Open question: the Spark code says one side of a graft must be living growth, but the design doc's
+Archive "hard way" fuses six crates into a staircase. This build lets loose props fuse to each other.

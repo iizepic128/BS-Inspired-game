@@ -17,6 +17,8 @@
 </head>
 <body>
   <canvas id="game" aria-label="First-person game view"></canvas>
+  <div id="vignette" class="vignette" aria-hidden="true"></div>
+  <div id="fade" class="fade" aria-hidden="true"></div>
   <div class="reticle" aria-hidden="true"></div>
 
   <section class="panel objective-panel" aria-live="polite">
@@ -29,6 +31,7 @@
     <div class="eyebrow">Grafting fork</div>
     <div id="fork-status">Graft ready</div>
     <div id="resin-status" hidden></div>
+    <div id="condition" hidden></div>
   </section>
   <div id="toast" class="panel toast" role="status" aria-live="polite"></div>
   <div id="pause-hint" class="panel pause-hint" hidden>Click to look around again</div>
@@ -43,8 +46,9 @@
       <span><kbd>Mouse</kbd> Look (or drag)</span>
       <span><kbd>Space</kbd> Jump</span>
       <span><kbd>Shift</kbd> Sprint</span>
-      <span><kbd>E</kbd> Graft: seat a tine, then fuse</span>
-      <span><kbd>Q</kbd> Lift the tine</span>
+      <span><kbd>E</kbd> Graft: seat a tine, then fuse · use</span>
+      <span><kbd>F</kbd> Store a resin pod</span>
+      <span><kbd>Q</kbd> Prune, once you've earned it</span>
       <span><kbd>Esc</kbd> Free the cursor</span>
     </div>
     <button id="start-button" type="button" disabled>Wake up</button>

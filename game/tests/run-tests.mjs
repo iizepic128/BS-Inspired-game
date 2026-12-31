@@ -14,8 +14,8 @@ await RAPIER.init();
 function fresh(spawn = opening.spawn) {
   const world = new GameWorld(RAPIER, opening);
   const player = new Player(world, spawn);
-  const fork = new GraftingFork(world, player);
   const runState = new Run(world);
+  const fork = new GraftingFork(world, player, runState);
   return { world, player, fork, run: runState };
 }
 
@@ -176,7 +176,7 @@ check("graft: two crates fuse into one body and move together", () => {
   expect(Math.abs(gapAfter - gap) < 0.02, `fused pair came apart: ${gap.toFixed(3)} -> ${gapAfter.toFixed(3)}`);
 });
 
-check("graft: once fused, fusing again just says so", () => {
+check("graft: once fused, touching the same assembly again just lifts the tine", () => {
   const g = fresh({ pos: [2.9, 0.05, 3.6], yaw: 0 });
   run(g, 1);
   const a = ent(g, "crate-a"), b = ent(g, "crate-b");
@@ -186,7 +186,7 @@ check("graft: once fused, fusing again just says so", () => {
   at(a); g.fork.tap();
   at(b);
   const msg = g.fork.tap();
-  expect(/already/i.test(msg), `got: ${msg}`);
+  expect(/lift/i.test(msg) && !g.fork.seated, `got: ${msg}`);
   expect(a.body === b.body, "came apart");
 });
 
@@ -269,7 +269,7 @@ check("rootworks: harvest the bloom, seal the sluice, cross the drained channel"
   run(g, 3, () => (Math.hypot(g.player.position.x - 3.8, g.player.position.z - 19.8) > 0.4 ? { forward: 1 } : {}));
   lookAt(g.player, 3.2, -4.5, 20.5);
   const harvest = press();
-  expect(g.run.knows.resin && g.run.resin === 3, `harvest: ${harvest}, resin ${g.run.resin}`);
+  expect(g.run.knows.resin && g.run.resin === 5, `harvest: ${harvest}, resin ${g.run.resin}`);
   expect(!g.world.entities.get("resin-bloom").body, "bloom still there");
   run(g, 0.1);
   lookAt(g.player, 3.2, -4.5, 20.5);
@@ -279,7 +279,7 @@ check("rootworks: harvest the bloom, seal the sluice, cross the drained channel"
   run(g, 4, () => (Math.hypot(g.player.position.x - 9.6, g.player.position.z - 16.4) > 0.4 ? { forward: 1 } : {}));
   lookAt(g.player, 10.4, -4.3, 15.6);
   const seal = press();
-  expect(g.run.state.sluiceSealed && g.run.resin === 2, `seal: ${seal}, resin ${g.run.resin}`);
+  expect(g.run.state.sluiceSealed && g.run.resin === 4, `seal: ${seal}, resin ${g.run.resin}`);
   run(g, 0.1);
   face(g.player, 18, 18.5);
   run(g, 4, () => (g.player.position.x < 17.5 ? { forward: 1 } : {}));
@@ -359,6 +359,109 @@ check("mast climb: step, lift and bridge take her to the Rain Mast", () => {
   lookAt(g.player, 21.4, 5.1, -15.4);
   const m = press();
   expect(g.run.state.mastReached, `console: ${m}`);
+});
+
+check("resin: a run starts with 3; each graft costs 1; a dry fork can't fuse", () => {
+  const g = fresh({ pos: [2.9, 0.05, 3.6], yaw: 0 });
+  run(g, 1);
+  expect(g.run.resin === 3, `started with ${g.run.resin}`);
+  g.run.resin = 0;
+  const a = ent(g, "crate-a"), b = ent(g, "crate-b");
+  const at = e => { const t = g.world.worldPose(e).t; lookAt(g.player, t.x, 0.5, t.z); };
+  at(a); g.fork.tap(); at(b);
+  const msg = g.fork.tap();
+  expect(/dry/i.test(msg) && a.body !== b.body, `got: ${msg}`);
+  g.run.resin = 2;
+  g.fork.tap();
+  expect(a.body === b.body && g.run.resin === 1, `fuse with resin: resin ${g.run.resin}`);
+});
+
+check("pods: F stores one for +1 resin, E eats one for +40 health, never both", () => {
+  const g = fresh({ pos: [-6, 0.05, 3.6], yaw: 0 });
+  run(g, 0.5);
+  const pod = ent(g, "pod-crash");
+  lookAt(g.player, -6.6, 0.2, 4.6);
+  g.run.health = 30;
+  const msg = interact(g.world, g.player, g.fork, g.run);
+  expect(g.run.health === 70 && !pod.body, `eat: ${msg}, health ${g.run.health}`);
+  run(g, 0.1);
+  expect(!interact(g.world, g.player, g.fork, g.run).includes("pod"), "ate the same pod twice");
+  const g2 = fresh({ pos: [-6, 0.05, 3.6], yaw: 0 });
+  run(g2, 0.5);
+  lookAt(g2.player, -6.6, 0.2, 4.6);
+  const stored = g2.run.store(ent(g2, "pod-crash"));
+  expect(g2.run.resin === 4 && g2.run.health === 100, `store: ${stored}`);
+});
+
+check("blooms: +2 resin, and a full tank refuses", () => {
+  const g = fresh();
+  const bloom = ent(g, "resin-bloom");
+  g.run.resin = 6;
+  expect(/full/i.test(g.run.use(bloom)) && bloom.body, "full tank took the bloom");
+  g.run.resin = 5;
+  g.run.use(bloom);
+  expect(g.run.resin === 6 && !bloom.body, `resin ${g.run.resin}`);
+});
+
+check("falling hurts; at zero she blacks out, wakes on firm footing and spills 2 resin", () => {
+  const g = fresh();
+  g.run.hurt(35, "fall");
+  expect(g.run.health === 65 && g.run.condition === "winded", `health ${g.run.health} ${g.run.condition}`);
+  g.run.hurt(35, "fall");
+  expect(g.run.condition === "bleeding sap", g.run.condition);
+  const outcome = g.run.hurt(35, "fall");
+  expect(outcome === "blackout" && g.run.resin === 1 && g.run.health === 50, `${outcome}, resin ${g.run.resin}, health ${g.run.health}`);
+});
+
+check("prune: earned from the tool roll; Q does nothing before", () => {
+  const g = fresh({ pos: [-0.6, 0.05, 2.6], yaw: 0 });
+  run(g, 0.5);
+  expect(g.fork.prune() === null, "pruned without the tool roll");
+  lookAt(g.player, -0.6, 0.08, 1.2);
+  const msg = interact(g.world, g.player, g.fork, g.run);
+  expect(g.run.knows.prune, `tool roll: ${msg}`);
+});
+
+check("prune: cutting the grafted vine splits it; both halves hang from their posts", () => {
+  const g = fresh({ pos: [7.4, 0.05, -1.5], yaw: -Math.PI / 2 });
+  run(g, 1);
+  g.run.knows.prune = true;
+  lookAt(g.player, 8.15, 0.1, -1.5); g.fork.tap();
+  lookAt(g.player, 14.4, 1.2, -2.4); g.fork.tap();
+  run(g, 0.3);
+  const before = g.run.resin;
+  lookAt(g.player, 10.0, 0.25, -1.5);
+  const msg = g.fork.prune();
+  expect(g.run.resin === before - 1, `cut: ${msg}, resin ${before} -> ${g.run.resin}`);
+  expect(!ent(g, "vine-span").body, "the whole vine is still there");
+  const root = ent(g, "vine-span-root"), far = ent(g, "vine-span-far");
+  expect(root && far, "no halves");
+  run(g, 3);
+  const r = root.body.translation(), f = far.body.translation();
+  expect(r.y < -0.3 && Math.abs(r.x - 8.15) < 0.5, `root half at ${fmt(r)}`);
+  expect(f.y < -0.5 && Math.abs(f.x - 13.8) < 0.9, `far half at ${fmt(f)}`);
+});
+
+check("prune: cutting a fused crate frees it; the rest stays", () => {
+  const g = fresh({ pos: [2.9, 0.05, 3.6], yaw: 0 });
+  run(g, 1);
+  g.run.knows.prune = true;
+  const a = ent(g, "crate-a"), b = ent(g, "crate-b");
+  const at = e => { const t = g.world.worldPose(e).t; lookAt(g.player, t.x, 0.5, t.z); };
+  at(a); g.fork.tap(); at(b); g.fork.tap();
+  run(g, 0.2);
+  at(b);
+  const msg = g.fork.prune();
+  expect(a.body !== b.body && !b.body.isFixed(), `cut: ${msg}`);
+});
+
+check("prune: the strangler curtain can be cut away to reach the nook", () => {
+  const g = fresh({ pos: [19, -4.95, 17.4], yaw: 0 });
+  run(g, 0.5);
+  g.run.knows.prune = true;
+  lookAt(g.player, 19, -4.2, 19.0);
+  const msg = g.fork.prune();
+  expect(!ent(g, "curtain-nook").body, `curtain: ${msg}`);
 });
 
 let failed = 0;

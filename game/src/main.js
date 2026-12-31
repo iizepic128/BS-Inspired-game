@@ -7,7 +7,8 @@ import { Input } from "./input.js";
 import { Hud } from "./hud.js";
 import { GraftingFork } from "./fork.js";
 import { Run } from "./run.js";
-import { interact, interactPrompt } from "./interact.js";
+import { interact, interactPrompt, store } from "./interact.js";
+import { FALL_DAMAGE } from "./run.js";
 import { opening } from "./levels/opening.js";
 
 const STEP = 1 / 60;
@@ -18,8 +19,8 @@ async function start() {
   const canvas = document.getElementById("game");
   const world = new GameWorld(RAPIER, opening);
   const player = new Player(world, opening.spawn);
-  const fork = new GraftingFork(world, player);
   const run = new Run(world);
+  const fork = new GraftingFork(world, player, run);
   const view = new View(canvas, world);
   const input = new Input(canvas);
   const hud = new Hud();
@@ -53,7 +54,8 @@ async function start() {
       while (acc >= STEP && steps < MAX_STEPS_PER_FRAME) {
         const sample = input.sample(STEP);
         player.update(STEP, sample);
-        if (sample.lift) { const msg = fork.lift(); if (msg) hud.toast(msg); }
+        if (sample.prune) { const msg = fork.prune(); if (msg) hud.toast(msg); }
+        if (sample.store) { const msg = store(world, player, run); if (msg) hud.toast(msg); }
         if (sample.use) hud.toast(interact(world, player, fork, run));
         world.step(STEP);
         acc -= STEP;
@@ -61,14 +63,23 @@ async function start() {
       }
       if (steps === MAX_STEPS_PER_FRAME) acc = 0;
       for (const event of player.events.splice(0)) {
-        if (event.type === "fell") hud.toast("You come to on firmer footing.");
+        if (event.type !== "fell") continue;
+        const outcome = run.hurt(FALL_DAMAGE, "fall");
+        if (outcome !== "blackout") hud.toast("You catch yourself on firmer footing. Something tore.");
       }
       view.handleForkEvents(fork.events.splice(0));
       const runEvents = run.events.splice(0);
       if (runEvents.some(e => e.type === "objective-done")) hud.setObjective(opening.objectiveDone, opening.objectiveDoneDetail);
+      const blackout = runEvents.find(e => e.type === "blackout");
+      if (blackout) {
+        hud.blackout();
+        hud.toast(blackout.spilled ? `You black out. You come to on firm footing; ${blackout.spilled} resin spilled.` : "You black out. You come to on firm footing.", 5);
+      }
+      view.handleWorldEvents(world.events.splice(0));
       view.handleRunEvents(runEvents);
       hud.setPrompt(interactPrompt(world, player, fork, run));
       hud.setForkStatus(fork.status, run.resinText);
+      hud.setVitality(run.health, run.condition);
       hud.update(dt);
     }
     view.render(player, fork);

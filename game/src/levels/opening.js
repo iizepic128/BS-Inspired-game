@@ -20,7 +20,7 @@
 //             swings out to that anchor and holds. axis says which of its own axes runs along it.
 //   settle    hanging pieces that lock into one place when grafted to one of `onto`
 //   landing   anchors only: where a span grafted to it comes to rest
-//   use       something E uses instead of grafting: "resin-bloom", "sluice", "mast"
+//   use       something E uses instead of grafting: "resin-bloom", "pod", "tool-roll", "sluice", "mast"
 
 const BARK = 0x3b2a20;
 const DECK = 0x6b5640;
@@ -64,6 +64,13 @@ export const opening = {
     { id: "crate-a", name: "Crate", shape: "box", pos: [2.5, 0.4, 2.0], size: [0.8, 0.8, 0.8], body: "dynamic", mass: 25, color: PLANK, tags: ["loose"] },
     { id: "crate-b", name: "Crate", shape: "box", pos: [3.3, 0.4, 2.4], size: [0.8, 0.8, 0.8], body: "dynamic", mass: 25, color: PLANK, tags: ["loose"] },
     { id: "plank-a", name: "Loose plank", shape: "box", pos: [4.5, 0.1, -2.5], size: [0.5, 0.12, 3.2], body: "dynamic", mass: 12, color: PLANK, tags: ["loose"] },
+    // The dead graftwright's tool roll: Prune. And resin pods: eat one or store it, never both.
+    { id: "tool-roll", name: "Graftwright's tool roll", shape: "box", pos: [-0.6, 0.08, 1.2], size: [0.9, 0.16, 0.35], rot: [0, 0.4, 0],
+      color: 0x5a3b2a, tags: ["nograft"], use: "tool-roll" },
+    { id: "pod-crash", name: "Resin pod", shape: "box", pos: [-6.6, 0.2, 4.6], size: [0.28, 0.4, 0.28], color: AMBER,
+      tags: ["nograft", "pod"], use: "pod" },
+    { id: "pod-terrace", name: "Resin pod", shape: "box", pos: [16.2, 0.7, 1.2], size: [0.28, 0.4, 0.28], color: AMBER,
+      tags: ["nograft", "pod"], use: "pod" },
     { id: "lamp-post-wreck", name: "Lamp post", shape: "box", pos: [1.5, 1.2, 4.8], size: [0.12, 2.4, 0.12], color: RAIL },
     { id: "lamp-wreck", shape: "box", pos: [1.5, 2.45, 4.8], size: [0.35, 0.35, 0.35], body: "none", color: AMBER, tags: ["lamp"] },
 
@@ -88,6 +95,11 @@ export const opening = {
     { id: "flood-water", shape: "box", pos: [13.5, -3.9, 18.5], size: [5, 2.2, 8], body: "none", color: WATER, tags: ["water"] },
     { id: "flood-barrier", shape: "box", pos: [11.2, -3.5, 18.5], size: [0.2, 4, 8], body: "static", color: WATER, tags: ["invisible", "flood"] },
     { id: "rootworks-far", name: "Rootworks deck", shape: "box", pos: [19, -5.25, 15], size: [6, 0.5, 14], color: DECK, tags: ["deck"] },
+    // A curtain of strangler growth hides a nook with a pod. Prune clears it.
+    { id: "curtain-nook", name: "Strangler curtain", shape: "box", pos: [19, -4.0, 19.0], size: [6, 2.0, 0.12], color: VINE,
+      tags: ["prunable", "living"] },
+    { id: "pod-nook", name: "Resin pod", shape: "box", pos: [20.5, -4.8, 21.0], size: [0.28, 0.4, 0.28], color: AMBER,
+      tags: ["nograft", "pod"], use: "pod" },
     { id: "rootworks-climb", name: "Plank climb", shape: "box", pos: [19, -2.3, 5.6], size: [3, 0.4, 9.5], rot: [0.62, 0, 0], color: PLANK, tags: ["deck"] },
     // Resin Bloom on the rootworks deck: harvest it to learn Resin. Blooms don't grow back.
     { id: "resin-bloom", name: "Resin Bloom", shape: "box", pos: [3.2, -4.55, 20.5], size: [0.5, 0.9, 0.5], color: AMBER,

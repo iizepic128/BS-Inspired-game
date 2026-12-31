@@ -86,11 +86,15 @@ export class View {
     return mesh;
   }
 
-  // A permanent knot of grown wood where two things were fused. It rides on the fused body.
-  addKnot(entity, point) {
+  // A permanent knot of grown wood where two things were fused, or a dark scar where Prune cut.
+  // Either rides on its body.
+  addKnot(entity, point, scar = false) {
+    if (!entity?.body) return;
     const mesh = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(0.11, 0),
-      new THREE.MeshStandardMaterial({ color: 0x4c6b2f, roughness: 0.9, emissive: 0x1c2a10, emissiveIntensity: 0.6 })
+      new THREE.IcosahedronGeometry(scar ? 0.13 : 0.11, 0),
+      scar
+        ? new THREE.MeshStandardMaterial({ color: 0x2b1a12, roughness: 1 })
+        : new THREE.MeshStandardMaterial({ color: 0x4c6b2f, roughness: 0.9, emissive: 0x1c2a10, emissiveIntensity: 0.6 })
     );
     mesh.castShadow = true;
     const t = entity.body.translation(), q = entity.body.rotation();
@@ -104,6 +108,23 @@ export class View {
   handleForkEvents(events) {
     for (const event of events) {
       if (event.type === "fused") for (const point of event.points) this.addKnot(event.b, point);
+      if (event.type === "pruned") this.pendingScars = event; // placed once the world reports cut halves
+    }
+  }
+
+  handleWorldEvents(events) {
+    const added = [];
+    for (const event of events) {
+      if (event.type === "added") { this.addPiece(event.entity.piece.id, event.entity); added.push(event.entity); }
+      if (event.type === "withered") this.removePiece(event.entity.piece.id);
+    }
+    const prune = this.pendingScars;
+    if (prune) {
+      for (const point of prune.points) {
+        if (added.length) for (const half of added) this.addKnot(half, point, true);
+        else this.addKnot(prune.entity, point, true);
+      }
+      this.pendingScars = null;
     }
   }
 
@@ -143,7 +164,7 @@ export class View {
       mesh.quaternion.copy(quat).multiply(new THREE.Quaternion(entity.local.q.x, entity.local.q.y, entity.local.q.z, entity.local.q.w));
     }
     for (const knot of this.knots) {
-      if (!knot.entity.body) continue;
+      if (!knot.entity.body) { knot.mesh.visible = false; continue; }
       const t = knot.entity.body.translation(), q = knot.entity.body.rotation();
       quat.set(q.x, q.y, q.z, q.w);
       knot.mesh.position.copy(knot.local).applyQuaternion(quat).add(new THREE.Vector3(t.x, t.y, t.z));

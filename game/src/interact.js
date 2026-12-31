@@ -19,7 +19,7 @@ export function lookTarget(world, player, reach = REACH) {
 export function interactPrompt(world, player, fork, run) {
   const target = lookTarget(world, player);
   if (target && run.usable(target.entity)) return run.prompt(target.entity);
-  if (target && (target.entity.piece.tags ?? []).includes("nograft")) return fork.seated ? "Q · Lift the tine" : "";
+  if (target && (target.entity.piece.tags ?? []).includes("nograft")) return "";
   return fork.prompt();
 }
 
@@ -28,4 +28,10 @@ export function interact(world, player, fork, run) {
   if (target && run.usable(target.entity)) return run.use(target.entity);
   if (target && (target.entity.piece.tags ?? []).includes("nograft")) return "The fork won't take on that.";
   return fork.tap();
+}
+
+// F: store a pod (later, Drain a plant).
+export function store(world, player, run) {
+  const target = lookTarget(world, player);
+  return target ? run.store(target.entity) : null;
 }

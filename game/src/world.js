@@ -6,7 +6,7 @@
 // relative to its body. It starts as identity; when two loose things are fused, the second
 // one's collider moves onto the first one's body, so they become a single rigid body.
 
-import { IDENTITY, ZERO, qeuler, compose, relative } from "./math.js";
+import { IDENTITY, ZERO, add, sub, scale, qeuler, qrotate, compose, relative } from "./math.js";
 
 export const GRAVITY = -9.81;
 
@@ -25,6 +25,8 @@ function density(piece) {
   return piece.mass / (w * h * d);
 }
 
+const length3 = v => Math.hypot(v.x, v.y, v.z);
+
 export const bodyPose = body => ({ t: body.translation(), q: body.rotation() });
 
 export class GameWorld {
@@ -36,6 +38,8 @@ export class GameWorld {
     this.byCollider = new Map(); // collider handle -> entity
     this.fusions = [];           // { a, b, point } in the order they were made; Prune will read these
     this.joints = new Map();     // piece id -> hinge joint holding it (hanging growth)
+    this.hinges = new Map();     // piece id -> hinge spec it hangs from, so a cut half can hang again
+    this.events = [];            // { type: "added", entity } for pieces made during play (cut halves)
 
     for (const piece of level.pieces) this.addPiece(piece);
     for (const hinge of level.hinges ?? []) this.addHinge(hinge);
@@ -72,6 +76,7 @@ export class GameWorld {
 
   // Hanging growth: a loose piece swinging from a point on a fixed piece.
   addHinge({ piece, parent, at, axis }) {
+    this.hinges.set(piece, { piece, parent, at, axis });
     const child = this.entities.get(piece);
     const host = this.entities.get(parent);
     const hostPose = bodyPose(host.body);
@@ -150,6 +155,100 @@ export class GameWorld {
     }
     this.physics.removeRigidBody(source); // also removes its old colliders and joints
     target.wakeUp();
+  }
+
+  // Prune: cut at a point. Returns { ok, reason, cuts: [points] }. Costs are the caller's business.
+  //  - a grafted span splits at the cut; each half recoils and hangs from the post it was fused to
+  //  - a piece fused into an assembly (or fixed by a fusion) comes free as its own loose body
+  //  - prunable growth (a vine curtain) is cut away
+  //  - anything else has nothing to cut
+  sever(entity, point) {
+    if (!entity?.body) return { ok: false, reason: "nothing" };
+    const tags = entity.piece.tags ?? [];
+    if (entity.piece.swing && entity.body.isFixed() && entity.graftedTo) return this.splitSpan(entity, point);
+    if (tags.includes("prunable")) {
+      this.removePiece(entity.piece.id);
+      this.events.push({ type: "withered", entity });
+      return { ok: true, cuts: [point], kind: "growth" };
+    }
+    const assembly = this.assemblyOf(entity);
+    const wasLoose = (entity.piece.body ?? "static") === "dynamic";
+    if (wasLoose && (assembly.length > 1 || entity.body.isFixed())) {
+      this.detach(entity, assembly);
+      this.fusions = this.fusions.filter(f => f.a !== entity.piece.id && f.b !== entity.piece.id);
+      return { ok: true, cuts: [point], kind: "fusion" };
+    }
+    return { ok: false, reason: "nothing" };
+  }
+
+  // Frees one member of a fused assembly as its own loose body, where it is.
+  detach(entity, assembly) {
+    const { RAPIER } = this;
+    if (assembly.length === 1) {
+      entity.body.setBodyType(RAPIER.RigidBodyType.Dynamic, true);
+      return;
+    }
+    const world = this.worldPose(entity);
+    this.byCollider.delete(entity.collider.handle);
+    this.physics.removeCollider(entity.collider, false);
+    const body = this.physics.createRigidBody(RAPIER.RigidBodyDesc.dynamic()
+      .setTranslation(world.t.x, world.t.y, world.t.z).setRotation(world.q)
+      .setLinearDamping(0.05).setAngularDamping(0.2).setCcdEnabled(true));
+    this.attachCollider(entity, body, { t: ZERO, q: IDENTITY });
+    // What's left: if nothing loose remains fused to anything, it stays as it was (fixed or loose).
+    assembly[0] === entity ? assembly[1].body.wakeUp() : assembly[0].body.wakeUp();
+  }
+
+  // Splits a grafted span at the cut. Each half hangs from the post it was fused to.
+  splitSpan(span, point) {
+    const { piece } = span;
+    const swing = piece.swing;
+    const axisIndex = swing.axis === "z" ? 2 : 0;
+    const pose = this.worldPose(span);
+    const axisLocal = axisIndex === 2 ? { x: 0, y: 0, z: 1 } : { x: 1, y: 0, z: 0 };
+    const dir = qrotate(pose.q, axisLocal);
+    const half = swing.length / 2;
+    const rootEnd = sub(pose.t, scale(dir, half));
+    const rel = sub(point, rootEnd);
+    const along = rel.x * dir.x + rel.y * dir.y + rel.z * dir.z;
+    // The far half hangs from where the span was fused (the anchor's landing); any overhang onto the
+    // far deck goes with the cut.
+    const reachLength = span.graftLanding
+      ? Math.min(swing.length, length3(sub(span.graftLanding, rootEnd)) - 0.25) // pivot just off the far deck's lip
+      : swing.length;
+    const farEnd = add(rootEnd, scale(dir, reachLength));
+    const s = Math.max(0.4, Math.min(reachLength - 0.4, along));
+    const cut = add(rootEnd, scale(dir, s));
+
+    const anchorId = span.graftedTo;
+    const hinge = this.hinges.get(piece.id);
+    this.removePiece(piece.id);
+    this.fusions = this.fusions.filter(f => f.a !== piece.id && f.b !== piece.id);
+
+    const make = (suffix, from, length, hangFrom, parentId, rootAnchor) => {
+      const size = [...piece.size];
+      size[axisIndex] = length;
+      const centre = add(from, scale(dir, (suffix === "root" ? 1 : -1) * length / 2));
+      const half = {
+        ...piece,
+        id: `${piece.id}-${suffix}`,
+        name: `Cut ${piece.name.toLowerCase().replace(/^hanging /, "")}`,
+        pos: [centre.x, centre.y, centre.z],
+        rot: undefined,
+        size,
+        swing: { ...swing, root: [hangFrom.x, hangFrom.y, hangFrom.z], length, rootAnchor },
+        scarred: true
+      };
+      const entity = this.addPiece(half);
+      entity.body.setRotation(pose.q, true);
+      entity.body.setTranslation(centre, true);
+      this.addHinge({ piece: half.id, parent: parentId, at: [hangFrom.x, hangFrom.y, hangFrom.z], axis: hinge?.axis ?? [0, 0, 1] });
+      this.events.push({ type: "added", entity });
+      return entity;
+    };
+    const rootSide = make("root", rootEnd, s, rootEnd, hinge?.parent, swing.rootAnchor);
+    const farSide = make("far", farEnd, reachLength - s, farEnd, anchorId, anchorId);
+    return { ok: true, cuts: [cut], kind: "span", halves: [rootSide, farSide] };
   }
 
   // Sets a body's pose directly (used when a grafted vine pulls taut).

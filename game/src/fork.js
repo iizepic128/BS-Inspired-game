@@ -10,7 +10,9 @@
 //  - A hanging piece with a settle place (the broken lift) takes only on what it belongs to, and
 //    locks into that place. Neither can be fused anywhere else, so the climb can't be broken by
 //    an accidental graft.
-//  - Fusing never comes undone here. Prune, later, is the only cut.
+//  - Fusing never comes undone. Prune (Q, once earned) is the only cut, and it leaves a scar.
+//  - Every fuse and every cut costs 1 resin. With an empty tank the fork can still seat a tine,
+//    but it can't fuse. Reaching zero is allowed: that soft-lock is a design choice, not a bug.
 //
 // No DOM and no three.js: the game reads `prompt`, `status` and the messages tap() returns.
 
@@ -26,15 +28,17 @@ const tagsOf = entity => entity.piece.tags ?? [];
 const graftable = entity => !!entity && !!entity.body && !tagsOf(entity).includes("invisible") && !tagsOf(entity).includes("nograft");
 
 export class GraftingFork {
-  constructor(world, player) {
+  constructor(world, player, run) {
     this.world = world;
     this.player = player;
+    this.run = run;
     this.seated = null;      // { entity, local } first tine, held at a point on that entity's body
     this.events = [];        // { type: "fused" | "seated" | "lifted", ... } drained by the view
   }
 
   get status() {
-    return this.seated ? `Tine seated: ${labelOf(this.seated.entity)}` : "Graft ready";
+    const verbs = this.run?.knows.prune ? "Graft · Prune" : "Graft";
+    return this.seated ? `Tine seated: ${labelOf(this.seated.entity)}` : `${verbs} ready`;
   }
 
   // What the reticle is on, within reach. Returns { entity, point, distance } or null.
@@ -60,18 +64,44 @@ export class GraftingFork {
 
   // The line under the reticle, for the HUD.
   prompt(target = this.aim()) {
-    if (!target) return this.seated ? "Q · Lift the tine" : "";
+    if (!target) return "";
     const name = labelOf(target.entity);
-    if (!this.seated) return `E · Seat the tine: ${name}`;
-    if (target.entity.body === this.seated.entity.body) return `${name} · tine seated here`;
+    const prune = this.run?.knows.prune && this.prunable(target.entity) ? "   Q · Prune" : "";
+    if (!this.seated) return `E · Seat the tine: ${name}${prune}`;
+    if (target.entity.body === this.seated.entity.body) return `E · Lift the tine from ${name}`;
     return `E · Fuse to ${name}`;
+  }
+
+  prunable(entity) {
+    const tags = tagsOf(entity);
+    if (tags.includes("prunable")) return true;
+    if (entity.piece.swing && entity.graftedTo && entity.body.isFixed()) return true;
+    const loose = (entity.piece.body ?? "static") === "dynamic";
+    return loose && (entity.body.isFixed() || this.world.assemblyOf(entity).length > 1);
+  }
+
+  // Q: cut at the aim point. Needs Prune and 1 resin.
+  prune() {
+    if (!this.run?.knows.prune) return null;
+    const target = this.aim();
+    if (!target) return "The shears close on nothing.";
+    if (!this.prunable(target.entity)) return `Nothing on the ${labelOf(target.entity).toLowerCase()} to cut.`;
+    if (!this.run.canAfford("prune")) return "The fork is dry. A cut needs resin.";
+    if (this.seated && this.world.assemblyOf(target.entity).includes(this.seated.entity)) this.seated = null;
+    const result = this.world.sever(target.entity, target.point);
+    if (!result.ok) return `Nothing on the ${labelOf(target.entity).toLowerCase()} to cut.`;
+    this.run.spend("prune");
+    this.events.push({ type: "pruned", entity: target.entity, points: result.cuts, kind: result.kind });
+    if (result.kind === "span") return "The shears bite through. Both halves recoil and swing back to their posts. The scar stays.";
+    if (result.kind === "growth") return "You cut the growth away. It withers. The scar stays.";
+    return `You cut the ${labelOf(target.entity).toLowerCase()} free. Where it was fused, a scar knot stays.`;
   }
 
   lift() {
     if (!this.seated) return null;
     this.seated = null;
     this.events.push({ type: "lifted" });
-    return "You lift the tine. Nothing was fused.";
+    return "You lift the tine. Nothing was fused, nothing spent.";
   }
 
   tap() {
@@ -87,7 +117,8 @@ export class GraftingFork {
     }
 
     const first = this.seated.entity;
-    if (entity.body === first.body) return "The tine is already seated there.";
+    if (entity.body === first.body) return this.lift();
+    if (!this.run.canAfford("graft")) return "The fork is dry. It needs resin to fuse.";
 
     if (first.piece.swing) return this.graftSpan(first, entity);
     if (first.piece.settle) return this.graftSettle(first, entity);
@@ -95,6 +126,7 @@ export class GraftingFork {
     const firstPoint = this.worldPoint(this.seated);
     const result = this.world.fuse(first, entity, midpoint(firstPoint, point));
     if (!result.ok) return this.refusal(result.reason, entity);
+    this.run.spend("graft");
     this.seated = null;
     this.events.push({ type: "fused", a: first, b: entity, points: [firstPoint, point] });
     return this.world.isFixed(entity) || this.world.isFixed(first)
@@ -121,6 +153,9 @@ export class GraftingFork {
     this.world.place(span, { t: centre, q });
     const result = this.world.fuse(span, target, landing);
     if (!result.ok) return this.refusal(result.reason, target);
+    this.run.spend("graft");
+    span.graftedTo = target.piece.id;
+    span.graftLanding = landing;
     this.seated = null;
     this.events.push({ type: "fused", a: span, b: target, points: [root, landing] });
     return tagsOf(span).includes(LIVING)
@@ -137,6 +172,8 @@ export class GraftingFork {
     this.world.place(piece, { t: pos, q: qeuler(settle.rot) });
     const result = this.world.fuse(piece, target, pos);
     if (!result.ok) return this.refusal(result.reason, target);
+    this.run.spend("graft");
+    piece.graftedTo = target.piece.id;
     this.seated = null;
     this.events.push({ type: "fused", a: piece, b: target, points: [this.nearestOn(target, pos)] });
     return `The ${what} swings up and fuses to the ${labelOf(target).toLowerCase()}. It holds level.`;
