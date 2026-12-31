@@ -88,7 +88,7 @@ button { font: inherit; }
   isolation: isolate;
 }
 
-#world3d, #view {
+#world3d {
   display: block;
   width: 100%;
   height: 100%;
@@ -96,7 +96,6 @@ button { font: inherit; }
   touch-action: none;
 }
 #world3d { position: absolute; inset: 0; }
-#view { display: none; }
 
 .vignette {
   position: absolute;
@@ -105,6 +104,14 @@ button { font: inherit; }
   background:
     linear-gradient(180deg, rgba(7, 16, 12, .12), transparent 25%, transparent 65%, rgba(3, 10, 7, .28)),
     radial-gradient(ellipse at center, transparent 42%, rgba(4, 10, 8, .34) 100%);
+}
+
+.damage-flash {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(190, 48, 34, .35), rgba(190, 48, 34, .95));
 }
 
 .reticle {
@@ -129,18 +136,6 @@ button { font: inherit; }
   background: #e3b866;
   box-shadow: 0 0 6px rgba(227, 184, 102, .9);
 }
-.reticle.hit::before, .reticle.hit::after {
-  position: absolute;
-  top: 5px;
-  left: 1px;
-  width: 10px;
-  height: 1px;
-  background: #f0dda0;
-  box-shadow: 0 0 5px rgba(240, 221, 160, .9);
-  content: "";
-}
-.reticle.hit::before { transform: rotate(45deg); }
-.reticle.hit::after { transform: rotate(-45deg); }
 
 .hud-top, .hud-bottom {
   position: absolute;
@@ -395,3 +390,4 @@ kbd {
   .interaction { min-width: 120px; max-width: 190px; font-size: 9px; }
   .control-grid { grid-template-columns: repeat(2, auto); gap: 7px; }
 }
+.primary-button:disabled { opacity: .4; cursor: not-allowed; }

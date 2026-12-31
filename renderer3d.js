@@ -1,6 +1,10 @@
 (() => {
   "use strict";
 
+  const RAIN_DROPS = 700;
+  const RAIN_SPREAD = 18;
+  const RAIN_HEIGHT = 8;
+
   const vertexSource = `
     attribute vec3 aPosition;
     attribute vec3 aNormal;
@@ -120,7 +124,11 @@
     const dynamicBuffer = gl.createBuffer();
     let staticCount = 0;
     let routeRevision = "";
-    let staticVertices = [];
+    const rainSeeds = Array.from({ length: RAIN_DROPS }, () => [Math.random(), Math.random(), Math.random()]);
+    const rainVertices = new Float32Array(RAIN_DROPS * 18);
+    for (let i = 0; i < rainVertices.length; i += 9) {
+      rainVertices.set([0, 0, 1, 0.47, 0.58, 0.54], i + 3);
+    }
 
     function triangle(target, a, b, c, color) {
       const ab = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
@@ -371,6 +379,23 @@
       box(target, x - 0.15, y, 7.15, 0.58, 0.48, 0.28, [0.6, 0.47, 0.25]);
     }
 
+    // Faces along yaw; the hair sits slightly back so the face stays visible.
+    function person(target, x, y, yaw, colors) {
+      const cosine = Math.cos(yaw);
+      const sine = Math.sin(yaw);
+      const part = (forward, side, z, depth, width, height, color) => box(target,
+        x + forward * cosine - side * sine, y + forward * sine + side * cosine,
+        z, depth, width, height, color, yaw);
+      for (const side of [-1, 1]) {
+        part(0, side * 0.1, 0, 0.16, 0.14, 0.55, colors.legs);
+        part(0, side * 0.28, 0.58, 0.13, 0.12, 0.6, colors.coat.map(channel => channel * 0.86));
+      }
+      part(0, 0, 0.5, 0.3, 0.44, 0.72, colors.coat);
+      part(0, 0, 1.14, 0.36, 0.52, 0.12, colors.shawl);
+      sphere(target, x, y, 1.42, 0.16, 0.16, 0.19, colors.skin, 9, 6);
+      sphere(target, x - 0.04 * cosine, y - 0.04 * sine, 1.5, 0.17, 0.17, 0.15, colors.hair, 9, 5);
+    }
+
     function createScene() {
       const vertices = [];
       const tileColors = {
@@ -445,6 +470,11 @@
           if (!world.state.resinHarvested) {
             sphere(vertices, sprite.x, sprite.y, 0.72, 0.2, 0.2, 0.28, [0.86, 0.6, 0.19], 8, 5);
           }
+        } else if (sprite.type === "survivor") {
+          person(vertices, sprite.x, sprite.y, Math.PI, {
+            legs: [0.2, 0.24, 0.19], coat: [0.56, 0.36, 0.22], shawl: [0.42, 0.58, 0.33],
+            skin: [0.71, 0.54, 0.4], hair: [0.17, 0.14, 0.11]
+          });
         } else if (sprite.type === "valve") {
           cylinder(vertices, sprite.x, sprite.y, 0, 0.4, 0.12, [0.25, 0.23, 0.17], 10);
           box(vertices, sprite.x - 0.28, sprite.y, 0.45, 0.5, 0.34, 0.28, [0.39, 0.32, 0.21]);
@@ -473,15 +503,33 @@
     }
 
     function createWarden() {
-      if (!world.warden.alive || !world.state.waterDiverted) return [];
+      if (!world.state.waterDiverted) return [];
       const vertices = [];
       const { x, y } = world.warden;
-      box(vertices, x, y, 0.18, 0.48, 0.38, 0.85, [0.32, 0.35, 0.27], world.warden.facing || 0);
-      sphere(vertices, x, y, 1.15, 0.22, 0.22, 0.25, [0.56, 0.5, 0.34], 8, 4);
-      box(vertices, x - 0.05, y, 1.23, 0.46, 0.42, 0.12, [0.24, 0.28, 0.22], world.warden.facing || 0);
-      box(vertices, x - 0.04, y + 0.1, 0.42, 0.12, 0.12, 0.57, [0.27, 0.3, 0.25], -0.1);
-      box(vertices, x - 0.04, y - 0.1, 0.42, 0.12, 0.12, 0.57, [0.27, 0.3, 0.25], 0.1);
+      person(vertices, x, y, world.warden.facing, {
+        legs: [0.2, 0.22, 0.18], coat: [0.32, 0.35, 0.27], shawl: [0.6, 0.27, 0.18],
+        skin: [0.66, 0.52, 0.38], hair: [0.2, 0.24, 0.18]
+      });
+      if (world.warden.alert > 0) sphere(vertices, x, y, 1.86, 0.05, 0.05, 0.05, [0.95, 0.4, 0.24], 8, 4);
       return vertices;
+    }
+
+    // Streaks are fixed in the world and wrap around the camera, so walking moves through the rain.
+    function updateRain(eye, seconds) {
+      const wrap = (value, center, span) => center + ((value - center) % span + span * 1.5) % span - span / 2;
+      for (let i = 0; i < RAIN_DROPS; i += 1) {
+        const [seedX, seedY, seedZ] = rainSeeds[i];
+        const x = wrap(seedX * RAIN_SPREAD, eye[0], RAIN_SPREAD);
+        const y = wrap(seedY * RAIN_SPREAD, eye[1], RAIN_SPREAD);
+        const z = RAIN_HEIGHT * (1 - (seedZ + seconds * 1.5) % 1);
+        const offset = i * 18;
+        rainVertices[offset] = x;
+        rainVertices[offset + 1] = y;
+        rainVertices[offset + 2] = z;
+        rainVertices[offset + 9] = x + 0.03;
+        rainVertices[offset + 10] = y + 0.02;
+        rainVertices[offset + 11] = z + 0.34;
+      }
     }
 
     function createWeapon() {
@@ -532,7 +580,7 @@
 
     function upload(buffer, vertices, usage) {
       gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(vertices), usage);
+      gl.bufferData(gl.ARRAY_BUFFER, vertices instanceof Float32Array ? vertices : new Float32Array(vertices), usage);
     }
 
     function bindBuffer(buffer) {
@@ -547,7 +595,7 @@
     }
 
     function updateStaticMesh() {
-      staticVertices = createScene();
+      const staticVertices = createScene();
       staticCount = staticVertices.length / 9;
       upload(staticBuffer, staticVertices, gl.STATIC_DRAW);
       routeRevision = `${world.state.bridgeOpen}:${world.state.waterDiverted}:${world.state.resinHarvested}`;
@@ -594,6 +642,11 @@
         bindBuffer(dynamicBuffer);
         gl.drawArrays(gl.TRIANGLES, 0, dynamicVertices.length / 9);
       }
+
+      updateRain(eye, performance.now() / 1000);
+      upload(dynamicBuffer, rainVertices, gl.DYNAMIC_DRAW);
+      bindBuffer(dynamicBuffer);
+      gl.drawArrays(gl.LINES, 0, RAIN_DROPS * 2);
 
       const weaponVertices = createWeapon();
       if (weaponVertices.length) {
