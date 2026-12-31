@@ -744,32 +744,41 @@ check("wet crown: cutting the crew gangway anchor cuts the gangway", () => {
   expect(g.run.state.wc?.gangwayCut, `gangway: ${cut}`);
 });
 
-check("fallen petal: the ghost span takes only on the anchor Trace reveals", () => {
+check("fallen petal: the listening stump teaches Trace; the cut root span takes only on the ghost anchor Trace reveals", () => {
   const g = fresh(fallenPetal.entries.center, fallenPetal);
   run(g, 0.5);
   g.run.resin = 6;
-  lookAt(g.player, -1.6, 0.6, -0.4);
-  const learned = interact(g.world, g.player, g.fork, g.run);
+  const learned = g.run.use(ent(g, "fp-stump"));
   expect(g.run.knows.trace, `stump: ${learned}`);
-  climbTo(g, -4.25, -1.5, 3);
-  climbTo(g, -7, -1.5, 2);
-  climbTo(g, -7, -9.4, 5);
-  lookAt(g.player, -7, 0.1, -10.15); g.fork.tap();
-  expect(g.fork.seated?.entity === ent(g, "fp-ghost-span"), "didn't seat on the ghost span");
-  lookAt(g.player, -5.6, 0.8, -16.4);
+  climbTo(g, -1.5, 29, 3);
+  climbTo(g, -6.5, 29, 3);
+  climbTo(g, -6.5, 18.2, 4);
+  const slat = ent(g, "fp-root-span").piece.pos;
+  lookAt(g.player, slat[0], slat[1], slat[2]); g.fork.tap();
+  expect(g.fork.seated?.entity === ent(g, "fp-root-span"), `didn't seat on the root span at ${fmt(g.player.position)}`);
+  lookAt(g.player, -5.4, 12.6, 17.0);
   const before = g.fork.tap();
-  expect(!ent(g, "fp-ghost-span").body.isFixed(), `took before Trace: ${before}`);
-  g.fork.lift();
+  expect(!g.world.entities.get("fp-root-span-knit"), `took before Trace: ${before}`);
   const pulse = g.run.trace(g.player.eye);
-  expect(!ent(g, "fp-ghost-anchor").hidden, `trace: ${pulse}`);
+  expect(!ent(g, "fp-ghost-anchor").hidden && !ent(g, "fp-ghost-strand").hidden, `trace: ${pulse}`);
   run(g, 0.1);
-  lookAt(g.player, -7, 0.1, -10.15); g.fork.tap();
-  lookAt(g.player, -5.6, 0.8, -16.4);
+  if (!g.fork.seated) { lookAt(g.player, slat[0], slat[1], slat[2]); g.fork.tap(); }
+  lookAt(g.player, -5.4, 12.6, 17.0);
   const after = g.fork.tap();
-  expect(ent(g, "fp-ghost-span").body.isFixed(), `after Trace: ${after}`);
-  run(g, 0.2);
-  climbTo(g, -7, -24, 6);
-  expect(g.player.position.z < -22 && g.player.grounded, `didn't reach the yard: ${fmt(g.player.position)}`);
+  expect(g.world.entities.get("fp-root-span-knit"), `after Trace: ${after}`);
+  run(g, 0.3);
+  const walkTo = (x, z, t) => run(g, t, () => { g.run.noteStrand(g.player.position); const p = g.player.position; if (Math.hypot(p.x - x, p.z - z) < 0.35) return {}; face(g.player, x, z); return { forward: 1 }; });
+  walkTo(-6.5, 8, 6);
+  walkTo(-6.5, -2, 5);
+  walkTo(-4, -4, 3);
+  expect(g.player.position.z < -1 && g.player.grounded && g.run.state.goals?.["fallen-petal"] === "root", `didn't reach the yard by the root way: ${fmt(g.player.position)}`);
+});
+
+check("fallen petal: the civic walkway is cut past the barrier, as in Spark", () => {
+  const g = fresh(fallenPetal.entries.center, fallenPetal);
+  run(g, 0.5);
+  climbTo(g, 0, 4, 8);
+  expect(!(g.player.position.z < 6.5 && g.player.position.y > 11.5), `crossed the cut at ${fmt(g.player.position)}`);
 });
 
 const L = id => LEVELS[id];

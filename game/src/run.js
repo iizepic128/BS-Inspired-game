@@ -102,7 +102,7 @@ export class Run {
     }
     this.events.push({ type: "trace", found: found.length });
     if (!found.length) return "The pulse runs out through the wood and finds nothing hidden.";
-    return `The pulse lights what was cut: ${found.map(e => e.piece.name.toLowerCase()).join(", ")}.`;
+    return `The pulse lights what was cut: ${found.map(e => (e.piece.name ?? e.piece.id).toLowerCase()).join(", ")}.`;
   }
 
   // Which strand Mara is walking, from the zones a district marks.

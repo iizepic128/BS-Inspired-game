@@ -278,7 +278,9 @@ export class GraftingFork {
     for (const [id, e] of this.world.entities) if (e.piece.spanOf === span.piece.id) this.world.removePiece(id);
     this.world.removePiece(span.piece.id);
     const deck = this.world.addPiece({ id: `${span.piece.id}-knit`, name: span.piece.name, shape: "box",
-      pos: [root.x + along.x / 2, root.y + along.y / 2 - 0.08, root.z + along.z / 2], size: [1.5, 0.16, reach + 0.4],
+      // Spark pivots sit just under the deck line; lift the knit deck so its top meets the walkways
+      // instead of leaving a lip at each end.
+      pos: [root.x + along.x / 2, root.y + along.y / 2 + 0.04, root.z + along.z / 2], size: [1.5, 0.16, reach + 0.4],
       rot: [pitch, yaw, 0], tags: ["deck", "invisible-mesh", "nograft"] });
     span.graftedTo = target.piece.id;
     if (span.piece.storyFlag) { this.run.flags[span.piece.storyFlag] = true; this.run.noteFlag?.(span.piece.storyFlag); }
