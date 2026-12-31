@@ -1,6 +1,8 @@
 // Draws a level with three.js and keeps moving pieces in step with physics.
 import * as THREE from "three";
 import { Storm } from "./storm.js";
+import { makeTextures, textureKind } from "./textures.js";
+import { dress } from "./dress.js";
 
 const FOG = 0x0d1a17;
 
@@ -37,8 +39,63 @@ export class View {
     this.flareT = 0;
     this.residents = [];
     this.tine = this.makeTine();
+    this.textures ??= makeTextures();
+    this.textureCache = new Map();
+    dress(this.scene, world, level);
     for (const [id, entity] of world.entities) this.addPiece(id, entity);
+    for (const [id, entity] of world.entities) if (entity.hideMesh && this.meshes.get(id)) this.meshes.get(id).visible = false;
+    if (this.fork) this.camera.remove(this.fork);
+    this.fork = this.makeFork();
+    this.camera.add(this.fork);
+    this.scene.add(this.camera);
   }
+
+  // A texture for a piece, repeated by its size so planks and bark keep a real-world scale.
+  textureFor(piece) {
+    const kind = textureKind(piece);
+    if (!kind) return null;
+    const key = `${kind}:${piece.color}`;
+    if (!this.textureCache.has(key)) this.textureCache.set(key, this.textures[kind](piece.color ?? 0x888888));
+    const t = this.textureCache.get(key).clone();
+    t.needsUpdate = true;
+    const [a, b] = piece.shape === "cylinder" ? [piece.size[0] * 2, piece.size[1]] : [Math.max(piece.size[0], piece.size[2]), Math.min(piece.size[0], piece.size[2])];
+    t.repeat.set(Math.max(1, a / 2), Math.max(1, b / 2));
+    return t;
+  }
+
+  // The grafting fork in Mara's hand: a handle, two tines, a resin bead, and a vial when carrying water.
+  makeFork() {
+    const g = new THREE.Group();
+    const brass = new THREE.MeshStandardMaterial({ color: 0xb08d45, metalness: 0.7, roughness: 0.35 });
+    const wood = new THREE.MeshStandardMaterial({ color: 0x5a3b2a, roughness: 0.8 });
+    const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.03, 0.32, 8), wood);
+    handle.rotation.x = Math.PI / 2; handle.position.z = 0.12;
+    const yoke = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.02, 0.02), brass);
+    yoke.position.z = -0.04;
+    const tineGeo = new THREE.CylinderGeometry(0.008, 0.005, 0.22, 6);
+    this.tines = [-1, 1].map(sx => {
+      const t = new THREE.Mesh(tineGeo, brass);
+      t.rotation.x = Math.PI / 2; t.position.set(sx * 0.04, 0, -0.15);
+      g.add(t);
+      return t;
+    });
+    this.bead = new THREE.Mesh(new THREE.SphereGeometry(0.02, 10, 8),
+      new THREE.MeshStandardMaterial({ color: 0xffb04a, emissive: 0xd07a20, emissiveIntensity: 1.5 }));
+    this.bead.position.set(0, 0.03, 0.0);
+    this.vial = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.07, 10),
+      new THREE.MeshStandardMaterial({ color: 0x6fb3c4, transparent: true, opacity: 0.7, emissive: 0x2a6070, emissiveIntensity: 0.6 }));
+    this.vial.position.set(0.05, 0.02, 0.05);
+    this.vial.visible = false;
+    g.add(handle, yoke, this.bead, this.vial);
+    g.position.set(0.22, -0.2, -0.42);
+    g.rotation.set(0.1, -0.15, 0);
+    g.traverse(o => { o.castShadow = false; });
+    this.forkAnim = { jab: 0, shear: 0 };
+    return g;
+  }
+
+  jab() { this.forkAnim.jab = 1; }
+  shear() { this.forkAnim.shear = 1; }
 
   dispose() {
     this.scene.traverse(obj => {
@@ -73,8 +130,10 @@ export class View {
       : new THREE.BoxGeometry(...piece.size);
     const isLamp = tags.includes("lamp");
     const isWater = tags.includes("water");
+    const map = this.textureFor(piece);
     const material = new THREE.MeshStandardMaterial({
-      color: piece.color ?? 0x888888,
+      map,
+      color: map ? 0xffffff : piece.color ?? 0x888888,
       roughness: isWater ? 0.15 : 0.85,
       metalness: 0,
       emissive: isLamp ? piece.color : 0x000000,
@@ -99,6 +158,11 @@ export class View {
     this.meshes.set(id, mesh);
 
     if (isLamp) {
+      // A brass cage around the lamp.
+      const cage = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(...piece.size.map(v => v * 1.35))),
+        new THREE.LineBasicMaterial({ color: 0x8a6d3a }));
+      cage.position.copy(mesh.position);
+      this.scene.add(cage);
       const light = new THREE.PointLight(0xffb45a, tags.includes("beacon") ? 60 : 18, 14, 2);
       light.position.set(...piece.pos);
       this.scene.add(light);
@@ -266,6 +330,17 @@ export class View {
     }
     this.camera.position.set(eye.x, eye.y, eye.z);
     this.camera.rotation.set(player.pitch, player.yaw, 0);
+    if (this.fork) {
+      const a = this.forkAnim;
+      a.jab = Math.max(0, a.jab - dt * 5);
+      a.shear = Math.max(0, a.shear - dt * 3);
+      const bob = Math.sin(performance.now() / 260) * 0.004;
+      this.fork.position.set(0.22 - a.shear * 0.2, -0.2 + bob + a.shear * 0.08, -0.42 - Math.sin(a.jab * Math.PI) * 0.12);
+      const close = Math.sin(a.shear * Math.PI) * 0.035;
+      this.tines[0].position.x = -0.04 + close;
+      this.tines[1].position.x = 0.04 - close;
+      this.vial.visible = !!this.carrying;
+    }
     this.renderer.render(this.scene, this.camera);
   }
 }

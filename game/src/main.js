@@ -92,6 +92,9 @@ async function start() {
     }
     const forkEvents = fork.events.splice(0);
     for (const e of forkEvents) sound.play({ fused: "graft", seated: "seat", pruned: "cut" }[e.type]);
+    if (forkEvents.some(e => e.type === "seated" || e.type === "fused")) view.jab();
+    if (forkEvents.some(e => e.type === "pruned")) view.shear();
+    view.carrying = !!run.sample;
     view.handleForkEvents(forkEvents);
 
     const runEvents = run.events.splice(0);
