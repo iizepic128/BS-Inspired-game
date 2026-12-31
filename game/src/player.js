@@ -13,7 +13,8 @@ const JUMP_SPEED = 6.5;              // about a metre of jump height: clears an 
 const PLAYER_GRAVITY = -20;            // snappier than world gravity, as most first-person games are
 const MAX_PITCH = Math.PI / 2 - 0.05;
 const FOOTING_INTERVAL = 0.25;         // seconds between "last firm footing" checks
-const FOOTING_MARGIN = 0.7;            // a spot only counts as firm if the deck extends this far around it
+const FOOTING_MARGIN = 0.7;
+const MASS = 70;            // a spot only counts as firm if the deck extends this far around it
 
 export class Player {
   constructor(world, spawn) {
@@ -31,7 +32,7 @@ export class Player {
     this.controller.enableAutostep(0.4, 0.2, false);
     this.controller.enableSnapToGround(0.35);
     this.controller.setApplyImpulsesToDynamicBodies(true);
-    this.controller.setCharacterMass(70);
+    this.controller.setCharacterMass(MASS);
 
     this.yaw = spawn.yaw ?? 0;         // 0 looks down -z
     this.pitch = -0.08;
@@ -70,7 +71,9 @@ export class Player {
     const vx = (-sin * forward + cos * right) * speed;
     const vz = (-cos * forward - sin * right) * speed;
 
-    if (this.grounded && input.jump) this.verticalSpeed = JUMP_SPEED;
+    // Jump only off real footing: touching a wall can read as grounded, and chaining jumps off walls
+    // would let Mara climb anything.
+    if (this.grounded && input.jump && this.verticalSpeed <= 0 && this.supported()) this.verticalSpeed = JUMP_SPEED;
     this.verticalSpeed += PLAYER_GRAVITY * dt;
 
     const desired = { x: vx * dt, y: this.verticalSpeed * dt, z: vz * dt };
@@ -81,12 +84,38 @@ export class Player {
     // Bumping a ceiling stops upward motion.
     if (this.verticalSpeed > 0 && moved.y < desired.y * 0.5) this.verticalSpeed = 0;
 
+    this.pressDown(dt);
+
     const p = this.body.translation();
     const next = { x: p.x + moved.x, y: p.y + moved.y, z: p.z + moved.z };
     this.body.setNextKinematicTranslation(next);
 
     this.trackFooting(dt, next);
     if (next.y < this.world.level.fallLimitY) this.respawn();
+  }
+
+  // Is there something under her feet (not just beside her)?
+  supported() {
+    const { RAPIER, physics } = this.world;
+    const p = this.body.translation();
+    for (const [dx, dz] of [[0, 0], [0.2, 0], [-0.2, 0], [0, 0.2], [0, -0.2]]) {
+      const ray = new RAPIER.Ray({ x: p.x + dx, y: p.y, z: p.z + dz }, { x: 0, y: -1, z: 0 });
+      if (physics.castRay(ray, HALF_HEIGHT + RADIUS + 0.12, true, undefined, undefined, this.collider)) return true;
+    }
+    return false;
+  }
+
+  // Mara's weight on whatever loose thing she stands on, pressed in where her feet touch it.
+  // This is what makes an unfused heap slump and a precarious trunk roll out from under her.
+  pressDown(dt) {
+    const n = this.controller.numComputedCollisions();
+    for (let i = 0; i < n; i += 1) {
+      const hit = this.controller.computedCollision(i);
+      const body = hit?.collider?.parent();
+      if (!body || !body.isDynamic() || !hit.normal2 || hit.normal2.y < 0.5) continue;
+      const point = hit.witness2 ?? body.translation();
+      body.applyImpulseAtPoint({ x: 0, y: -MASS * 9.81 * dt, z: 0 }, point, true);
+    }
   }
 
   // Remembers the last place the player stood on solid, static deck well away from an edge.

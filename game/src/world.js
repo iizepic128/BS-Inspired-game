@@ -64,7 +64,7 @@ export class GameWorld {
 
   attachCollider(entity, body, local) {
     const desc = colliderDesc(this.RAPIER, entity.piece)
-      .setFriction(0.8)
+      .setFriction(entity.piece.friction ?? 0.8)
       .setDensity(density(entity.piece))
       .setTranslation(local.t.x, local.t.y, local.t.z)
       .setRotation(local.q);

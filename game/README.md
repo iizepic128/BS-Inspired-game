@@ -47,6 +47,7 @@ channel, the gap being unjumpable, and loose crates. Playing it is still the rea
 - `src/input.js`, `src/hud.js`: keyboard and mouse; objective, prompt, fork status and messages.
 - `src/audio.js`, `src/storm.js`, `src/intro.js`: synthesized sound, the monsoon, the arrival captions.
 - `src/levels/opening.js`: the crash deck, both routes and the Rain Mast, as plain data.
+- `src/levels/center.js`: Calyx Center and the Archive. `src/levels/index.js` lists every district.
 - `tests/run-tests.mjs`: headless checks.
 - `vendor/`: three.js r188 and Rapier 0.21 (compat build), with their licences.
 
@@ -67,7 +68,17 @@ Done (the opening, crash deck to Rain Mast):
 
 - intro: fade from black, three captions, the beacon flares; any key skips
 - storm: rain around the camera, lightning, thunder; synthesized sounds for the fork (no audio files)
+- gondola from the Rain Mast to Calyx Center; districts carry the run over (resin, verbs, things taken stay gone)
 
-Next: the gondola, Calyx Center and the petals.
+Done (Calyx Center):
+- single strand: one civic avenue into a ring around the moat; six petal gates (districts not in the port yet)
+- the moat vine grafts across to the Archive island
+- the Archive, hard way: fuse the six slick crates into a staircase and climb in through the clerestory
+- the Archive, long way: strangler seal (Prune), floodgate (needs Divert), counterweight seam (needs Trace),
+  then a resin set lifts the door. Divert and Trace come with Wet Crown and Fallen Petal.
+- reading the ledgers ends the run and says how Mara got in; Begin again restarts
+- resin in the Center: two blooms, a pod, the larger tank (+2 capacity, once per run)
+
+Next: the six petal districts, residents, Trace, Divert, Drain, then the art pass.
 Decided (Ivy, Dec 31): crate-to-crate grafts stay allowed, unlike the Spark code (one side living),
 so the Archive's hard way (six crates fused into a staircase) works.

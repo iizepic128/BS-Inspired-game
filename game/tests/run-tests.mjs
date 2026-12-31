@@ -4,6 +4,7 @@ import RAPIER from "../vendor/rapier.mjs";
 import { GameWorld } from "../src/world.js";
 import { Player } from "../src/player.js";
 import { opening } from "../src/levels/opening.js";
+import { center } from "../src/levels/center.js";
 import { GraftingFork } from "../src/fork.js";
 import { Run } from "../src/run.js";
 import { interact } from "../src/interact.js";
@@ -11,8 +12,8 @@ import { interact } from "../src/interact.js";
 const STEP = 1 / 60;
 await RAPIER.init();
 
-function fresh(spawn = opening.spawn) {
-  const world = new GameWorld(RAPIER, opening);
+function fresh(spawn = opening.spawn, level = opening) {
+  const world = new GameWorld(RAPIER, level);
   const player = new Player(world, spawn);
   const runState = new Run(world);
   const fork = new GraftingFork(world, player, runState);
@@ -462,6 +463,89 @@ check("prune: the strangler curtain can be cut away to reach the nook", () => {
   lookAt(g.player, 19, -4.2, 19.0);
   const msg = g.fork.prune();
   expect(!ent(g, "curtain-nook").body, `curtain: ${msg}`);
+});
+
+const centre = spawn => fresh(spawn ?? center.entries.gondola, center);
+
+check("calyx center: the avenue leads from the gondola to the ring; the moat vine crosses to the island", () => {
+  const g = centre();
+  run(g, 0.5);
+  climbTo(g, 0, 13.4, 8);
+  expect(g.player.position.z < 14 && g.player.position.y > 0.6, `didn't reach the ring: ${fmt(g.player.position)}`);
+  lookAt(g.player, 0, 0.1, 11.85);
+  const a = g.fork.tap();
+  expect(g.fork.seated?.entity === ent(g, "moat-vine"), `vine: ${a}`);
+  lookAt(g.player, 1.4, 0.8, 4.6);
+  const b = g.fork.tap();
+  expect(ent(g, "moat-vine").body.isFixed(), `graft: ${b}`);
+  run(g, 0.2);
+  climbTo(g, 0, 4.4, 5);
+  const p = g.player.position;
+  expect(p.z < 5 && p.y > 0.6 && g.player.grounded, `didn't cross: ${fmt(p)}`);
+});
+
+check("calyx center: the Archive door stays shut until every lock is done", () => {
+  const g = centre({ pos: [-1.1, 0.05, 4.4], yaw: 0 });
+  run(g, 0.5);
+  const press = () => interact(g.world, g.player, g.fork, g.run);
+  lookAt(g.player, -1.1, 1.4, 3.25);
+  expect(/strangler/i.test(press()), "door didn't mention the strangler seal");
+  g.run.knows.prune = true;
+  lookAt(g.player, -1.1, 1.4, 3.25);
+  g.fork.prune();
+  run(g, 0.1);
+  lookAt(g.player, -1.1, 1.4, 3.1);
+  expect(/floodgate/i.test(press()), "door didn't mention the floodgate");
+  g.run.knows.divert = true; g.run.knows.trace = true; g.run.resin = 6;
+  g.run.tryFloodgate(); g.run.trySeam();
+  lookAt(g.player, -1.1, 1.4, 3.1);
+  const open = press();
+  expect(g.run.state.doorOpen, `door: ${open}`);
+});
+
+check("calyx center: unfused, the crate heap won't hold a climb to the clerestory", () => {
+  const g = centre({ pos: [3.2, 0.05, 4.4], yaw: 0 });
+  run(g, 1);
+  let inside = false;
+  run(g, 6, () => {
+    const p = g.player.position;
+    if (p.z < 2.6) inside = true;
+    const target = p.y < 1.0 ? [2.45, 3.62] : p.y < 1.8 ? [1.62, 3.7] : p.y < 2.6 ? [0.85, 3.8] : [1.05, 2.0];
+    face(g.player, target[0], target[1]);
+    return { forward: 1, jump: true };
+  });
+  expect(!inside, `climbed in over loose crates`);
+});
+
+check("calyx center: fuse the crates into a staircase, climb in, read the ledgers", () => {
+  const g = centre({ pos: [3.2, 0.05, 4.6], yaw: 0 });
+  run(g, 1);
+  g.run.resin = 6;
+  const press = () => interact(g.world, g.player, g.fork, g.run);
+  // Fusing by aim is covered above; here the order of the staircase is what matters.
+  const fuse = (a, b) => g.world.fuse(ent(g, a), b === "wall" ? ent(g, "archive-wall-s-low") : ent(g, b), g.world.worldPose(ent(g, a)).t);
+  const log = [];
+  for (const [a2, b2] of [["crate-1", "wall"], ["crate-2", "crate-1"], ["crate-3", "crate-2"], ["crate-4", "crate-2"], ["crate-5", "crate-4"], ["crate-6", "crate-5"]]) {
+    log.push(`${a2}->${b2}: ${JSON.stringify(fuse(a2, b2))}`);
+  }
+  run(g, 0.1);
+  const fixed = ["crate-1", "crate-2", "crate-3", "crate-4", "crate-5", "crate-6"].filter(id => ent(g, id).body.isFixed());
+  expect(fixed.length === 6, `only fixed: ${fixed.join(", ")} | ${log.join(" | ")}`);
+  let inside = false;
+  run(g, 8, () => {
+    const p = g.player.position;
+    if (p.z < 2.6) { inside = true; return {}; }
+    const target = p.y < 1.0 ? [2.45, 3.62] : p.y < 1.8 ? [1.62, 3.7] : p.y < 2.6 ? [0.85, 3.8] : [1.05, 2.0];
+    face(g.player, target[0], target[1]);
+    return { forward: 1, jump: true };
+  });
+  expect(inside, `never got in: ${fmt(g.player.position)}`);
+  run(g, 1);
+  face(g.player, 0, -1.2);
+  run(g, 3, () => (g.player.position.z > -0.9 ? { forward: 1 } : {}));
+  lookAt(g.player, 0, 0.8, -1.8);
+  const msg = press();
+  expect(g.run.state.ending === "window", `ledgers: ${msg}`);
 });
 
 let failed = 0;

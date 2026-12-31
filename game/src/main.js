@@ -1,4 +1,4 @@
-// Browser entry point: loads physics, builds the opening, runs the game loop.
+// Browser entry point: loads physics, runs the game loop, and moves Mara between districts.
 import RAPIER from "rapier";
 import { GameWorld } from "./world.js";
 import { Player } from "./player.js";
@@ -6,12 +6,11 @@ import { View } from "./view.js";
 import { Input } from "./input.js";
 import { Hud } from "./hud.js";
 import { GraftingFork } from "./fork.js";
-import { Run } from "./run.js";
+import { Run, FALL_DAMAGE } from "./run.js";
 import { interact, interactPrompt, store } from "./interact.js";
-import { FALL_DAMAGE } from "./run.js";
 import { Sound } from "./audio.js";
 import { playIntro } from "./intro.js";
-import { opening } from "./levels/opening.js";
+import { LEVELS } from "./levels/index.js";
 
 const STEP = 1 / 60;
 const MAX_STEPS_PER_FRAME = 5;
@@ -19,19 +18,33 @@ const MAX_STEPS_PER_FRAME = 5;
 async function start() {
   await RAPIER.init();
   const canvas = document.getElementById("game");
-  const world = new GameWorld(RAPIER, opening);
-  const player = new Player(world, opening.spawn);
-  const run = new Run(world);
-  const fork = new GraftingFork(world, player, run);
   const sound = new Sound();
-  const view = new View(canvas, world, sound);
+  const view = new View(canvas, sound);
   const input = new Input(canvas);
   const hud = new Hud();
-  hud.setObjective(opening.objective, opening.objectiveDetail);
+  const run = new Run(null);
+  run.districts = new Set(Object.keys(LEVELS));
+
+  // The current district: world, player and fork are rebuilt on each move; the run carries over.
+  let level, world, player, fork;
+  function enter(id, entryName) {
+    level = LEVELS[id];
+    world = new GameWorld(RAPIER, level);
+    const entry = level.entries?.[entryName] ?? level.entries?.start ?? level.spawn;
+    player = new Player(world, entry);
+    run.enter(world);
+    fork = new GraftingFork(world, player, run);
+    view.load(world, level);
+    const done = id === "opening" ? run.state.mastReached : id === "center" && run.state.ending;
+    hud.setObjective(done ? level.objectiveDone : level.objective, done ? level.objectiveDoneDetail : level.objectiveDetail);
+    window.calyx = { world, player, view, fork, run, level };
+  }
+  enter("opening", "start");
 
   const startScreen = document.getElementById("start-screen");
   const pauseHint = document.getElementById("pause-hint");
   let running = false;
+  let travelTo = null;
 
   const begin = () => {
     startScreen.hidden = true;
@@ -53,6 +66,69 @@ async function start() {
   document.getElementById("loading").hidden = true;
   document.getElementById("start-button").disabled = false;
 
+  function step(sample) {
+    player.update(STEP, sample);
+    if (sample.prune) {
+      const msg = fork.prune();
+      if (msg) hud.toast(msg);
+      if (msg && !fork.events.some(e => e.type === "pruned")) sound.play("refuse");
+    }
+    if (sample.store) { const msg = store(world, player, run); if (msg) hud.toast(msg); }
+    if (sample.use) {
+      hud.toast(interact(world, player, fork, run));
+      sound.play(fork.events.length || run.events.length ? "tap" : "refuse");
+    }
+    world.step(STEP);
+  }
+
+  function afterSteps(dt) {
+    for (const event of player.events.splice(0)) {
+      if (event.type !== "fell") continue;
+      const outcome = run.hurt(FALL_DAMAGE, "fall");
+      if (outcome !== "blackout") hud.toast("You catch yourself on firmer footing. Something tore.");
+    }
+    const forkEvents = fork.events.splice(0);
+    for (const e of forkEvents) sound.play({ fused: "graft", seated: "seat", pruned: "cut" }[e.type]);
+    view.handleForkEvents(forkEvents);
+
+    const runEvents = run.events.splice(0);
+    for (const e of runEvents) sound.play({ harvest: "harvest", drain: "seal", hurt: "hurt", learned: "seat", "door-open": "seal" }[e.type]);
+    for (const e of runEvents) {
+      if (e.type === "objective-done") hud.setObjective(level.objectiveDone, level.objectiveDoneDetail);
+      if (e.type === "blackout") {
+        hud.blackout();
+        hud.toast(e.spilled ? `You black out. You come to on firm footing; ${e.spilled} resin spilled.` : "You black out. You come to on firm footing.", 5);
+      }
+      if (e.type === "travel") travelTo = e;
+      if (e.type === "ending") showEnding(e.route);
+    }
+    for (const e of world.events) if (e.type === "withered") run.markGone(e.entity.piece.id);
+    view.handleWorldEvents(world.events.splice(0));
+    view.handleRunEvents(runEvents);
+    hud.setPrompt(interactPrompt(world, player, fork, run));
+    hud.setForkStatus(fork.status, run.resinText);
+    hud.setVitality(run.health, run.condition);
+    hud.update(dt);
+
+    if (travelTo) {
+      const { to, entry } = travelTo;
+      travelTo = null;
+      hud.blackout();
+      setTimeout(() => enter(to, entry), 350);
+    }
+  }
+
+  function showEnding(route) {
+    const card = document.getElementById("ending");
+    document.getElementById("ending-route").textContent = route === "door"
+      ? "You came in by the door: every verb, in its turn."
+      : "You came in by the clerestory, on a staircase of fused crates.";
+    card.hidden = false;
+    running = false;
+    document.exitPointerLock?.();
+  }
+  document.getElementById("replay-button").addEventListener("click", () => window.location.reload());
+
   let last = performance.now();
   let acc = 0;
   function frame(now) {
@@ -62,56 +138,28 @@ async function start() {
       acc += dt;
       let steps = 0;
       while (acc >= STEP && steps < MAX_STEPS_PER_FRAME) {
-        const sample = input.sample(STEP);
-        player.update(STEP, sample);
-        if (sample.prune) { const msg = fork.prune(); if (msg) hud.toast(msg); if (msg && !fork.events.some(e => e.type === "pruned")) sound.play("refuse"); }
-        if (sample.store) { const msg = store(world, player, run); if (msg) hud.toast(msg); }
-        if (sample.use) {
-          hud.toast(interact(world, player, fork, run));
-          sound.play(fork.events.length || run.events.length ? "tap" : "refuse");
-        }
-        world.step(STEP);
+        step(input.sample(STEP));
         acc -= STEP;
         steps += 1;
       }
       if (steps === MAX_STEPS_PER_FRAME) acc = 0;
-      for (const event of player.events.splice(0)) {
-        if (event.type !== "fell") continue;
-        const outcome = run.hurt(FALL_DAMAGE, "fall");
-        if (outcome !== "blackout") hud.toast("You catch yourself on firmer footing. Something tore.");
-      }
-      const forkEvents = fork.events.splice(0);
-      for (const e of forkEvents) sound.play({ fused: "graft", seated: "seat", pruned: "cut" }[e.type]);
-      view.handleForkEvents(forkEvents);
-      const runEvents = run.events.splice(0);
-      for (const e of runEvents) sound.play({ harvest: "harvest", drain: "seal", hurt: "hurt", learned: "seat" }[e.type]);
-      if (runEvents.some(e => e.type === "objective-done")) hud.setObjective(opening.objectiveDone, opening.objectiveDoneDetail);
-      const blackout = runEvents.find(e => e.type === "blackout");
-      if (blackout) {
-        hud.blackout();
-        hud.toast(blackout.spilled ? `You black out. You come to on firm footing; ${blackout.spilled} resin spilled.` : "You black out. You come to on firm footing.", 5);
-      }
-      view.handleWorldEvents(world.events.splice(0));
-      view.handleRunEvents(runEvents);
-      hud.setPrompt(interactPrompt(world, player, fork, run));
-      hud.setForkStatus(fork.status, run.resinText);
-      hud.setVitality(run.health, run.condition);
-      hud.update(dt);
+      afterSteps(dt);
     }
     view.render(player, fork, dt);
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
+
   // When this page is hosted as a Claude artifact, a new version reloads it: put Mara back where she was.
   const hot = window.claude?.hot;
-  hot?.snapshot?.(() => ({ pos: player.position, yaw: player.yaw, pitch: player.pitch, started: running }));
+  hot?.snapshot?.(() => ({ level: level.id, pos: player.position, yaw: player.yaw, pitch: player.pitch }));
   hot?.ready?.(saved => {
     if (!saved?.pos) return;
+    if (saved.level && saved.level !== level.id && LEVELS[saved.level]) enter(saved.level);
     player.body.setTranslation(saved.pos, true);
     player.yaw = saved.yaw;
     player.pitch = saved.pitch;
   });
-  window.calyx = { world, player, view, fork, run }; // handy for poking at things from the browser console
 }
 
 start().catch(error => {

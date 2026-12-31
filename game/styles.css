@@ -46,7 +46,7 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #0d1a17; col
 .start-screen .copy { max-width: 460px; line-height: 1.5; color: var(--ink); }
 .controls { display: grid; grid-template-columns: repeat(2, auto); gap: 6px 26px; margin: 10px 0 16px; font-size: 14px; color: var(--ink-soft); text-align: left; }
 kbd { font-family: var(--display); font-size: 12px; color: var(--gold); border: 1px solid var(--panel-edge); border-radius: 3px; padding: 1px 6px; margin-right: 6px; }
-#start-button {
+#start-button, #replay-button {
   font-family: var(--display); font-size: 18px; letter-spacing: 0.12em; color: #10201c; background: var(--gold);
   border: none; border-radius: 3px; padding: 10px 34px; cursor: pointer;
 }

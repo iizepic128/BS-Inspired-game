@@ -20,7 +20,7 @@
 //             swings out to that anchor and holds. axis says which of its own axes runs along it.
 //   settle    hanging pieces that lock into one place when grafted to one of `onto`
 //   landing   anchors only: where a span grafted to it comes to rest
-//   use       something E uses instead of grafting: "resin-bloom", "pod", "tool-roll", "sluice", "mast"
+//   use       something E uses instead of grafting: "resin-bloom", "pod", "tool-roll", "sluice", "mast", "gondola"
 
 const BARK = 0x3b2a20;
 const DECK = 0x6b5640;
@@ -34,12 +34,17 @@ const AMBER = 0xd08a2c;
 const VINE = 0x3f5a2a;
 
 export const opening = {
+  id: "opening",
   name: "Crash Deck",
   objective: "Reach the Rain Mast",
   objectiveDetail: "The span east is broken. Water fills the rootworks below.",
   objectiveDone: "The Rain Mast answers",
   objectiveDoneDetail: "A gondola line hums toward Calyx Center.",
   spawn: { pos: [-4.5, 0.05, 3.5], yaw: -0.9 },
+  entries: {
+    start: { pos: [-4.5, 0.05, 3.5], yaw: -0.9 },
+    gondola: { pos: [23.6, 4.55, -14.2], yaw: Math.PI / 2 }
+  },
   fallLimitY: -20,
   // Hanging growth swings from a point on a fixed piece until it's grafted.
   hinges: [
@@ -130,6 +135,8 @@ export const opening = {
       landing: [22.5, 4.5, -13.05] },
     { id: "mast-trunk", name: "Rain Mast", shape: "cylinder", pos: [23.8, 12.5, -15.3], size: [0.7, 16], color: BARK, tags: ["mast"] },
     { id: "mast-lamp", shape: "box", pos: [23.8, 20.9, -15.3], size: [0.8, 0.8, 0.8], body: "none", color: AMBER, tags: ["lamp", "beacon"] },
+    { id: "mast-gondola", name: "Gondola", shape: "box", pos: [24.3, 5.6, -13.6], size: [1.6, 2.0, 1.4], color: 0xa8873f,
+      tags: ["nograft"], use: "gondola", travel: { to: "center", entry: "gondola" } },
     { id: "mast-console", name: "Rain Mast console", shape: "box", pos: [21.4, 5.05, -15.4], size: [1.0, 1.1, 0.5], color: METAL,
       tags: ["nograft"], use: "mast" },
 

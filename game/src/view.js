@@ -5,8 +5,8 @@ import { Storm } from "./storm.js";
 const FOG = 0x0d1a17;
 
 export class View {
-  constructor(canvas, world, sound) {
-    this.world = world;
+  constructor(canvas, sound) {
+    this.sound = sound;
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     this.renderer.shadowMap.enabled = true;
@@ -14,21 +14,36 @@ export class View {
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.1;
 
-    this.scene = new THREE.Scene();
-    this.scene.background = new THREE.Color(FOG);
-    this.scene.fog = new THREE.FogExp2(FOG, 0.022);
     this.camera = new THREE.PerspectiveCamera(72, 1, 0.05, 300);
     this.camera.rotation.order = "YXZ";
+    this.resize();
+    window.addEventListener("resize", () => this.resize());
+  }
 
+  // Builds a fresh scene for a level's world. Called on every district change.
+  load(world, level) {
+    if (this.scene) this.dispose();
+    this.world = world;
+    const fog = level.sky?.fog ?? FOG;
+    this.scene = new THREE.Scene();
+    this.scene.background = new THREE.Color(fog);
+    this.scene.fog = new THREE.FogExp2(fog, level.sky?.density ?? 0.022);
     this.addLights();
-    this.storm = new Storm(this.scene, this.hemi, sound);
+    this.storm = new Storm(this.scene, this.hemi, this.sound);
     this.beacons = [];
     this.meshes = new Map(); // piece id -> mesh
     this.knots = [];         // graft knots: { mesh, entity, local } riding on a fused body
+    this.draining = null;
+    this.flareT = 0;
     this.tine = this.makeTine();
     for (const [id, entity] of world.entities) this.addPiece(id, entity);
-    this.resize();
-    window.addEventListener("resize", () => this.resize());
+  }
+
+  dispose() {
+    this.scene.traverse(obj => {
+      obj.geometry?.dispose();
+      if (obj.material) [].concat(obj.material).forEach(m => m.dispose());
+    });
   }
 
   addLights() {
@@ -135,7 +150,8 @@ export class View {
 
   handleRunEvents(events) {
     for (const event of events) {
-      if (event.type === "drain") this.draining = { mesh: this.meshes.get(event.water), t: 0 };
+      if (event.type === "drain" && event.water) this.draining = { mesh: this.meshes.get(event.water), t: 0 };
+      if (event.type === "door-open") this.removePiece("archive-door");
     }
   }
 
