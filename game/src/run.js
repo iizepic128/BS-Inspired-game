@@ -108,6 +108,7 @@ export class Run {
   // Which strand Mara is walking, from the zones a district marks.
   noteStrand(position) {
     for (const e of this.world.entities.values()) {
+      if (e.piece.exit) { this.checkExit(e, position); continue; }
       const zone = e.piece.zone;
       if (!zone) continue;
       const [x, y, z] = e.piece.pos, [w, h, d] = e.piece.size;
@@ -116,6 +117,19 @@ export class Run {
         this.strand[this.world.level.id] = zone;
       }
     }
+  }
+
+  // Spark's DistrictExit: walk into the gate's mouth and the district loads.
+  checkExit(e, position) {
+    const [x, y, z] = e.piece.pos, [w, h, d] = e.piece.size;
+    const inside = Math.abs(position.x - x) <= w / 2 && Math.abs(position.y - y) <= h / 2 && Math.abs(position.z - z) <= d / 2;
+    if (!inside) { if (this.exitHeld === e.piece.id) this.exitHeld = null; return; }
+    if (this.exitHeld === e.piece.id || this.exiting) return;
+    this.exitHeld = e.piece.id;
+    const { to } = e.piece.exit;
+    if (this.districts && !this.districts.has(to)) { this.events.push({ type: "toast", text: `${e.piece.name} lies beyond. This district isn't in the port yet.` }); return; }
+    this.exiting = true;
+    this.events.push({ type: "travel", ...e.piece.exit });
   }
 
   // Is this entity something to use rather than graft?
@@ -137,7 +151,7 @@ export class Run {
       case "read": return `E · Read the ${entity.piece.name.toLowerCase()}`;
       case "archive-door": return this.state.doorOpen ? "" : "E · Try the Archive door";
       case "floodgate": return this.state.floodgateDrained ? "" : "E · Floodgate";
-      case "seam": return this.state.seamTraced ? "" : "E · Counterweight seam";
+      case "seam": return this.state.doorOpen ? "" : this.state.seamTraced ? "E · Set resin in the seam" : "E · Counterweight seam";
       case "ledgers": return this.state.ending ? "" : "E · Read the ledgers";
       case "talk": return `E · Talk to ${entity.piece.name}`;
       case "learn": return `E · ${entity.piece.learn.prompt}`;
@@ -201,14 +215,15 @@ export class Run {
   tryArchiveDoor(entity) {
     if (this.state.doorOpen) return "";
     if (this.world.entities.get("strangler-seal")?.body) return "Strangler growth has sealed the door shut. It would have to be cut.";
-    if (!this.state.floodgateDrained) return "The door won't budge. Water presses on the far side: the floodgate is full.";
+    if (!this.state.floodgateDrained && !this.flags.floodgateDrained) return "The door won't budge. The intake floodgate stands full against it. The cistern needs leading away.";
     if (!this.state.seamTraced) return "The door shifts, then catches on something you can't see. A counterweight, maybe.";
     if (!this.spend("seal")) return "The counterweight is free. It needs resin set in the seam to lift the door.";
     this.state.doorOpen = true;
-    this.world.removePiece(entity.piece.id);
-    this.markGone(entity.piece.id);
+    const door = this.world.entities.get("archive-door") ? "archive-door" : entity.piece.id;
+    this.world.removePiece(door);
+    this.markGone(door);
     this.events.push({ type: "door-open" });
-    return "Resin sets in the seam. The counterweight drops and the Archive door lifts.";
+    return "Resin sets in the seam. The counterweight drops and the archive door grinds up into the wall.";
   }
 
   tryFloodgate() {
@@ -221,7 +236,7 @@ export class Run {
   }
 
   trySeam() {
-    if (this.state.seamTraced) return "";
+    if (this.state.seamTraced) return this.state.doorOpen ? "" : this.tryArchiveDoor(this.world.entities.get("archive-door") ?? { piece: { id: "archive-door" } });
     if (!this.knows.trace) return "Plain stone. If there's a seam here, you'd need Trace to see it.";
     if (!this.spend("trace")) return "A trace pulse takes 1 resin.";
     this.state.seamTraced = true;
@@ -333,6 +348,8 @@ export class Run {
   // Moves to a new district's world. Things taken or cleared there before stay gone.
   enter(world) {
     this.world = world;
+    this.exiting = false;
+    this.exitHeld = null;
     this.used = new Set(this.gone.get(world.level.id) ?? []);
     for (const id of this.used) world.removePiece(id);
   }

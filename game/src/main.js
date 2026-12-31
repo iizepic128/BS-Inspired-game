@@ -115,6 +115,7 @@ async function start() {
       if (e.type === "ending") showEnding(e.route);
       if (e.type === "waited") hud.card(`${level.name}: after the monsoon`, e.lines);
       if (e.type === "card") hud.card(e.title, e.lines);
+      if (e.type === "toast") hud.toast(e.text);
     }
     for (const e of world.events) if (e.type === "withered") run.markGone(e.entity.piece.id);
     view.handleWorldEvents(world.events.splice(0));

@@ -80,17 +80,18 @@ nails = np.zeros((N, N))
 h = 0.7 * gap * joint + 0.12 * lines + 0.2 * streak - 0.3 * crack
 save("planks", rgb, h, 3.5)
 
-# --- bark: vertical furrows (y is up the trunk)
-warp = fbm(N, 5, 4, 31)
-ridges = np.abs(np.sin((xx * 14 + warp * 1.6) * np.pi))
-ridges = ridges ** 0.6
-cracks = fbm(N, 40, 3, 33, aniso=(1, 0.12))
-moss = np.clip((fbm(N, 5, 5, 37) - 0.5) * 3, 0, 1)
-rgb = lerp(C("1f1812"), C("6b5a48"), np.clip(ridges * 0.8 + cracks * 0.4 - 0.1, 0, 1))
-rgb = lerp(rgb, C("4c5a2a"), moss * 0.75)
-lich = np.clip((fbm(N, 25, 3, 39) - 0.72) * 6, 0, 1)
-rgb = lerp(rgb, C("a7ab94"), lich * 0.6)
-save("bark", rgb, ridges * 0.8 + cracks * 0.3, 4.0)
+# --- bark: deep vertical fibres and furrows (y is up the trunk), grey-brown like Spark's trunks
+warp = fbm(N, 6, 4, 31)
+fib = fbm(N, 60, 4, 34, aniso=(1, 0.04))
+r1 = fbm(N, 8, 4, 41, aniso=(1, 0.07))
+ridges = np.clip((r1 - 0.42) * 3.5, 0, 1) * 0.8 + 0.2 * np.abs(np.sin((xx * 9 + warp * 1.2) * np.pi))
+cracks = fbm(N, 40, 3, 33, aniso=(1, 0.08))
+moss = np.clip((fbm(N, 5, 5, 37) - 0.55) * 3, 0, 1)
+rgb = lerp(C("120f0c"), C("6a5f52"), np.clip(ridges * 0.9 + fib * 0.35 + cracks * 0.2 - 0.25, 0, 1))
+rgb = lerp(rgb, C("3e4a2c"), moss * 0.6)
+lich = np.clip((fbm(N, 25, 3, 39) - 0.74) * 6, 0, 1)
+rgb = lerp(rgb, C("8f9484"), lich * 0.5)
+save("bark", rgb, ridges * 0.6 + fib * 0.5 + cracks * 0.3, 4.0)
 
 # --- mossy stone blocks
 rows = 5

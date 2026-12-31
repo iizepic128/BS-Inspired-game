@@ -226,16 +226,29 @@ export class View {
 
   // A resident: a simple figure that turns to face Mara when she comes close.
   addResident(id, piece) {
+    // A resident: coat, trousers, boots, arms, a head with a brimmed hat. Turns to face Mara.
     const group = new THREE.Group();
-    const cloth = new THREE.MeshStandardMaterial({ color: piece.color ?? 0x6b4f3a, roughness: 0.9 });
-    const skin = new THREE.MeshStandardMaterial({ color: 0xb08a6e, roughness: 0.8 });
-    const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.28, 0.9, 4, 10), cloth);
-    body.position.y = 0.73;
-    const head = new THREE.Mesh(new THREE.SphereGeometry(0.17, 12, 10), skin);
-    head.position.y = 1.55;
-    const nose = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, 0.1), skin);
-    nose.position.set(0, 1.55, -0.18);
-    group.add(body, head, nose);
+    const mat = (color, roughness = 0.85) => new THREE.MeshStandardMaterial({ color, roughness });
+    const coat = mat(piece.color ?? 0x4a3b2a), trousers = mat(0x2a2620), boots = mat(0x1a1410, 0.6);
+    const skin = mat(0xb08a6e, 0.7), hat = mat(0x2b231b), brass = mat(0xb88f47, 0.4);
+    const add = (geo, m, x, y, z, rx = 0) => { const mesh = new THREE.Mesh(geo, m); mesh.position.set(x, y, z); mesh.rotation.x = rx; group.add(mesh); return mesh; };
+    for (const sx of [-0.1, 0.1]) {
+      add(new THREE.CylinderGeometry(0.065, 0.055, 0.78, 8), trousers, sx, 0.47, 0);
+      add(new THREE.BoxGeometry(0.11, 0.08, 0.2), boots, sx, 0.04, -0.03);
+    }
+    add(new THREE.CylinderGeometry(0.2, 0.25, 0.72, 12), coat, 0, 1.12, 0);          // coat body, flared
+    add(new THREE.CylinderGeometry(0.17, 0.2, 0.18, 12), coat, 0, 1.52, 0);          // shoulders
+    add(new THREE.BoxGeometry(0.42, 0.05, 0.05), brass, 0, 1.0, -0.2);               // belt buckle line
+    for (const sx of [-0.24, 0.24]) {
+      const arm = add(new THREE.CylinderGeometry(0.055, 0.05, 0.62, 8), coat, sx, 1.22, 0);
+      arm.rotation.z = sx > 0 ? -0.12 : 0.12;
+      add(new THREE.SphereGeometry(0.05, 8, 6), skin, sx * 1.12, 0.9, 0);
+    }
+    add(new THREE.CylinderGeometry(0.06, 0.06, 0.08, 8), skin, 0, 1.64, 0);          // neck
+    add(new THREE.SphereGeometry(0.13, 14, 12), skin, 0, 1.78, 0);
+    add(new THREE.BoxGeometry(0.035, 0.04, 0.06), skin, 0, 1.77, -0.13);             // nose
+    add(new THREE.CylinderGeometry(0.22, 0.22, 0.02, 16), hat, 0, 1.88, 0);          // brim
+    add(new THREE.CylinderGeometry(0.12, 0.13, 0.13, 14), hat, 0, 1.95, 0);          // crown
     group.traverse(m => { m.castShadow = true; });
     group.position.set(piece.pos[0], piece.pos[1] - piece.size[1] / 2, piece.pos[2]);
     group.rotation.y = piece.facing ?? 0;

@@ -264,8 +264,10 @@ export class GraftingFork {
     const what = labelOf(span).toLowerCase();
     if (!tagsOf(target).includes(ANCHOR)) return `The ${what} won't take there. Knit it to the walkway, the timber post or the living vine.`;
     const swing = span.piece.swing;
+    if (swing.anchors && !swing.anchors.includes(target.piece.id)) return `The ${what} won't take there. ${span.piece.nextHint ? span.piece.nextHint[0].toUpperCase() + span.piece.nextHint.slice(1) + "." : ""}`.trim();
     const root = { x: swing.root[0], y: swing.root[1], z: swing.root[2] };
-    const landing = this.anchorLanding(target);
+    // Spark's GraftSpan pulls taut along its own line; the anchor only knits the root.
+    const landing = swing.end ? { x: swing.end[0], y: swing.end[1], z: swing.end[2] } : this.anchorLanding(target);
     const along = sub(landing, root);
     const reach = length(along);
     if (reach > swing.length + 0.3) return `The ${what} can't stretch that far.`;

@@ -68,7 +68,11 @@ def build(scene, mapping, out_path, header):
         if mesh == 'Plane': return 'box', [sx * 10, 0.05, sz * 10]
         return None, None
     parts_of = {}
+    skip_ids = set()
     for x in d:
+        if x['name'] in mapping.get('skipRoots', []) or x['parent'] in skip_ids: skip_ids.add(x['id'])
+    for x in d:
+        if x['id'] in skip_ids: continue
         if x.get('light'):
             L = x['light']
             lights.append({'pos': fmt(x['three']['t']), 'color': int(L['color'], 16), 'intensity': L['intensity'], 'range': L['range'] or 10, 'type': L['type']})
@@ -81,10 +85,15 @@ def build(scene, mapping, out_path, header):
             pieces.append(p); continue
         if not x['mesh'] or x.get('ui'): continue
         if any(k in x['name'] for k in mapping.get('skipNames', [])): continue
+        if x['name'] in mapping.get('skipExact', []): continue
         shape, size = geom(x)
         if not shape: continue
         tex = texture_for(x['mat'] or '')
         color = int(x['color'], 16) if x['color'] else 0x888888
+        ml = (x['mat'] or '').lower()
+        if 'notice' in ml or 'parchment' in ml: tex, color = 'canvas', 0xcfbf98
+        elif 'emblem' in ml: tex, color = 'canvas', 0x7a2e22
+        elif 'banner' in ml and color == 0xffffff: tex, color = 'canvas', 0x5a2a22
         p = {'shape': shape, 'pos': fmt(x['three']['t']), 'size': fmt(size), 'rot': fmt(quat_to_euler_xyz(x['three']['q']), 4), 'tint': color, 'texture': tex, 'spark': x['name']}
         if x['alpha'] < 0.99: p['opacity'] = round(x['alpha'], 2)
         owner = under_dynamic(x)
@@ -130,7 +139,7 @@ def build(scene, mapping, out_path, header):
     chains = []
     for sp in d:
         if 'GraftSpan' not in sp['rest']: continue
-        segs = [c for c in children.get(sp['id'], []) if c['name'].startswith('Span Seg')]
+        segs = [c for c in children.get(sp['id'], []) if re.search(r'Span Seg \d+$', c['name'])]
         segs.sort(key=lambda c: int(re.search(r'(\d+)', c['name']).group(1)))
         L = float(re.search(r'Seg Length ~([\d.]+)', sp['rest']).group(1))
         piv = sp['three']['t']; pq = sp['three']['q']
@@ -145,7 +154,21 @@ def build(scene, mapping, out_path, header):
             local = [0, 0, -L * (i + 0.5)]
             wt = qrot(sp['world']['q'], local)
             tt3 = [sp['world']['t'][0] + wt[0], sp['world']['t'][1] + wt[1], -(sp['world']['t'][2] + wt[2])]
-            seginfo.append({'hang': {'t': fmt(sg['three']['t']), 'q': fmt(sg['three']['q'], 5)}, 'taut': {'t': fmt(tt3), 'q': fmt(tq3, 5)}})
+            hang = {'t': fmt(sg['three']['t']), 'q': fmt(sg['three']['q'], 5)}
+            if mapping.get('hangFromScript'):
+                # GraftSpan.lua place(): segments hang at HANG angles from the pivot, in the span's frame
+                HANG = [-85, -85, -85, -85, -85, -18, 0, 8]
+                py = pz = 0.0
+                for j in range(i + 1):
+                    th = math.radians(HANG[j] if j < len(HANG) else 0)
+                    dy, dz = math.sin(th), -math.cos(th)
+                    if j == i: lp = [0, py + dy * L * 0.5, pz + dz * L * 0.5]
+                    py += dy * L; pz += dz * L
+                lq = qmul(sp['world']['q'], euler_unity_to_quat(-(HANG[i] if i < len(HANG) else 0), 180, 0))
+                wt = qrot(sp['world']['q'], lp)
+                ww = [sp['world']['t'][k] + wt[k] for k in range(3)]
+                hang = {'t': fmt([ww[0], ww[1], -ww[2]]), 'q': fmt([-lq[0], -lq[1], lq[2], lq[3]], 5)}
+            seginfo.append({'hang': hang, 'taut': {'t': fmt(tt3), 'q': fmt(tq3, 5)}})
         chains.append({'span': sp['name'], 'segments': seginfo, 'pullTime': 1.8})
         for i, sg in enumerate(segs):
             stack = [sg['id']]
@@ -159,6 +182,11 @@ def build(scene, mapping, out_path, header):
                             lt = qrot(qinv(gq), [c['three']['t'][k] - gt[k] for k in range(3)])
                             lq = qmul(qinv(gq), c['three']['q'])
                             p['chain'] = {'index': i, 't': fmt(lt), 'q': fmt(lq, 5)}
+                            if mapping.get('hangFromScript'):
+                                h = seginfo[i]['hang']
+                                wt2 = qrot(h['q'], lt)
+                                p['pos'] = fmt([h['t'][k] + wt2[k] for k in range(3)])
+                                p['rot'] = fmt(quat_to_euler_xyz(qmul(h['q'], lq)), 4)
                             if p.get('body') == 'static' and 'Graftable' in c['rest']:
                                 p['spanOf'] = mapping.get('chainSpan', {}).get(sp['name'])
                                 p['name'] = 'Hanging span'; p['tags'] = ['living']

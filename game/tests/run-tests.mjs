@@ -561,85 +561,124 @@ check("spark opening: step, lift segment and plank fuse in place; the mast wakes
   expect(g.run.state.mastReached, "mast didn't wake");
 });
 
-check("calyx center: the avenue leads from the gondola to the ring; the moat vine crosses to the island", () => {
+check("calyx center: Mara arrives on the Firstbloom platform and walks the civic avenue to the ring", () => {
   const g = centre();
-  run(g, 0.5);
-  climbTo(g, 0, 13.4, 8);
-  expect(g.player.position.z < 14 && g.player.position.y > 0.6, `didn't reach the ring: ${fmt(g.player.position)}`);
-  lookAt(g.player, 0, 0.1, 11.85);
-  const a = g.fork.tap();
-  expect(g.fork.seated?.entity === ent(g, "moat-vine"), `vine: ${a}`);
-  lookAt(g.player, 1.4, 0.8, 4.6);
-  const b = g.fork.tap();
-  expect(ent(g, "moat-vine").body.isFixed(), `graft: ${b}`);
-  run(g, 0.2);
-  climbTo(g, 0, 4.4, 5);
+  run(g, 0.6);
+  expect(g.player.grounded && g.player.position.y > 12.4, `spawn ${fmt(g.player.position)}`);
+  run(g, 6, () => (g.player.position.z > 12 ? { forward: 1 } : {}));
   const p = g.player.position;
-  expect(p.z < 5 && p.y > 0.6 && g.player.grounded, `didn't cross: ${fmt(p)}`);
+  expect(p.z < 13 && p.y > 12.4, `didn't reach the ring: ${fmt(p)}`);
 });
 
-check("calyx center: the Archive door stays shut until every lock is done", () => {
-  const g = centre({ pos: [-1.1, 0.05, 4.4], yaw: 0 });
+check("calyx center: sample the hanging moat span, knit it to the ring anchor, cross to the island", () => {
+  const g = centre({ pos: [0.6, 12.05, 9.9], yaw: 0 });
   run(g, 0.5);
-  const press = () => interact(g.world, g.player, g.fork, g.run);
-  lookAt(g.player, -1.1, 1.4, 3.25);
-  expect(/strangler/i.test(press()), "door didn't mention the strangler seal");
+  lookAt(g.player, 0, 11.24, 8.54);
+  const a = g.fork.tap();
+  expect(g.fork.seated?.entity === ent(g, "moat-span"), `sample: ${a}`);
+  lookAt(g.player, 1.2, 12.6, 9.4);
+  const b = g.fork.tap();
+  expect(!ent(g, "moat-span").body && g.world.entities.get("moat-span-knit"), `knit: ${b}`);
+  run(g, 0.2);
+  face(g.player, 0, 2);
+  run(g, 3, { forward: 1 });
+  const p = g.player.position;
+  expect(p.z < 4.6 && p.y > 12.4, `didn't cross: ${fmt(p)}`);
+});
+
+check("calyx center: the Archive door opens only after prune, divert, trace and resin, in order", () => {
+  const g = centre({ pos: [0, 12.05, 5.2], yaw: 0 });
+  run(g, 0.5);
+  g.run.resin = 6;
+  const seam = ent(g, "counterweight-seam"), door = ent(g, "archive-door");
+  expect(/strangler/i.test(g.run.use(door)), "door didn't mention the strangler seal");
   g.run.knows.prune = true;
-  lookAt(g.player, -1.1, 1.4, 3.25);
-  g.fork.prune();
-  run(g, 0.1);
-  lookAt(g.player, -1.1, 1.4, 3.1);
-  expect(/floodgate/i.test(press()), "door didn't mention the floodgate");
-  g.run.knows.divert = true; g.run.knows.trace = true; g.run.resin = 6;
-  g.run.tryFloodgate(); g.run.trySeam();
-  lookAt(g.player, -1.1, 1.4, 3.1);
-  const open = press();
-  expect(g.run.state.doorOpen, `door: ${open}`);
-});
-
-check("calyx center: unfused, the crate heap won't hold a climb to the clerestory", () => {
-  const g = centre({ pos: [3.2, 0.05, 4.4], yaw: 0 });
+  lookAt(g.player, 0, 13.8, 3.85);
+  const cut = g.fork.prune();
   run(g, 1);
-  let inside = false;
-  run(g, 6, () => {
-    const p = g.player.position;
-    if (p.z < 2.6) inside = true;
-    const target = p.y < 1.0 ? [2.45, 3.62] : p.y < 1.8 ? [1.62, 3.7] : p.y < 2.6 ? [0.85, 3.8] : [1.05, 2.0];
-    face(g.player, target[0], target[1]);
-    return { forward: 1, jump: true };
-  });
-  expect(!inside, `climbed in over loose crates`);
+  expect(!g.world.entities.get("strangler-seal")?.body, `prune: ${cut}`);
+  expect(/floodgate/i.test(g.run.use(door)), "door didn't mention the floodgate");
+  g.run.knows.divert = true;
+  g.run.use(ent(g, "archive-cistern"));
+  const led = g.run.use(ent(g, "sluice-channel"));
+  expect(!ent(g, "floodgate").body && g.run.flags.floodgateDrained, `divert: ${led}`);
+  g.run.knows.trace = true;
+  const traced = g.run.use(seam);
+  expect(g.run.state.seamTraced && !g.run.state.doorOpen, `trace: ${traced}`);
+  const set = g.run.use(seam);
+  expect(g.run.state.doorOpen && !ent(g, "archive-door").body, `resin: ${set}`);
 });
 
-check("calyx center: fuse the crates into a staircase, climb in, read the ledgers", () => {
-  const g = centre({ pos: [3.2, 0.05, 4.6], yaw: 0 });
+check("calyx center: loose crates won't reach the clerestory; grown into a stack, they do", () => {
+  const climb = (g, secs) => {
+    let inside = false;
+    run(g, secs, () => {
+      const p = g.player.position;
+      if (p.z > -3.6 && p.y > 14.3) { inside = true; return {}; }
+      const t = p.y < 12.9 ? [-0.1, -4.6] : p.y < 13.9 ? [0.9, -4.5] : [0.2, -2.6];
+      face(g.player, t[0], t[1]);
+      return { forward: 1, jump: true };
+    });
+    return inside;
+  };
+  const loose = centre({ pos: [0, 12.05, -6.8], yaw: Math.PI });
+  run(loose, 1);
+  expect(!climb(loose, 5), "climbed in over loose crates");
+
+  const g = centre({ pos: [0, 12.05, -6.8], yaw: Math.PI });
   run(g, 1);
   g.run.resin = 6;
-  const press = () => interact(g.world, g.player, g.fork, g.run);
-  // Fusing by aim is covered above; here the order of the staircase is what matters.
-  const fuse = (a, b) => g.world.fuse(ent(g, a), b === "wall" ? ent(g, "archive-wall-s-low") : ent(g, b), g.world.worldPose(ent(g, a)).t);
-  const log = [];
-  for (const [a2, b2] of [["crate-1", "wall"], ["crate-2", "crate-1"], ["crate-3", "crate-2"], ["crate-4", "crate-2"], ["crate-5", "crate-4"], ["crate-6", "crate-5"]]) {
-    log.push(`${a2}->${b2}: ${JSON.stringify(fuse(a2, b2))}`);
-  }
-  run(g, 0.1);
-  const fixed = ["crate-1", "crate-2", "crate-3", "crate-4", "crate-5", "crate-6"].filter(id => ent(g, id).body.isFixed());
-  expect(fixed.length === 6, `only fixed: ${fixed.join(", ")} | ${log.join(" | ")}`);
-  let inside = false;
-  run(g, 8, () => {
-    const p = g.player.position;
-    if (p.z < 2.6) { inside = true; return {}; }
-    const target = p.y < 1.0 ? [2.45, 3.62] : p.y < 1.8 ? [1.62, 3.7] : p.y < 2.6 ? [0.85, 3.8] : [1.05, 2.0];
-    face(g.player, target[0], target[1]);
-    return { forward: 1, jump: true };
-  });
-  expect(inside, `never got in: ${fmt(g.player.position)}`);
-  run(g, 1);
-  face(g.player, 0, -1.2);
-  run(g, 3, () => (g.player.position.z > -0.9 ? { forward: 1 } : {}));
-  lookAt(g.player, 0, 0.8, -1.8);
-  const msg = press();
+  lookAt(g.player, -0.9, 12.1, -5.1);
+  const s1 = g.fork.tap();
+  lookAt(g.player, 0.9, 13.02, -5.0);
+  const t1 = g.fork.tap();
+  run(g, 1.8);
+  lookAt(g.player, -2.1, 12.52, -4.6);
+  const s2 = g.fork.tap();
+  lookAt(g.player, 0.4, 12.52, -4.6);
+  const t2 = g.fork.tap();
+  run(g, 1.8);
+  const c3 = g.world.worldPose(ent(g, "crate-3")).t, c2 = g.world.worldPose(ent(g, "crate-2")).t;
+  expect(c3.y > 13.2 && Math.abs(c2.x + 0.1) < 0.3, `stack: crate-3 ${fmt(c3)} crate-2 ${fmt(c2)} | ${s1} | ${t1} | ${s2} | ${t2}`);
+  g.player.body.setTranslation({ x: 0, y: 12.95, z: -6.8 }, true);
+  run(g, 0.3);
+  expect(climb(g, 8), `never got in: ${fmt(g.player.position)}`);
+  run(g, 1.5);
+  face(g.player, 0, -2.2);
+  run(g, 2, () => (g.player.position.z < -3.0 ? { forward: 1 } : {}));
+  g.player.body.setTranslation({ x: 0, y: 12.95, z: -1.0 }, true);
+  run(g, 0.5);
+  const msg = g.run.use(ent(g, "ledgers"));
   expect(g.run.state.ending === "window", `ledgers: ${msg}`);
+});
+
+check("calyx center: walking into a petal gate's mouth loads that district", () => {
+  const g = centre({ pos: [-15, 12.05, 6], yaw: -Math.PI / 2 });
+  run(g, 0.5);
+  face(g.player, -20, 6);
+  let to = null;
+  run(g, 3, () => {
+    g.run.noteStrand(g.player.position);
+    for (const e of g.run.events) if (e.type === "travel") to = e.to;
+    return to ? {} : { forward: 1 };
+  });
+  expect(to === "wet-crown", `travel: ${to} at ${fmt(g.player.position)}`);
+});
+
+check("calyx center: the Dead Head span knits to the root knot and carries Mara to the withdrawn bridge", () => {
+  const g = centre({ pos: [0.5, 12.05, -18.0], yaw: Math.PI });
+  run(g, 0.5);
+  lookAt(g.player, 0, 11.24, -19.46);
+  const a = g.fork.tap();
+  lookAt(g.player, 1, 12.5, -18.6);
+  const b = g.fork.tap();
+  expect(g.world.entities.get("dh-span-knit"), `knit: ${a} | ${b}`);
+  run(g, 0.2);
+  face(g.player, 0, -26);
+  run(g, 3, () => (g.player.position.z > -23.8 ? { forward: 1 } : {}));
+  const P = g.player.position, R = g.world.RAPIER;
+  const blk = [0.2, 0.9, 1.6].map(dy => { const h = g.world.physics.castRay(new R.Ray({ x: P.x, y: P.y - 0.8 + dy, z: P.z }, { x: 0, y: 0, z: -1 }), 3, true, undefined, undefined, g.player.collider); return h ? (g.world.byCollider.get(h.collider.handle)?.piece.id ?? "?") + "@" + h.timeOfImpact?.toFixed?.(2) : "-"; });
+  expect(P.z < -23.5 && P.y > 12.4, `didn't cross: ${fmt(P)} blocked by ${blk.join(", ")}`);
 });
 
 check("wet crown: learn Divert; the spring feeds the shelter line or the trough, never both", () => {
