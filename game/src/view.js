@@ -14,7 +14,7 @@ export class View {
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFShadowMap;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.1;
+    this.renderer.toneMappingExposure = 1.28;
 
     this.camera = new THREE.PerspectiveCamera(72, 1, 0.05, 300);
     this.camera.rotation.order = "YXZ";
@@ -28,8 +28,14 @@ export class View {
     this.world = world;
     const fog = level.sky?.fog ?? FOG;
     this.scene = new THREE.Scene();
-    this.scene.background = new THREE.Color(fog);
-    this.scene.fog = new THREE.FogExp2(fog, level.sky?.density ?? 0.022);
+    // A cloudy sky dome (Spark shows storm clouds over the canopy); the fog fades into its horizon.
+    const horizon = new THREE.Color(fog).lerp(new THREE.Color(0x6a8192), 0.5);
+    this.scene.background = horizon.clone();
+    this.scene.fog = new THREE.FogExp2(horizon, (level.sky?.density ?? 0.022) * 0.7);
+    this.sky = new THREE.Mesh(new THREE.SphereGeometry(260, 32, 16),
+      new THREE.MeshBasicMaterial({ map: skyTexture(horizon, level.id ?? "x"), side: THREE.BackSide, fog: false, depthWrite: false }));
+    this.sky.renderOrder = -1;
+    this.scene.add(this.sky);
     this.addLights(level);
     this.storm = new Storm(this.scene, this.hemi, this.sound);
     this.beacons = [];
@@ -133,9 +139,12 @@ export class View {
 
   addLights(level = {}) {
     // Grey-green sky light filtered through canopy, warm bounce from the bark below.
-    this.hemi = new THREE.HemisphereLight(level.hemi?.[0] ?? 0x8fb3a4, level.hemi?.[1] ?? 0x2a1d14, level.hemi?.[2] ?? 1.1);
+    // Warmed toward Spark's golden lamplight look: sky light a little bluer and brighter, sun more amber.
+    const hemiSky = new THREE.Color(level.hemi?.[0] ?? 0x8fb3a4).lerp(new THREE.Color(0xa9bccb), 0.35);
+    const hemiGround = new THREE.Color(level.hemi?.[1] ?? 0x2a1d14).lerp(new THREE.Color(0x4a3420), 0.4);
+    this.hemi = new THREE.HemisphereLight(hemiSky, hemiGround, (level.hemi?.[2] ?? 1.1) * 1.15);
     this.scene.add(this.hemi);
-    const sun = new THREE.DirectionalLight(level.sun?.[0] ?? 0xf2e2c0, level.sun?.[1] ?? 1.6);
+    const sun = new THREE.DirectionalLight(new THREE.Color(level.sun?.[0] ?? 0xf2e2c0).lerp(new THREE.Color(0xffd29a), 0.4), (level.sun?.[1] ?? 1.6) * 1.2);
     sun.position.set(-20, 40, 12);
     sun.target.position.set(6, 0, 4);
     sun.castShadow = true;
@@ -456,6 +465,7 @@ export class View {
 
   render(player, fork, dt = 1 / 60) {
     this.storm.update(dt, this.camera);
+    this.sky.position.copy(this.camera.position);
     if (this.flareT > 0) this.flareT = Math.max(0, this.flareT - dt / 2.5);
     for (const b of this.beacons) b.light.intensity = b.base * (1 + 8 * (this.flareT ?? 0)) * (0.85 + 0.15 * Math.sin(performance.now() / 300));
     const pos = new THREE.Vector3();
@@ -524,4 +534,36 @@ export class View {
     }
     this.renderer.render(this.scene, this.camera);
   }
+}
+
+// The sky: a top-to-horizon gradient with soft grey cloud banks, drawn once per district (seeded by its id).
+function skyTexture(horizon, seed) {
+  const c = document.createElement("canvas");
+  c.width = 1024; c.height = 512;
+  const g = c.getContext("2d");
+  let st = [...seed].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7);
+  const r = () => ((st = (st * 1664525 + 1013904223) >>> 0) / 4294967296);
+  const top = new THREE.Color(0x2a4a68), hz = horizon.clone().lerp(new THREE.Color(0x9fb0bb), 0.2);
+  const grad = g.createLinearGradient(0, 0, 0, 256);
+  grad.addColorStop(0, `#${top.getHexString()}`);
+  grad.addColorStop(0.75, `#${top.clone().lerp(hz, 0.7).getHexString()}`);
+  grad.addColorStop(1, `#${hz.getHexString()}`);
+  g.fillStyle = grad; g.fillRect(0, 0, 1024, 256);
+  g.fillStyle = `#${hz.getHexString()}`; g.fillRect(0, 256, 1024, 256);
+  // Cloud banks: soft radial puffs (no canvas blur, which is slow), denser toward the horizon.
+  for (let i = 0; i < 220; i += 1) {
+    const y = 40 + Math.pow(r(), 0.7) * 215, x = r() * 1024, w = 40 + r() * 120, h = 10 + r() * 26;
+    const shade = (r() < 0.5 ? 70 + r() * 50 : 150 + r() * 60) | 0, a = (0.25 + r() * 0.3).toFixed(2);
+    for (const dx of [0, -1024, 1024]) {
+      g.save(); g.translate(x + dx, y); g.scale(1, h / w);
+      const rg = g.createRadialGradient(0, 0, 0, 0, 0, w);
+      rg.addColorStop(0, `rgba(${shade},${shade + 8},${shade + 14},${a})`);
+      rg.addColorStop(1, `rgba(${shade},${shade + 8},${shade + 14},0)`);
+      g.fillStyle = rg; g.beginPath(); g.arc(0, 0, w, 0, Math.PI * 2); g.fill(); g.restore();
+    }
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.wrapS = THREE.RepeatWrapping;
+  return t;
 }

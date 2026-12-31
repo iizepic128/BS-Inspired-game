@@ -11,7 +11,11 @@ const hash = str => [...str].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0
 
 export function dress(scene, world, level) {
   const r = rng(hash(level.id ?? "x"));
-  const decks = [...world.entities.values()].filter(e => (e.piece.tags ?? []).includes("deck") && e.piece.shape === "box" && !(e.piece.rot ?? []).some(v => Math.abs(v) > 1e-3));
+  // Walkable floors: tagged decks, plus Spark's flat static planks, stone and rock slabs (any yaw).
+  const flat = e => { const pc = e.piece, rt = pc.rot ?? [0, 0, 0];
+    return pc.shape === "box" && (pc.body ?? "static") === "static" && Math.abs(rt[0]) < 1e-3 && Math.abs(rt[2]) < 1e-3 &&
+      ((pc.tags ?? []).includes("deck") || (pc.size[1] < 1.2 && pc.size[0] * pc.size[2] > 6 && ["planks", "rock", "stone", "moss"].includes(pc.texture))); };
+  const decks = [...world.entities.values()].filter(e => flat(e) && !(e.piece.tags ?? []).includes("invisible-mesh"));
 
   // Ferns: arching fronds (a leaflet texture with alpha on bent strips) along each deck's long edges.
   const fernGeo = fernGeometry();
@@ -20,17 +24,20 @@ export function dress(scene, world, level) {
   const moss = [];
   for (const d of decks) {
     const [x, y, z] = d.piece.pos, [w, h, dd] = d.piece.size;
-    const top = y + h / 2;
-    const count = Math.round((w + dd) * 0.6);
+    const top = y + h / 2, yaw = d.piece.rot?.[1] ?? 0, cy = Math.cos(yaw), sy = Math.sin(yaw);
+    const place = (lx, lz) => [x + lx * cy + lz * sy, z - lx * sy + lz * cy];
+    const count = Math.round((w + dd) * 1.1);
     for (let i = 0; i < count; i += 1) {
       const alongX = r() < w / (w + dd);
       const side = r() < 0.5 ? -1 : 1;
-      const px = alongX ? x + (r() - 0.5) * w * 0.95 : x + side * (w / 2 - 0.25);
-      const pz = alongX ? z + side * (dd / 2 - 0.25) : z + (r() - 0.5) * dd * 0.95;
-      ferns.push([px, top, pz, 0.6 + r() * 0.8, r() * Math.PI]);
+      const lx = alongX ? (r() - 0.5) * w * 0.95 : side * (w / 2 - 0.2);
+      const lz = alongX ? side * (dd / 2 - 0.2) : (r() - 0.5) * dd * 0.95;
+      const [px, pz] = place(lx, lz);
+      ferns.push([px, top, pz, 0.7 + r() * 1.0, r() * Math.PI]);
     }
     for (let i = 0; i < Math.round(w * dd * 0.04); i += 1) {
-      moss.push([x + (r() - 0.5) * w * 0.9, top, z + (r() - 0.5) * dd * 0.9, 0.3 + r() * 0.5]);
+      const [px, pz] = place((r() - 0.5) * w * 0.9, (r() - 0.5) * dd * 0.9);
+      moss.push([px, top, pz, 0.3 + r() * 0.5]);
     }
   }
   const fernMesh = new THREE.InstancedMesh(fernGeo, fernMat, Math.max(1, ferns.length));
@@ -75,18 +82,37 @@ export function dress(scene, world, level) {
   vineMesh.count = vines.length;
   scene.add(vineMesh);
 
-  // Canopy: leaf blobs in two layers instead of one flat slab.
-  const blobGeo = new THREE.IcosahedronGeometry(1, 1);
-  const blobMat = new THREE.MeshStandardMaterial({ color: 0x1f3a2a, roughness: 1, flatShading: true });
-  const blobs = new THREE.InstancedMesh(blobGeo, blobMat, 160);
-  const centre = trunks.length ? trunks.reduce((a, t) => a.add(new THREE.Vector3(...t.piece.pos)), new THREE.Vector3()).divideScalar(trunks.length) : new THREE.Vector3();
-  for (let i = 0; i < 160; i += 1) {
-    const a = r() * Math.PI * 2, d = r() * 45;
-    m.compose(p.set(centre.x + Math.cos(a) * d, 20 + r() * 9, centre.z + Math.sin(a) * d), q.identity(),
-      s.set(4 + r() * 6, 1.5 + r() * 2.5, 4 + r() * 6));
-    blobs.setMatrixAt(i, m);
+  // Crowns: leaf clusters on the tops of the tall trunks, so the sky shows between trees as in Spark.
+  const tall = [...world.entities.values()].filter(e => /trunk|tree/i.test(`${e.piece.id} ${e.piece.spark ?? ""}`) && e.piece.shape === "cylinder" &&
+    !(e.piece.rot ?? []).some(v => Math.abs(v) > 0.05) && e.piece.pos[1] + e.piece.size[1] / 2 > 16 && !holdsDeck(e));
+  // A trunk that ends under a floor holds that floor up: no crown, or the leaves come through the planks.
+  function holdsDeck(t) {
+    const [x, y, z] = t.piece.pos, top = y + t.piece.size[1] / 2, reach = t.piece.size[0] + 2.5;
+    return [...world.entities.values()].some(e => e !== t && e.piece.shape === "box" && (e.piece.body ?? "static") === "static" && e.piece.size[1] < 1.2 && e.piece.pos[1] > top - 2 && e.piece.pos[1] < top + 4 &&
+      Math.hypot(e.piece.pos[0] - x, e.piece.pos[2] - z) < Math.min(e.piece.size[0], e.piece.size[2]) / 2 + 0.5);
   }
+  const blobGeo = new THREE.IcosahedronGeometry(1, 2);
+  const blobMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95, flatShading: true });
+  const crowns = [];
+  for (const t of tall) {
+    const [x, y, z] = t.piece.pos, rad = t.piece.size[0], top = y + t.piece.size[1] / 2;
+    const n = Math.round(6 + rad * 3);
+    for (let i = 0; i < n; i += 1) {
+      const a = r() * Math.PI * 2, d = rad * (0.4 + r() * 2.2) * Math.min(1, 3 / rad + 0.4), k = Math.min(rad * (1.1 + r() * 1.3) + 1.5, 9);
+      crowns.push([x + Math.cos(a) * d, top + k * 0.35 + r() * k * 0.5, z + Math.sin(a) * d, k]);
+    }
+  }
+  const blobs = new THREE.InstancedMesh(blobGeo, blobMat, Math.max(1, crowns.length));
+  const leaf = new THREE.Color();
+  crowns.forEach(([x, y, z, k], i) => {
+    m.compose(p.set(x, y, z), q.setFromEuler(new THREE.Euler(0, r() * 6.28, 0)), s.set(k * (0.9 + r() * 0.4), k * (0.45 + r() * 0.25), k * (0.9 + r() * 0.4)));
+    blobs.setMatrixAt(i, m);
+    blobs.setColorAt(i, leaf.setHSL(0.27 + r() * 0.06, 0.35 + r() * 0.15, 0.17 + r() * 0.1));
+  });
+  blobs.count = crowns.length;
+  blobs.castShadow = true;
   scene.add(blobs);
+  const centre = tall.length ? tall.reduce((acc, t) => acc.add(new THREE.Vector3(...t.piece.pos)), new THREE.Vector3()).divideScalar(tall.length) : new THREE.Vector3();
   for (const e of world.entities.values()) if (/canopy/.test(e.piece.id)) e.hideMesh = true;
 
   // Mist over the sinkhole.
