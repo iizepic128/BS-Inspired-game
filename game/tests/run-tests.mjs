@@ -769,9 +769,9 @@ check("every district: Mara arrives standing, and the gate back to Calyx Center 
   for (const id of ["wet-crown", "fallen-petal", "strangler-ward", "dead-head", "firstbloom", "thornwood"]) {
     const g = fresh(L(id).entries.center, L(id));
     run(g, 1);
-    expect(g.player.grounded && Math.abs(g.player.position.y - 0.85) < 0.15, `${id}: arrived at ${fmt(g.player.position)}`);
-    const gate = ent(g, `${id}-gate`);
-    expect(gate && gate.piece.travel.to === "center", `${id}: no gate back`);
+    expect(g.player.grounded && Math.abs(g.player.position.y - (L(id).entries.center.pos[1] + 0.8)) < 0.15, `${id}: arrived at ${fmt(g.player.position)}`);
+    const gate = ent(g, `${id}-gate`) ?? ent(g, "exit-center");
+    expect(gate && (gate.piece.travel ?? gate.piece.exit).to === "center", `${id}: no gate back`);
   }
   for (const id of Object.keys(LEVELS).filter(k => !["opening", "center"].includes(k))) {
     expect(center.entries[`gate-${id}`], `center has no return point for ${id}`);
@@ -844,17 +844,43 @@ check("dead head: Drain is learned in the Last Garden; drained plants brown for 
   expect(/brown/i.test(g.run.store(ent(g, "dh-plant-1"))) && g.run.health === 75, "drained the same plant twice");
 });
 
-check("firstbloom: the civic span takes only at the stamped anchor", () => {
-  const g = enterAt("firstbloom", [0, 0.05, -7.2], 0);
+check("firstbloom: the civic span takes only at a brass-stamped anchor, then carries Mara to the overlook", () => {
+  const g = enterAt("firstbloom", [0.6, 12.05, 11.0], Math.PI);
   run(g, 0.5);
   g.run.resin = 3;
-  lookAt(g.player, 0, 0.1, -8.15); g.fork.tap();
-  lookAt(g.player, -1.0, 0.8, -14.4);
+  lookAt(g.player, 0, 11.24, 12.46);
+  const a = g.fork.tap();
+  expect(g.fork.seated?.entity === ent(g, "fb-span"), `sample: ${a}`);
+  lookAt(g.player, 1.1, 12.0, 11.0);
   const plain = g.fork.tap();
-  expect(/stamped/i.test(plain) && !ent(g, "fb-span").body.isFixed(), `plain post: ${plain}`);
-  lookAt(g.player, 1.0, 0.8, -14.4);
+  expect(!g.world.entities.get("fb-span-knit"), `took on the deck: ${plain}`);
+  lookAt(g.player, 1.1, 12.6, 11.6);
   const stamped = g.fork.tap();
-  expect(ent(g, "fb-span").body.isFixed(), `stamped: ${stamped}`);
+  expect(g.world.entities.get("fb-span-knit"), `stamped: ${stamped}`);
+  run(g, 0.2);
+  face(g.player, 0, 30);
+  run(g, 6, () => { g.run.noteStrand(g.player.position); return g.player.position.z < 30 ? { forward: 1 } : {}; });
+  expect(g.run.state.goals?.firstbloom === "civic", `goal: ${JSON.stringify(g.run.state.goals)} at ${fmt(g.player.position)}`);
+});
+
+check("firstbloom: the root way opens only to Prune, through both ornamental curtains", () => {
+  const g = enterAt("firstbloom", [-9, 12.05, 10.5], Math.PI);
+  run(g, 0.5);
+  run(g, 2, { forward: 1 });
+  expect(g.player.position.z < 13.6, `walked through the curtain to ${fmt(g.player.position)}`);
+  g.run.knows.prune = true; g.run.resin = 3;
+  lookAt(g.player, -9, 13, 14);
+  const cut = g.fork.prune();
+  run(g, 1);
+  expect(!ent(g, "fb-curtain-way").body, `curtain: ${cut}`);
+  run(g, 6, () => { g.run.noteStrand(g.player.position); return g.player.position.z < 30.6 ? { forward: 1 } : {}; });
+  face(g.player, -6, 33);
+  lookAt(g.player, -6, 13, 32);
+  const cut2 = g.fork.prune();
+  run(g, 1);
+  face(g.player, 0, 32);
+  run(g, 3, () => { g.run.noteStrand(g.player.position); return { forward: 1 }; });
+  expect(g.run.state.goals?.firstbloom === "root", `goal: ${JSON.stringify(g.run.state.goals)} at ${fmt(g.player.position)} | ${cut2}`);
 });
 
 check("thornwood: a registered cut needs a writ; the writ covers it; the root way is free", () => {

@@ -1,0 +1,5359 @@
+{
+ "export": "firstbloom",
+ "level": {
+  "id": "firstbloom",
+  "name": "Firstbloom",
+  "objective": "Reach the Bloom Week overlook",
+  "objectiveDetail": "Walk the civic or the root strand out to the overlook.",
+  "objectiveDone": "The Bloom Week overlook",
+  "objectiveDoneDetail": "The arch by the square leads back to Calyx.",
+  "spawn": {
+   "pos": [
+    0,
+    12.05,
+    -10.6
+   ],
+   "yaw": 3.141592653589793
+  },
+  "entries": {
+   "start": {
+    "pos": [
+     0,
+     12.05,
+     -10.6
+    ],
+    "yaw": 3.141592653589793
+   },
+   "center": {
+    "pos": [
+     0,
+     12.05,
+     -11.4
+    ],
+    "yaw": 3.141592653589793
+   }
+  },
+  "fallLimitY": 10.5,
+  "sky": {
+   "fog": 1388588,
+   "density": 0.015
+  },
+  "hinges": [],
+  "dressVines": false,
+  "rules": {
+   "permit": "stamped"
+  },
+  "sun": [
+   15787720,
+   1.25
+  ],
+  "hemi": [
+   8365978,
+   1709070,
+   0.95
+  ]
+ },
+ "pieces": {
+  "Stamped Civic Anchor": {
+   "id": "fb-anchor-south",
+   "name": "Stamped civic anchor",
+   "tags+": [
+    "stamped"
+   ]
+  },
+  "Stamped Civic Anchor (north)": {
+   "id": "fb-anchor",
+   "name": "Stamped civic anchor",
+   "tags+": [
+    "stamped"
+   ]
+  },
+  "Ornamental Root Curtain#1": {
+   "id": "fb-curtain-spur",
+   "name": "Ornamental root curtain",
+   "tags": [
+    "prunable",
+    "living"
+   ]
+  },
+  "Ornamental Root Curtain#2": {
+   "id": "fb-curtain-way",
+   "name": "Ornamental root curtain",
+   "tags": [
+    "prunable",
+    "living"
+   ]
+  },
+  "Civic Notice": {
+   "id": "fb-notice",
+   "name": "Civic notice",
+   "use": "read",
+   "text": "BLOOM WEEK - Every route in Firstbloom is approved. Fuse only at brass-stamped anchors. Thank you for choosing to begin again.",
+   "tags": [
+    "nograft"
+   ]
+  },
+  "Chalked Root Note": {
+   "id": "fb-chalk",
+   "name": "Chalked note",
+   "use": "read",
+   "text": "Chalk: \"They grew the hedge over the root way the week before the vote. The vote said we chose the walkway.\"",
+   "tags": [
+    "nograft"
+   ]
+  },
+  "Firstbloom Board": {
+   "id": "fb-board",
+   "name": "Firstbloom board",
+   "use": "read",
+   "text": "FIRSTBLOOM - FIRST TO BLOOM. Calyx is through the arch. Unstamped fusions will be pruned and the grafter cited.",
+   "tags": [
+    "nograft"
+   ]
+  },
+  "Stamped Anchor Sign": {
+   "id": "fb-anchor-sign",
+   "name": "Anchor sign",
+   "use": "read",
+   "text": "APPROVED FUSION POINT - The brass-stamped anchor beside this sign is the only place Bloom Week repairs may be fused.",
+   "tags": [
+    "nograft"
+   ]
+  },
+  "ResinPod": {
+   "id": "fb-pod",
+   "name": "Resin pod",
+   "use": "pod",
+   "tags": [
+    "nograft",
+    "pod"
+   ]
+  },
+  "DrainPlant": {
+   "id": "fb-drain-plant",
+   "name": "Sap plant",
+   "tags": [
+    "sap",
+    "living"
+   ]
+  },
+  "Civic Resin Flask": {
+   "id": "fb-flask",
+   "name": "Civic resin flask",
+   "use": "pod",
+   "tags": [
+    "nograft",
+    "pod"
+   ]
+  }
+ },
+ "extra": [
+  {
+   "id": "fb-span",
+   "name": "Civic span",
+   "shape": "box",
+   "pos": [
+    0,
+    10.6,
+    12.4
+   ],
+   "size": [
+    1.6,
+    1.2,
+    0.4
+   ],
+   "body": "static",
+   "tags": [
+    "living",
+    "invisible-mesh"
+   ],
+   "nextHint": "now tap the brass-stamped civic anchor beside you",
+   "swing": {
+    "root": [
+     0,
+     11.9,
+     12.4
+    ],
+    "end": [
+     0,
+     11.9,
+     16.39
+    ],
+    "anchors": [
+     "fb-anchor",
+     "fb-anchor-south"
+    ],
+    "length": 3.99,
+    "thickness": 0.12,
+    "axis": "z",
+    "chain": "Civic Span (Bloom Week repairs)"
+   },
+   "storyFlag": "fbSpanKnit"
+  },
+  {
+   "id": "exit-center",
+   "name": "Calyx",
+   "shape": "box",
+   "pos": [
+    0,
+    13.0,
+    -13.9
+   ],
+   "size": [
+    3.2,
+    2.6,
+    1.2
+   ],
+   "body": "none",
+   "tags": [
+    "invisible"
+   ],
+   "exit": {
+    "to": "center",
+    "entry": "gate-firstbloom"
+   }
+  },
+  {
+   "id": "fb-zone-civic",
+   "shape": "box",
+   "pos": [
+    0,
+    13,
+    14
+   ],
+   "size": [
+    2.6,
+    2.6,
+    28
+   ],
+   "body": "none",
+   "tags": [
+    "invisible"
+   ],
+   "zone": "civic"
+  },
+  {
+   "id": "fb-zone-root",
+   "shape": "box",
+   "pos": [
+    -9,
+    13,
+    15.5
+   ],
+   "size": [
+    2.2,
+    2.6,
+    33
+   ],
+   "body": "none",
+   "tags": [
+    "invisible"
+   ],
+   "zone": "root"
+  },
+  {
+   "id": "fb-goal",
+   "shape": "box",
+   "pos": [
+    0,
+    13,
+    32
+   ],
+   "size": [
+    8,
+    2.6,
+    8
+   ],
+   "body": "none",
+   "tags": [
+    "invisible"
+   ],
+   "zone": "goal"
+  },
+  {
+   "id": "abyss-water",
+   "shape": "box",
+   "pos": [
+    0,
+    -22,
+    0
+   ],
+   "size": [
+    600,
+    0.1,
+    600
+   ],
+   "body": "none",
+   "texture": "water",
+   "tint": 2053472,
+   "opacity": 0.92,
+   "tags": [
+    "water",
+    "nograft"
+   ]
+  },
+  {
+   "id": "resident-firstbloom-gardener",
+   "name": "Firstbloom Gardener",
+   "shape": "box",
+   "pos": [
+    2.8,
+    12.9,
+    -4.5
+   ],
+   "size": [
+    0.5,
+    1.8,
+    0.4
+   ],
+   "body": "static",
+   "tags": [
+    "resident",
+    "nograft"
+   ],
+   "use": "talk",
+   "lines": {
+    "default": "Mind those shears near the square planters \u2014 the committee counts every clipped stem! From District ~ Cond Key ~fork.prune Line ~Not a drop of rot on the boards since the Turning. We voted for dry timber and we got it.",
+    "ifKnows": {
+     "prune": "Mind those shears near the square planters \u2014 the committee counts every clipped stem!"
+    }
+   },
+   "color": 5913178
+  },
+  {
+   "id": "resident-bloom-week-host",
+   "name": "Bloom Week Host",
+   "shape": "box",
+   "pos": [
+    -2.6,
+    12.9,
+    -6.2
+   ],
+   "size": [
+    0.5,
+    1.8,
+    0.4
+   ],
+   "body": "static",
+   "tags": [
+    "resident",
+    "nograft"
+   ],
+   "use": "talk",
+   "lines": {
+    "default": "From District ~Calyx Center Cond Key ~ Line ~Welcome to Firstbloom, graftwright! See how clean a petal stays when everyone signs the renewal."
+   },
+   "color": 3099194
+  },
+  {
+   "id": "resident-pennant-weaver",
+   "name": "Pennant Weaver",
+   "shape": "box",
+   "pos": [
+    -7.5,
+    12.9,
+    -11.2
+   ],
+   "size": [
+    0.5,
+    1.8,
+    0.4
+   ],
+   "body": "static",
+   "tags": [
+    "resident",
+    "nograft"
+   ],
+   "use": "talk",
+   "lines": {
+    "default": "Raw resin in your tank? Keep to the brass-stamped anchors \u2014 nobody wants wild wood splitting the square. From District ~ Cond Key ~fork.resin Line ~I stitched half these Bloom Week pennants myself. My daughter never has to scrape wet fig roots again.",
+    "ifKnows": {
+     "resin": "Raw resin in your tank? Keep to the brass-stamped anchors \u2014 nobody wants wild wood splitting the square."
+    }
+   },
+   "color": 6965802
+  },
+  {
+   "id": "resident-board-maintainer",
+   "name": "Board Maintainer",
+   "shape": "box",
+   "pos": [
+    -5.0,
+    12.9,
+    -1.8
+   ],
+   "size": [
+    0.5,
+    1.8,
+    0.4
+   ],
+   "body": "static",
+   "tags": [
+    "resident",
+    "nograft"
+   ],
+   "use": "talk",
+   "lines": {
+    "default": "If you carry pruning shears, do not let the steward see you near that west hedge. From District ~ Cond Key ~fork.prune Line ~Only brass-stamped anchors take a graft here. The old root way behind the hedge? Decorative now, they say.",
+    "ifKnows": {
+     "prune": "If you carry pruning shears, do not let the steward see you near that west hedge."
+    }
+   },
+   "color": 3884626
+  },
+  {
+   "id": "resident-firstbloom-steward",
+   "name": "Firstbloom Steward",
+   "shape": "box",
+   "pos": [
+    2.2,
+    12.9,
+    31.0
+   ],
+   "size": [
+    0.5,
+    1.8,
+    0.4
+   ],
+   "body": "static",
+   "tags": [
+    "resident",
+    "nograft"
+   ],
+   "use": "talk",
+   "lines": {
+    "default": "From District ~Calyx Center Cond Key ~ Line ~Look up at the banners, citizen. Firstbloom is proof that beginning again works."
+   },
+   "color": 4864810
+  },
+  {
+   "id": "jungle-trunk-0",
+   "shape": "cylinder",
+   "pos": [
+    50.91,
+    10.842310360623713,
+    5.53
+   ],
+   "size": [
+    1.31,
+    69.7
+   ],
+   "texture": "bark",
+   "tint": 10260090,
+   "body": "static",
+   "tags": [
+    "nograft"
+   ],
+   "name": "Giant trunk"
+  },
+  {
+   "id": "jungle-crown-0-0",
+   "shape": "sphere",
+   "pos": [
+    51.68,
+    37.62,
+    7.29
+   ],
+   "size": [
+    5.14,
+    3.6,
+    5.14
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-0-1",
+   "shape": "sphere",
+   "pos": [
+    48.45,
+    40.59,
+    7.39
+   ],
+   "size": [
+    4.43,
+    3.1,
+    4.43
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-0-2",
+   "shape": "sphere",
+   "pos": [
+    53.8,
+    20.91,
+    8.32
+   ],
+   "size": [
+    3.54,
+    2.48,
+    3.54
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-0-3",
+   "shape": "sphere",
+   "pos": [
+    48.85,
+    22.21,
+    2.62
+   ],
+   "size": [
+    5.49,
+    3.85,
+    5.49
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-0-4",
+   "shape": "sphere",
+   "pos": [
+    49.05,
+    26.33,
+    3.99
+   ],
+   "size": [
+    3.6,
+    2.52,
+    3.6
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-0-5",
+   "shape": "sphere",
+   "pos": [
+    50.55,
+    42.7,
+    7.59
+   ],
+   "size": [
+    4.98,
+    3.48,
+    4.98
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-trunk-1",
+   "shape": "cylinder",
+   "pos": [
+    59.72,
+    12.34762026872437,
+    74.44
+   ],
+   "size": [
+    1.64,
+    72.7
+   ],
+   "texture": "bark",
+   "tint": 10260090,
+   "body": "static",
+   "tags": [
+    "nograft"
+   ],
+   "name": "Giant trunk"
+  },
+  {
+   "id": "jungle-crown-1-0",
+   "shape": "sphere",
+   "pos": [
+    58.45,
+    35.87,
+    71.86
+   ],
+   "size": [
+    4.18,
+    2.93,
+    4.18
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-1-1",
+   "shape": "sphere",
+   "pos": [
+    61.8,
+    20.38,
+    73.76
+   ],
+   "size": [
+    4.76,
+    3.33,
+    4.76
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-1-2",
+   "shape": "sphere",
+   "pos": [
+    56.72,
+    13.79,
+    72.7
+   ],
+   "size": [
+    6.28,
+    4.4,
+    6.28
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-1-3",
+   "shape": "sphere",
+   "pos": [
+    62.6,
+    15.43,
+    73.82
+   ],
+   "size": [
+    5.0,
+    3.5,
+    5.0
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-1-4",
+   "shape": "sphere",
+   "pos": [
+    61.39,
+    44.19,
+    73.06
+   ],
+   "size": [
+    5.54,
+    3.88,
+    5.54
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-1-5",
+   "shape": "sphere",
+   "pos": [
+    62.5,
+    43.7,
+    75.99
+   ],
+   "size": [
+    4.53,
+    3.17,
+    4.53
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-trunk-2",
+   "shape": "cylinder",
+   "pos": [
+    -45.84,
+    4.24866753676346,
+    -22.97
+   ],
+   "size": [
+    0.9,
+    56.5
+   ],
+   "texture": "bark",
+   "tint": 10260090,
+   "body": "static",
+   "tags": [
+    "nograft"
+   ],
+   "name": "Giant trunk"
+  },
+  {
+   "id": "jungle-crown-2-0",
+   "shape": "sphere",
+   "pos": [
+    -45.49,
+    9.58,
+    -23.29
+   ],
+   "size": [
+    4.0,
+    2.8,
+    4.0
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-2-1",
+   "shape": "sphere",
+   "pos": [
+    -48.06,
+    25.49,
+    -22.11
+   ],
+   "size": [
+    5.89,
+    4.12,
+    5.89
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-2-2",
+   "shape": "sphere",
+   "pos": [
+    -47.56,
+    27.44,
+    -24.35
+   ],
+   "size": [
+    4.83,
+    3.38,
+    4.83
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-2-3",
+   "shape": "sphere",
+   "pos": [
+    -47.02,
+    5.01,
+    -20.66
+   ],
+   "size": [
+    6.13,
+    4.29,
+    6.13
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-2-4",
+   "shape": "sphere",
+   "pos": [
+    -43.71,
+    24.97,
+    -22.12
+   ],
+   "size": [
+    4.74,
+    3.32,
+    4.74
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-2-5",
+   "shape": "sphere",
+   "pos": [
+    -47.56,
+    27.86,
+    -24.42
+   ],
+   "size": [
+    6.76,
+    4.73,
+    6.76
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-trunk-3",
+   "shape": "cylinder",
+   "pos": [
+    32.72,
+    4.417481917355303,
+    -12.24
+   ],
+   "size": [
+    1.1,
+    56.8
+   ],
+   "texture": "bark",
+   "tint": 10260090,
+   "body": "static",
+   "tags": [
+    "nograft"
+   ],
+   "name": "Giant trunk"
+  },
+  {
+   "id": "jungle-crown-3-0",
+   "shape": "sphere",
+   "pos": [
+    31.18,
+    28.45,
+    -11.63
+   ],
+   "size": [
+    5.38,
+    3.77,
+    5.38
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-3-1",
+   "shape": "sphere",
+   "pos": [
+    35.48,
+    21.02,
+    -12.33
+   ],
+   "size": [
+    4.94,
+    3.46,
+    4.94
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-3-2",
+   "shape": "sphere",
+   "pos": [
+    30.82,
+    15.66,
+    -14.31
+   ],
+   "size": [
+    6.35,
+    4.44,
+    6.35
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-3-3",
+   "shape": "sphere",
+   "pos": [
+    31.22,
+    6.84,
+    -14.1
+   ],
+   "size": [
+    6.18,
+    4.33,
+    6.18
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-3-4",
+   "shape": "sphere",
+   "pos": [
+    30.9,
+    11.3,
+    -9.53
+   ],
+   "size": [
+    6.6,
+    4.62,
+    6.6
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-3-5",
+   "shape": "sphere",
+   "pos": [
+    32.25,
+    7.53,
+    -14.61
+   ],
+   "size": [
+    5.45,
+    3.82,
+    5.45
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-trunk-4",
+   "shape": "cylinder",
+   "pos": [
+    -55.36,
+    12.30724325697971,
+    70.15
+   ],
+   "size": [
+    1.04,
+    72.6
+   ],
+   "texture": "bark",
+   "tint": 10260090,
+   "body": "static",
+   "tags": [
+    "nograft"
+   ],
+   "name": "Giant trunk"
+  },
+  {
+   "id": "jungle-crown-4-0",
+   "shape": "sphere",
+   "pos": [
+    -54.78,
+    37.8,
+    68.91
+   ],
+   "size": [
+    6.2,
+    4.34,
+    6.2
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-4-1",
+   "shape": "sphere",
+   "pos": [
+    -57.94,
+    40.6,
+    68.52
+   ],
+   "size": [
+    5.85,
+    4.09,
+    5.85
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-4-2",
+   "shape": "sphere",
+   "pos": [
+    -54.67,
+    27.42,
+    68.83
+   ],
+   "size": [
+    6.3,
+    4.41,
+    6.3
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-4-3",
+   "shape": "sphere",
+   "pos": [
+    -58.26,
+    15.14,
+    68.76
+   ],
+   "size": [
+    4.09,
+    2.87,
+    4.09
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-4-4",
+   "shape": "sphere",
+   "pos": [
+    -57.3,
+    31.32,
+    69.36
+   ],
+   "size": [
+    3.61,
+    2.52,
+    3.61
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-4-5",
+   "shape": "sphere",
+   "pos": [
+    -56.18,
+    26.98,
+    72.49
+   ],
+   "size": [
+    3.85,
+    2.69,
+    3.85
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-trunk-5",
+   "shape": "cylinder",
+   "pos": [
+    57.66,
+    10.805503352252238,
+    30.4
+   ],
+   "size": [
+    1.49,
+    69.6
+   ],
+   "texture": "bark",
+   "tint": 10260090,
+   "body": "static",
+   "tags": [
+    "nograft"
+   ],
+   "name": "Giant trunk"
+  },
+  {
+   "id": "jungle-crown-5-0",
+   "shape": "sphere",
+   "pos": [
+    54.77,
+    39.01,
+    32.86
+   ],
+   "size": [
+    3.52,
+    2.46,
+    3.52
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-5-1",
+   "shape": "sphere",
+   "pos": [
+    54.79,
+    20.62,
+    31.22
+   ],
+   "size": [
+    6.67,
+    4.67,
+    6.67
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-5-2",
+   "shape": "sphere",
+   "pos": [
+    56.57,
+    27.79,
+    33.4
+   ],
+   "size": [
+    5.88,
+    4.12,
+    5.88
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-5-3",
+   "shape": "sphere",
+   "pos": [
+    59.08,
+    41.14,
+    32.8
+   ],
+   "size": [
+    5.26,
+    3.68,
+    5.26
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-5-4",
+   "shape": "sphere",
+   "pos": [
+    59.42,
+    19.43,
+    32.89
+   ],
+   "size": [
+    5.79,
+    4.05,
+    5.79
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-5-5",
+   "shape": "sphere",
+   "pos": [
+    60.06,
+    32.07,
+    32.63
+   ],
+   "size": [
+    5.73,
+    4.01,
+    5.73
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-trunk-6",
+   "shape": "cylinder",
+   "pos": [
+    -9.94,
+    10.66009372980637,
+    47.77
+   ],
+   "size": [
+    1.66,
+    69.3
+   ],
+   "texture": "bark",
+   "tint": 10260090,
+   "body": "static",
+   "tags": [
+    "nograft"
+   ],
+   "name": "Giant trunk"
+  },
+  {
+   "id": "jungle-crown-6-0",
+   "shape": "sphere",
+   "pos": [
+    -9.45,
+    22.91,
+    48.42
+   ],
+   "size": [
+    4.7,
+    3.29,
+    4.7
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-6-1",
+   "shape": "sphere",
+   "pos": [
+    -6.98,
+    40.7,
+    50.05
+   ],
+   "size": [
+    5.57,
+    3.9,
+    5.57
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-6-2",
+   "shape": "sphere",
+   "pos": [
+    -8.53,
+    19.54,
+    48.25
+   ],
+   "size": [
+    4.72,
+    3.3,
+    4.72
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-6-3",
+   "shape": "sphere",
+   "pos": [
+    -12.44,
+    28.93,
+    49.27
+   ],
+   "size": [
+    6.25,
+    4.38,
+    6.25
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-6-4",
+   "shape": "sphere",
+   "pos": [
+    -10.06,
+    42.35,
+    46.15
+   ],
+   "size": [
+    5.44,
+    3.81,
+    5.44
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-6-5",
+   "shape": "sphere",
+   "pos": [
+    -9.25,
+    20.51,
+    50.29
+   ],
+   "size": [
+    5.09,
+    3.56,
+    5.09
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-trunk-7",
+   "shape": "cylinder",
+   "pos": [
+    -29.3,
+    11.976712239138607,
+    -53.53
+   ],
+   "size": [
+    1.1,
+    72.0
+   ],
+   "texture": "bark",
+   "tint": 10260090,
+   "body": "static",
+   "tags": [
+    "nograft"
+   ],
+   "name": "Giant trunk"
+  },
+  {
+   "id": "jungle-crown-7-0",
+   "shape": "sphere",
+   "pos": [
+    -26.87,
+    39.07,
+    -52.57
+   ],
+   "size": [
+    3.98,
+    2.78,
+    3.98
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-7-1",
+   "shape": "sphere",
+   "pos": [
+    -30.34,
+    30.94,
+    -52.53
+   ],
+   "size": [
+    6.43,
+    4.5,
+    6.43
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-7-2",
+   "shape": "sphere",
+   "pos": [
+    -27.46,
+    39.21,
+    -51.04
+   ],
+   "size": [
+    4.87,
+    3.41,
+    4.87
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-7-3",
+   "shape": "sphere",
+   "pos": [
+    -28.8,
+    16.04,
+    -54.63
+   ],
+   "size": [
+    4.71,
+    3.29,
+    4.71
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-7-4",
+   "shape": "sphere",
+   "pos": [
+    -27.28,
+    41.33,
+    -51.44
+   ],
+   "size": [
+    5.09,
+    3.56,
+    5.09
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-7-5",
+   "shape": "sphere",
+   "pos": [
+    -30.64,
+    21.79,
+    -55.52
+   ],
+   "size": [
+    6.63,
+    4.64,
+    6.63
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-trunk-8",
+   "shape": "cylinder",
+   "pos": [
+    -34.31,
+    9.673442087336191,
+    -1.18
+   ],
+   "size": [
+    1.43,
+    67.3
+   ],
+   "texture": "bark",
+   "tint": 10260090,
+   "body": "static",
+   "tags": [
+    "nograft"
+   ],
+   "name": "Giant trunk"
+  },
+  {
+   "id": "jungle-crown-8-0",
+   "shape": "sphere",
+   "pos": [
+    -31.42,
+    31.36,
+    -1.47
+   ],
+   "size": [
+    6.25,
+    4.38,
+    6.25
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-8-1",
+   "shape": "sphere",
+   "pos": [
+    -32.07,
+    38.98,
+    -3.93
+   ],
+   "size": [
+    3.51,
+    2.45,
+    3.51
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-8-2",
+   "shape": "sphere",
+   "pos": [
+    -35.46,
+    18.9,
+    0.57
+   ],
+   "size": [
+    5.34,
+    3.74,
+    5.34
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-8-3",
+   "shape": "sphere",
+   "pos": [
+    -34.58,
+    40.74,
+    -4.03
+   ],
+   "size": [
+    3.86,
+    2.7,
+    3.86
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-8-4",
+   "shape": "sphere",
+   "pos": [
+    -36.47,
+    15.07,
+    -3.9
+   ],
+   "size": [
+    4.21,
+    2.95,
+    4.21
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-8-5",
+   "shape": "sphere",
+   "pos": [
+    -33.53,
+    21.42,
+    -0.25
+   ],
+   "size": [
+    4.92,
+    3.44,
+    4.92
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-trunk-9",
+   "shape": "cylinder",
+   "pos": [
+    36.89,
+    5.991767781212722,
+    69.6
+   ],
+   "size": [
+    1.48,
+    60.0
+   ],
+   "texture": "bark",
+   "tint": 10260090,
+   "body": "static",
+   "tags": [
+    "nograft"
+   ],
+   "name": "Giant trunk"
+  },
+  {
+   "id": "jungle-crown-9-0",
+   "shape": "sphere",
+   "pos": [
+    33.95,
+    20.68,
+    69.43
+   ],
+   "size": [
+    4.01,
+    2.81,
+    4.01
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-9-1",
+   "shape": "sphere",
+   "pos": [
+    35.52,
+    13.99,
+    68.67
+   ],
+   "size": [
+    4.01,
+    2.81,
+    4.01
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-9-2",
+   "shape": "sphere",
+   "pos": [
+    37.57,
+    14.46,
+    71.14
+   ],
+   "size": [
+    5.17,
+    3.62,
+    5.17
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-9-3",
+   "shape": "sphere",
+   "pos": [
+    39.32,
+    22.97,
+    67.12
+   ],
+   "size": [
+    6.09,
+    4.26,
+    6.09
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-9-4",
+   "shape": "sphere",
+   "pos": [
+    34.67,
+    7.88,
+    69.32
+   ],
+   "size": [
+    5.86,
+    4.1,
+    5.86
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-9-5",
+   "shape": "sphere",
+   "pos": [
+    36.15,
+    16.47,
+    70.01
+   ],
+   "size": [
+    6.49,
+    4.55,
+    6.49
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-trunk-10",
+   "shape": "cylinder",
+   "pos": [
+    45.52,
+    9.296346657580443,
+    48.58
+   ],
+   "size": [
+    1.74,
+    66.6
+   ],
+   "texture": "bark",
+   "tint": 10260090,
+   "body": "static",
+   "tags": [
+    "nograft"
+   ],
+   "name": "Giant trunk"
+  },
+  {
+   "id": "jungle-crown-10-0",
+   "shape": "sphere",
+   "pos": [
+    46.85,
+    20.21,
+    50.49
+   ],
+   "size": [
+    4.1,
+    2.87,
+    4.1
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-10-1",
+   "shape": "sphere",
+   "pos": [
+    43.8,
+    20.51,
+    50.98
+   ],
+   "size": [
+    5.84,
+    4.09,
+    5.84
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-10-2",
+   "shape": "sphere",
+   "pos": [
+    45.74,
+    9.91,
+    50.32
+   ],
+   "size": [
+    6.72,
+    4.71,
+    6.72
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-10-3",
+   "shape": "sphere",
+   "pos": [
+    47.65,
+    30.57,
+    47.67
+   ],
+   "size": [
+    6.49,
+    4.55,
+    6.49
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-10-4",
+   "shape": "sphere",
+   "pos": [
+    45.82,
+    38.0,
+    50.19
+   ],
+   "size": [
+    4.9,
+    3.43,
+    4.9
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-10-5",
+   "shape": "sphere",
+   "pos": [
+    47.37,
+    25.34,
+    45.96
+   ],
+   "size": [
+    3.5,
+    2.45,
+    3.5
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-trunk-11",
+   "shape": "cylinder",
+   "pos": [
+    35.98,
+    13.348823949322778,
+    -32.52
+   ],
+   "size": [
+    1.14,
+    74.7
+   ],
+   "texture": "bark",
+   "tint": 10260090,
+   "body": "static",
+   "tags": [
+    "nograft"
+   ],
+   "name": "Giant trunk"
+  },
+  {
+   "id": "jungle-crown-11-0",
+   "shape": "sphere",
+   "pos": [
+    36.08,
+    43.73,
+    -31.18
+   ],
+   "size": [
+    3.91,
+    2.73,
+    3.91
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-11-1",
+   "shape": "sphere",
+   "pos": [
+    38.66,
+    19.01,
+    -32.57
+   ],
+   "size": [
+    5.74,
+    4.02,
+    5.74
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-11-2",
+   "shape": "sphere",
+   "pos": [
+    34.31,
+    15.15,
+    -32.36
+   ],
+   "size": [
+    3.69,
+    2.58,
+    3.69
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-11-3",
+   "shape": "sphere",
+   "pos": [
+    36.82,
+    38.44,
+    -32.39
+   ],
+   "size": [
+    5.88,
+    4.11,
+    5.88
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-11-4",
+   "shape": "sphere",
+   "pos": [
+    34.85,
+    18.88,
+    -33.24
+   ],
+   "size": [
+    5.3,
+    3.71,
+    5.3
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-11-5",
+   "shape": "sphere",
+   "pos": [
+    34.23,
+    18.82,
+    -30.42
+   ],
+   "size": [
+    6.46,
+    4.52,
+    6.46
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-trunk-12",
+   "shape": "cylinder",
+   "pos": [
+    56.21,
+    6.012090318937183,
+    13.15
+   ],
+   "size": [
+    1.37,
+    60.0
+   ],
+   "texture": "bark",
+   "tint": 10260090,
+   "body": "static",
+   "tags": [
+    "nograft"
+   ],
+   "name": "Giant trunk"
+  },
+  {
+   "id": "jungle-crown-12-0",
+   "shape": "sphere",
+   "pos": [
+    56.84,
+    19.01,
+    10.32
+   ],
+   "size": [
+    5.11,
+    3.58,
+    5.11
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-12-1",
+   "shape": "sphere",
+   "pos": [
+    55.62,
+    6.87,
+    14.96
+   ],
+   "size": [
+    5.15,
+    3.61,
+    5.15
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-12-2",
+   "shape": "sphere",
+   "pos": [
+    57.36,
+    18.26,
+    10.54
+   ],
+   "size": [
+    5.07,
+    3.55,
+    5.07
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-12-3",
+   "shape": "sphere",
+   "pos": [
+    58.95,
+    18.93,
+    15.69
+   ],
+   "size": [
+    4.81,
+    3.36,
+    4.81
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-12-4",
+   "shape": "sphere",
+   "pos": [
+    53.97,
+    26.48,
+    12.75
+   ],
+   "size": [
+    5.01,
+    3.51,
+    5.01
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-12-5",
+   "shape": "sphere",
+   "pos": [
+    56.07,
+    11.17,
+    12.05
+   ],
+   "size": [
+    6.46,
+    4.52,
+    6.46
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-trunk-13",
+   "shape": "cylinder",
+   "pos": [
+    -37.03,
+    5.1182681268180445,
+    25.33
+   ],
+   "size": [
+    1.73,
+    58.2
+   ],
+   "texture": "bark",
+   "tint": 10260090,
+   "body": "static",
+   "tags": [
+    "nograft"
+   ],
+   "name": "Giant trunk"
+  },
+  {
+   "id": "jungle-crown-13-0",
+   "shape": "sphere",
+   "pos": [
+    -38.86,
+    11.1,
+    23.69
+   ],
+   "size": [
+    3.48,
+    2.43,
+    3.48
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-13-1",
+   "shape": "sphere",
+   "pos": [
+    -37.89,
+    13.61,
+    26.04
+   ],
+   "size": [
+    4.5,
+    3.15,
+    4.5
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-13-2",
+   "shape": "sphere",
+   "pos": [
+    -39.29,
+    29.39,
+    25.39
+   ],
+   "size": [
+    5.89,
+    4.12,
+    5.89
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-13-3",
+   "shape": "sphere",
+   "pos": [
+    -36.84,
+    25.44,
+    24.95
+   ],
+   "size": [
+    4.07,
+    2.85,
+    4.07
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-13-4",
+   "shape": "sphere",
+   "pos": [
+    -36.85,
+    22.05,
+    23.28
+   ],
+   "size": [
+    4.81,
+    3.36,
+    4.81
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-13-5",
+   "shape": "sphere",
+   "pos": [
+    -36.19,
+    26.7,
+    25.5
+   ],
+   "size": [
+    5.55,
+    3.88,
+    5.55
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-trunk-14",
+   "shape": "cylinder",
+   "pos": [
+    42.15,
+    6.4082299130804365,
+    24.52
+   ],
+   "size": [
+    1.66,
+    60.8
+   ],
+   "texture": "bark",
+   "tint": 10260090,
+   "body": "static",
+   "tags": [
+    "nograft"
+   ],
+   "name": "Giant trunk"
+  },
+  {
+   "id": "jungle-crown-14-0",
+   "shape": "sphere",
+   "pos": [
+    44.57,
+    13.77,
+    23.42
+   ],
+   "size": [
+    6.16,
+    4.31,
+    6.16
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-14-1",
+   "shape": "sphere",
+   "pos": [
+    40.46,
+    25.87,
+    27.51
+   ],
+   "size": [
+    6.54,
+    4.58,
+    6.54
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-14-2",
+   "shape": "sphere",
+   "pos": [
+    40.59,
+    9.6,
+    25.88
+   ],
+   "size": [
+    3.86,
+    2.7,
+    3.86
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-14-3",
+   "shape": "sphere",
+   "pos": [
+    44.14,
+    27.44,
+    24.05
+   ],
+   "size": [
+    3.73,
+    2.61,
+    3.73
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-14-4",
+   "shape": "sphere",
+   "pos": [
+    41.57,
+    12.38,
+    25.63
+   ],
+   "size": [
+    3.83,
+    2.68,
+    3.83
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-14-5",
+   "shape": "sphere",
+   "pos": [
+    43.25,
+    34.31,
+    26.99
+   ],
+   "size": [
+    4.08,
+    2.86,
+    4.08
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-trunk-15",
+   "shape": "cylinder",
+   "pos": [
+    56.21,
+    12.97693040068232,
+    -40.0
+   ],
+   "size": [
+    1.31,
+    74.0
+   ],
+   "texture": "bark",
+   "tint": 10260090,
+   "body": "static",
+   "tags": [
+    "nograft"
+   ],
+   "name": "Giant trunk"
+  },
+  {
+   "id": "jungle-crown-15-0",
+   "shape": "sphere",
+   "pos": [
+    54.34,
+    30.37,
+    -42.57
+   ],
+   "size": [
+    5.73,
+    4.01,
+    5.73
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-15-1",
+   "shape": "sphere",
+   "pos": [
+    56.52,
+    44.24,
+    -39.91
+   ],
+   "size": [
+    3.53,
+    2.47,
+    3.53
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-15-2",
+   "shape": "sphere",
+   "pos": [
+    54.31,
+    28.06,
+    -41.77
+   ],
+   "size": [
+    3.9,
+    2.73,
+    3.9
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-15-3",
+   "shape": "sphere",
+   "pos": [
+    58.77,
+    18.57,
+    -42.43
+   ],
+   "size": [
+    6.77,
+    4.74,
+    6.77
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-15-4",
+   "shape": "sphere",
+   "pos": [
+    55.98,
+    45.79,
+    -38.41
+   ],
+   "size": [
+    6.64,
+    4.64,
+    6.64
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-15-5",
+   "shape": "sphere",
+   "pos": [
+    56.3,
+    36.52,
+    -40.42
+   ],
+   "size": [
+    4.99,
+    3.49,
+    4.99
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-trunk-16",
+   "shape": "cylinder",
+   "pos": [
+    12.11,
+    14.053285870726313,
+    -53.28
+   ],
+   "size": [
+    1.5,
+    76.1
+   ],
+   "texture": "bark",
+   "tint": 10260090,
+   "body": "static",
+   "tags": [
+    "nograft"
+   ],
+   "name": "Giant trunk"
+  },
+  {
+   "id": "jungle-crown-16-0",
+   "shape": "sphere",
+   "pos": [
+    13.55,
+    43.57,
+    -53.85
+   ],
+   "size": [
+    4.94,
+    3.46,
+    4.94
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-16-1",
+   "shape": "sphere",
+   "pos": [
+    12.19,
+    43.07,
+    -56.19
+   ],
+   "size": [
+    3.96,
+    2.77,
+    3.96
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-16-2",
+   "shape": "sphere",
+   "pos": [
+    13.34,
+    17.9,
+    -51.11
+   ],
+   "size": [
+    6.13,
+    4.29,
+    6.13
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-16-3",
+   "shape": "sphere",
+   "pos": [
+    12.71,
+    27.42,
+    -53.25
+   ],
+   "size": [
+    4.78,
+    3.34,
+    4.78
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-16-4",
+   "shape": "sphere",
+   "pos": [
+    10.66,
+    14.68,
+    -50.81
+   ],
+   "size": [
+    6.14,
+    4.3,
+    6.14
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-16-5",
+   "shape": "sphere",
+   "pos": [
+    14.0,
+    23.27,
+    -53.84
+   ],
+   "size": [
+    6.05,
+    4.23,
+    6.05
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-trunk-17",
+   "shape": "cylinder",
+   "pos": [
+    47.59,
+    13.090872510489426,
+    59.38
+   ],
+   "size": [
+    1.49,
+    74.2
+   ],
+   "texture": "bark",
+   "tint": 10260090,
+   "body": "static",
+   "tags": [
+    "nograft"
+   ],
+   "name": "Giant trunk"
+  },
+  {
+   "id": "jungle-crown-17-0",
+   "shape": "sphere",
+   "pos": [
+    48.92,
+    21.33,
+    56.8
+   ],
+   "size": [
+    4.78,
+    3.35,
+    4.78
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-17-1",
+   "shape": "sphere",
+   "pos": [
+    44.65,
+    36.19,
+    58.51
+   ],
+   "size": [
+    4.99,
+    3.5,
+    4.99
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-17-2",
+   "shape": "sphere",
+   "pos": [
+    45.98,
+    25.77,
+    62.05
+   ],
+   "size": [
+    5.52,
+    3.87,
+    5.52
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-17-3",
+   "shape": "sphere",
+   "pos": [
+    48.54,
+    24.81,
+    59.8
+   ],
+   "size": [
+    4.55,
+    3.18,
+    4.55
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-17-4",
+   "shape": "sphere",
+   "pos": [
+    50.58,
+    29.48,
+    60.23
+   ],
+   "size": [
+    4.72,
+    3.31,
+    4.72
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-17-5",
+   "shape": "sphere",
+   "pos": [
+    50.47,
+    23.57,
+    56.52
+   ],
+   "size": [
+    5.99,
+    4.19,
+    5.99
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-trunk-18",
+   "shape": "cylinder",
+   "pos": [
+    -29.2,
+    5.943076171726879,
+    -2.8
+   ],
+   "size": [
+    0.85,
+    59.9
+   ],
+   "texture": "bark",
+   "tint": 10260090,
+   "body": "static",
+   "tags": [
+    "nograft"
+   ],
+   "name": "Giant trunk"
+  },
+  {
+   "id": "jungle-crown-18-0",
+   "shape": "sphere",
+   "pos": [
+    -30.7,
+    23.39,
+    -0.36
+   ],
+   "size": [
+    3.73,
+    2.61,
+    3.73
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-18-1",
+   "shape": "sphere",
+   "pos": [
+    -26.4,
+    18.52,
+    -2.39
+   ],
+   "size": [
+    5.13,
+    3.59,
+    5.13
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-18-2",
+   "shape": "sphere",
+   "pos": [
+    -27.35,
+    6.08,
+    -5.34
+   ],
+   "size": [
+    5.57,
+    3.9,
+    5.57
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-18-3",
+   "shape": "sphere",
+   "pos": [
+    -31.93,
+    17.19,
+    -0.22
+   ],
+   "size": [
+    5.98,
+    4.19,
+    5.98
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-18-4",
+   "shape": "sphere",
+   "pos": [
+    -31.19,
+    29.42,
+    -2.82
+   ],
+   "size": [
+    5.0,
+    3.5,
+    5.0
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-18-5",
+   "shape": "sphere",
+   "pos": [
+    -26.53,
+    16.81,
+    -3.27
+   ],
+   "size": [
+    3.6,
+    2.52,
+    3.6
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-trunk-19",
+   "shape": "cylinder",
+   "pos": [
+    18.61,
+    12.457522245845624,
+    17.88
+   ],
+   "size": [
+    1.08,
+    72.9
+   ],
+   "texture": "bark",
+   "tint": 10260090,
+   "body": "static",
+   "tags": [
+    "nograft"
+   ],
+   "name": "Giant trunk"
+  },
+  {
+   "id": "jungle-crown-19-0",
+   "shape": "sphere",
+   "pos": [
+    17.08,
+    36.71,
+    15.14
+   ],
+   "size": [
+    3.45,
+    2.41,
+    3.45
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-19-1",
+   "shape": "sphere",
+   "pos": [
+    17.95,
+    41.52,
+    20.27
+   ],
+   "size": [
+    5.97,
+    4.18,
+    5.97
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-19-2",
+   "shape": "sphere",
+   "pos": [
+    21.55,
+    21.13,
+    20.55
+   ],
+   "size": [
+    3.57,
+    2.5,
+    3.57
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-19-3",
+   "shape": "sphere",
+   "pos": [
+    18.19,
+    44.38,
+    17.75
+   ],
+   "size": [
+    6.48,
+    4.54,
+    6.48
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-19-4",
+   "shape": "sphere",
+   "pos": [
+    18.75,
+    13.38,
+    20.51
+   ],
+   "size": [
+    4.23,
+    2.96,
+    4.23
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-19-5",
+   "shape": "sphere",
+   "pos": [
+    21.49,
+    22.01,
+    19.78
+   ],
+   "size": [
+    4.99,
+    3.49,
+    4.99
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-trunk-20",
+   "shape": "cylinder",
+   "pos": [
+    12.43,
+    9.1961085757208,
+    -40.04
+   ],
+   "size": [
+    1.42,
+    66.4
+   ],
+   "texture": "bark",
+   "tint": 10260090,
+   "body": "static",
+   "tags": [
+    "nograft"
+   ],
+   "name": "Giant trunk"
+  },
+  {
+   "id": "jungle-crown-20-0",
+   "shape": "sphere",
+   "pos": [
+    12.6,
+    34.04,
+    -42.29
+   ],
+   "size": [
+    3.58,
+    2.5,
+    3.58
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-20-1",
+   "shape": "sphere",
+   "pos": [
+    12.17,
+    26.58,
+    -41.47
+   ],
+   "size": [
+    5.67,
+    3.97,
+    5.67
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-20-2",
+   "shape": "sphere",
+   "pos": [
+    14.1,
+    22.23,
+    -39.85
+   ],
+   "size": [
+    4.83,
+    3.38,
+    4.83
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-20-3",
+   "shape": "sphere",
+   "pos": [
+    13.84,
+    9.27,
+    -41.61
+   ],
+   "size": [
+    6.64,
+    4.65,
+    6.64
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-20-4",
+   "shape": "sphere",
+   "pos": [
+    14.14,
+    36.84,
+    -39.29
+   ],
+   "size": [
+    6.44,
+    4.5,
+    6.44
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-20-5",
+   "shape": "sphere",
+   "pos": [
+    13.55,
+    29.19,
+    -39.65
+   ],
+   "size": [
+    4.32,
+    3.03,
+    4.32
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-trunk-21",
+   "shape": "cylinder",
+   "pos": [
+    30.4,
+    15.746510726673364,
+    -30.32
+   ],
+   "size": [
+    1.05,
+    79.5
+   ],
+   "texture": "bark",
+   "tint": 10260090,
+   "body": "static",
+   "tags": [
+    "nograft"
+   ],
+   "name": "Giant trunk"
+  },
+  {
+   "id": "jungle-crown-21-0",
+   "shape": "sphere",
+   "pos": [
+    27.64,
+    18.93,
+    -32.96
+   ],
+   "size": [
+    6.39,
+    4.47,
+    6.39
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-21-1",
+   "shape": "sphere",
+   "pos": [
+    31.14,
+    43.27,
+    -32.71
+   ],
+   "size": [
+    4.85,
+    3.39,
+    4.85
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-21-2",
+   "shape": "sphere",
+   "pos": [
+    27.92,
+    33.05,
+    -29.27
+   ],
+   "size": [
+    3.65,
+    2.55,
+    3.65
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-21-3",
+   "shape": "sphere",
+   "pos": [
+    29.64,
+    32.71,
+    -30.45
+   ],
+   "size": [
+    5.55,
+    3.88,
+    5.55
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-21-4",
+   "shape": "sphere",
+   "pos": [
+    31.87,
+    45.54,
+    -28.29
+   ],
+   "size": [
+    4.57,
+    3.2,
+    4.57
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-21-5",
+   "shape": "sphere",
+   "pos": [
+    32.26,
+    50.69,
+    -29.58
+   ],
+   "size": [
+    3.81,
+    2.67,
+    3.81
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-trunk-22",
+   "shape": "cylinder",
+   "pos": [
+    32.25,
+    6.725903063092904,
+    -27.29
+   ],
+   "size": [
+    1.22,
+    61.5
+   ],
+   "texture": "bark",
+   "tint": 10260090,
+   "body": "static",
+   "tags": [
+    "nograft"
+   ],
+   "name": "Giant trunk"
+  },
+  {
+   "id": "jungle-crown-22-0",
+   "shape": "sphere",
+   "pos": [
+    33.17,
+    12.19,
+    -24.35
+   ],
+   "size": [
+    4.65,
+    3.26,
+    4.65
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-22-1",
+   "shape": "sphere",
+   "pos": [
+    33.73,
+    26.1,
+    -24.76
+   ],
+   "size": [
+    5.27,
+    3.69,
+    5.27
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-22-2",
+   "shape": "sphere",
+   "pos": [
+    29.83,
+    23.17,
+    -25.04
+   ],
+   "size": [
+    4.66,
+    3.26,
+    4.66
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-22-3",
+   "shape": "sphere",
+   "pos": [
+    32.64,
+    33.2,
+    -27.38
+   ],
+   "size": [
+    3.68,
+    2.58,
+    3.68
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-22-4",
+   "shape": "sphere",
+   "pos": [
+    33.9,
+    15.77,
+    -29.83
+   ],
+   "size": [
+    4.42,
+    3.09,
+    4.42
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-22-5",
+   "shape": "sphere",
+   "pos": [
+    29.74,
+    29.33,
+    -28.47
+   ],
+   "size": [
+    5.65,
+    3.96,
+    5.65
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-trunk-23",
+   "shape": "cylinder",
+   "pos": [
+    27.0,
+    5.28647658030993,
+    35.22
+   ],
+   "size": [
+    1.08,
+    58.6
+   ],
+   "texture": "bark",
+   "tint": 10260090,
+   "body": "static",
+   "tags": [
+    "nograft"
+   ],
+   "name": "Giant trunk"
+  },
+  {
+   "id": "jungle-crown-23-0",
+   "shape": "sphere",
+   "pos": [
+    26.2,
+    22.81,
+    32.92
+   ],
+   "size": [
+    5.87,
+    4.11,
+    5.87
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-23-1",
+   "shape": "sphere",
+   "pos": [
+    29.51,
+    13.22,
+    37.86
+   ],
+   "size": [
+    5.34,
+    3.73,
+    5.34
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-23-2",
+   "shape": "sphere",
+   "pos": [
+    28.82,
+    7.65,
+    34.05
+   ],
+   "size": [
+    4.89,
+    3.42,
+    4.89
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-23-3",
+   "shape": "sphere",
+   "pos": [
+    29.61,
+    23.91,
+    37.59
+   ],
+   "size": [
+    4.76,
+    3.33,
+    4.76
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-23-4",
+   "shape": "sphere",
+   "pos": [
+    26.19,
+    25.8,
+    34.4
+   ],
+   "size": [
+    4.63,
+    3.24,
+    4.63
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-23-5",
+   "shape": "sphere",
+   "pos": [
+    25.17,
+    21.78,
+    35.6
+   ],
+   "size": [
+    4.72,
+    3.3,
+    4.72
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-trunk-24",
+   "shape": "cylinder",
+   "pos": [
+    35.65,
+    10.53474005472738,
+    15.27
+   ],
+   "size": [
+    1.64,
+    69.1
+   ],
+   "texture": "bark",
+   "tint": 10260090,
+   "body": "static",
+   "tags": [
+    "nograft"
+   ],
+   "name": "Giant trunk"
+  },
+  {
+   "id": "jungle-crown-24-0",
+   "shape": "sphere",
+   "pos": [
+    37.94,
+    37.32,
+    13.96
+   ],
+   "size": [
+    5.98,
+    4.19,
+    5.98
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-24-1",
+   "shape": "sphere",
+   "pos": [
+    35.91,
+    42.35,
+    15.68
+   ],
+   "size": [
+    5.15,
+    3.61,
+    5.15
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-24-2",
+   "shape": "sphere",
+   "pos": [
+    37.48,
+    11.63,
+    12.66
+   ],
+   "size": [
+    5.61,
+    3.93,
+    5.61
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-24-3",
+   "shape": "sphere",
+   "pos": [
+    33.15,
+    25.28,
+    12.76
+   ],
+   "size": [
+    6.08,
+    4.26,
+    6.08
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-24-4",
+   "shape": "sphere",
+   "pos": [
+    33.16,
+    19.09,
+    16.08
+   ],
+   "size": [
+    6.46,
+    4.52,
+    6.46
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-24-5",
+   "shape": "sphere",
+   "pos": [
+    36.54,
+    38.39,
+    13.75
+   ],
+   "size": [
+    5.94,
+    4.15,
+    5.94
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-trunk-25",
+   "shape": "cylinder",
+   "pos": [
+    -33.55,
+    13.05886630891544,
+    44.5
+   ],
+   "size": [
+    1.32,
+    74.1
+   ],
+   "texture": "bark",
+   "tint": 10260090,
+   "body": "static",
+   "tags": [
+    "nograft"
+   ],
+   "name": "Giant trunk"
+  },
+  {
+   "id": "jungle-crown-25-0",
+   "shape": "sphere",
+   "pos": [
+    -30.74,
+    34.29,
+    45.53
+   ],
+   "size": [
+    4.55,
+    3.18,
+    4.55
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-25-1",
+   "shape": "sphere",
+   "pos": [
+    -32.22,
+    30.81,
+    45.74
+   ],
+   "size": [
+    5.23,
+    3.66,
+    5.23
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-25-2",
+   "shape": "sphere",
+   "pos": [
+    -31.59,
+    16.04,
+    45.5
+   ],
+   "size": [
+    4.8,
+    3.36,
+    4.8
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-25-3",
+   "shape": "sphere",
+   "pos": [
+    -31.54,
+    18.19,
+    46.83
+   ],
+   "size": [
+    6.14,
+    4.3,
+    6.14
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-25-4",
+   "shape": "sphere",
+   "pos": [
+    -33.4,
+    14.54,
+    45.76
+   ],
+   "size": [
+    5.58,
+    3.9,
+    5.58
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-25-5",
+   "shape": "sphere",
+   "pos": [
+    -34.02,
+    19.99,
+    42.37
+   ],
+   "size": [
+    4.83,
+    3.38,
+    4.83
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-trunk-26",
+   "shape": "cylinder",
+   "pos": [
+    28.95,
+    5.595693100325725,
+    73.83
+   ],
+   "size": [
+    1.18,
+    59.2
+   ],
+   "texture": "bark",
+   "tint": 10260090,
+   "body": "static",
+   "tags": [
+    "nograft"
+   ],
+   "name": "Giant trunk"
+  },
+  {
+   "id": "jungle-crown-26-0",
+   "shape": "sphere",
+   "pos": [
+    27.7,
+    27.55,
+    76.65
+   ],
+   "size": [
+    4.84,
+    3.39,
+    4.84
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-26-1",
+   "shape": "sphere",
+   "pos": [
+    26.64,
+    31.56,
+    74.72
+   ],
+   "size": [
+    4.45,
+    3.11,
+    4.45
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-26-2",
+   "shape": "sphere",
+   "pos": [
+    26.32,
+    11.78,
+    73.58
+   ],
+   "size": [
+    4.01,
+    2.81,
+    4.01
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-26-3",
+   "shape": "sphere",
+   "pos": [
+    26.17,
+    17.07,
+    71.48
+   ],
+   "size": [
+    6.49,
+    4.54,
+    6.49
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-26-4",
+   "shape": "sphere",
+   "pos": [
+    27.36,
+    28.1,
+    75.13
+   ],
+   "size": [
+    4.14,
+    2.9,
+    4.14
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-26-5",
+   "shape": "sphere",
+   "pos": [
+    27.06,
+    16.78,
+    72.52
+   ],
+   "size": [
+    4.16,
+    2.91,
+    4.16
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-trunk-27",
+   "shape": "cylinder",
+   "pos": [
+    -39.3,
+    10.352932175807311,
+    43.48
+   ],
+   "size": [
+    1.11,
+    68.7
+   ],
+   "texture": "bark",
+   "tint": 10260090,
+   "body": "static",
+   "tags": [
+    "nograft"
+   ],
+   "name": "Giant trunk"
+  },
+  {
+   "id": "jungle-crown-27-0",
+   "shape": "sphere",
+   "pos": [
+    -40.74,
+    16.27,
+    45.8
+   ],
+   "size": [
+    5.03,
+    3.52,
+    5.03
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-27-1",
+   "shape": "sphere",
+   "pos": [
+    -39.01,
+    13.13,
+    46.22
+   ],
+   "size": [
+    4.56,
+    3.19,
+    4.56
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-27-2",
+   "shape": "sphere",
+   "pos": [
+    -42.0,
+    27.09,
+    46.16
+   ],
+   "size": [
+    4.15,
+    2.91,
+    4.15
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-27-3",
+   "shape": "sphere",
+   "pos": [
+    -39.13,
+    16.78,
+    43.57
+   ],
+   "size": [
+    4.71,
+    3.3,
+    4.71
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-27-4",
+   "shape": "sphere",
+   "pos": [
+    -38.35,
+    33.82,
+    41.9
+   ],
+   "size": [
+    6.77,
+    4.74,
+    6.77
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-27-5",
+   "shape": "sphere",
+   "pos": [
+    -40.07,
+    42.35,
+    45.26
+   ],
+   "size": [
+    5.01,
+    3.5,
+    5.01
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-trunk-28",
+   "shape": "cylinder",
+   "pos": [
+    25.59,
+    5.461376869299642,
+    23.79
+   ],
+   "size": [
+    0.96,
+    58.9
+   ],
+   "texture": "bark",
+   "tint": 10260090,
+   "body": "static",
+   "tags": [
+    "nograft"
+   ],
+   "name": "Giant trunk"
+  },
+  {
+   "id": "jungle-crown-28-0",
+   "shape": "sphere",
+   "pos": [
+    27.81,
+    24.09,
+    23.89
+   ],
+   "size": [
+    4.28,
+    3.0,
+    4.28
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-28-1",
+   "shape": "sphere",
+   "pos": [
+    24.19,
+    15.43,
+    24.0
+   ],
+   "size": [
+    6.78,
+    4.74,
+    6.78
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-28-2",
+   "shape": "sphere",
+   "pos": [
+    22.6,
+    28.79,
+    25.72
+   ],
+   "size": [
+    6.02,
+    4.21,
+    6.02
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-28-3",
+   "shape": "sphere",
+   "pos": [
+    23.09,
+    9.69,
+    22.41
+   ],
+   "size": [
+    6.2,
+    4.34,
+    6.2
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-28-4",
+   "shape": "sphere",
+   "pos": [
+    25.48,
+    13.25,
+    23.6
+   ],
+   "size": [
+    3.73,
+    2.61,
+    3.73
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-28-5",
+   "shape": "sphere",
+   "pos": [
+    27.74,
+    6.68,
+    22.61
+   ],
+   "size": [
+    5.39,
+    3.78,
+    5.39
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-trunk-29",
+   "shape": "cylinder",
+   "pos": [
+    34.72,
+    4.636816458908626,
+    -0.79
+   ],
+   "size": [
+    1.72,
+    57.3
+   ],
+   "texture": "bark",
+   "tint": 10260090,
+   "body": "static",
+   "tags": [
+    "nograft"
+   ],
+   "name": "Giant trunk"
+  },
+  {
+   "id": "jungle-crown-29-0",
+   "shape": "sphere",
+   "pos": [
+    34.98,
+    9.26,
+    -0.64
+   ],
+   "size": [
+    4.11,
+    2.88,
+    4.11
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-29-1",
+   "shape": "sphere",
+   "pos": [
+    33.59,
+    27.08,
+    -1.93
+   ],
+   "size": [
+    6.23,
+    4.36,
+    6.23
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-29-2",
+   "shape": "sphere",
+   "pos": [
+    34.52,
+    29.25,
+    0.5
+   ],
+   "size": [
+    4.44,
+    3.11,
+    4.44
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-29-3",
+   "shape": "sphere",
+   "pos": [
+    32.35,
+    21.69,
+    -1.43
+   ],
+   "size": [
+    5.74,
+    4.02,
+    5.74
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-29-4",
+   "shape": "sphere",
+   "pos": [
+    36.7,
+    18.97,
+    0.13
+   ],
+   "size": [
+    6.69,
+    4.68,
+    6.69
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-29-5",
+   "shape": "sphere",
+   "pos": [
+    35.98,
+    30.94,
+    -2.37
+   ],
+   "size": [
+    4.68,
+    3.28,
+    4.68
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-trunk-30",
+   "shape": "cylinder",
+   "pos": [
+    -58.74,
+    6.0841263031152195,
+    73.91
+   ],
+   "size": [
+    1.6,
+    60.2
+   ],
+   "texture": "bark",
+   "tint": 10260090,
+   "body": "static",
+   "tags": [
+    "nograft"
+   ],
+   "name": "Giant trunk"
+  },
+  {
+   "id": "jungle-crown-30-0",
+   "shape": "sphere",
+   "pos": [
+    -59.49,
+    16.87,
+    74.15
+   ],
+   "size": [
+    4.39,
+    3.07,
+    4.39
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-30-1",
+   "shape": "sphere",
+   "pos": [
+    -59.39,
+    25.79,
+    74.91
+   ],
+   "size": [
+    4.55,
+    3.18,
+    4.55
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-30-2",
+   "shape": "sphere",
+   "pos": [
+    -57.35,
+    26.97,
+    72.89
+   ],
+   "size": [
+    4.08,
+    2.86,
+    4.08
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-30-3",
+   "shape": "sphere",
+   "pos": [
+    -57.4,
+    7.63,
+    72.9
+   ],
+   "size": [
+    5.31,
+    3.72,
+    5.31
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-30-4",
+   "shape": "sphere",
+   "pos": [
+    -60.9,
+    10.95,
+    71.48
+   ],
+   "size": [
+    3.71,
+    2.6,
+    3.71
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-30-5",
+   "shape": "sphere",
+   "pos": [
+    -60.66,
+    15.14,
+    73.32
+   ],
+   "size": [
+    5.81,
+    4.07,
+    5.81
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-trunk-31",
+   "shape": "cylinder",
+   "pos": [
+    40.43,
+    6.332287180457104,
+    22.06
+   ],
+   "size": [
+    0.89,
+    60.7
+   ],
+   "texture": "bark",
+   "tint": 10260090,
+   "body": "static",
+   "tags": [
+    "nograft"
+   ],
+   "name": "Giant trunk"
+  },
+  {
+   "id": "jungle-crown-31-0",
+   "shape": "sphere",
+   "pos": [
+    39.87,
+    30.21,
+    19.49
+   ],
+   "size": [
+    3.82,
+    2.68,
+    3.82
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-31-1",
+   "shape": "sphere",
+   "pos": [
+    40.5,
+    8.58,
+    22.94
+   ],
+   "size": [
+    4.85,
+    3.4,
+    4.85
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-31-2",
+   "shape": "sphere",
+   "pos": [
+    39.75,
+    12.94,
+    21.04
+   ],
+   "size": [
+    6.19,
+    4.33,
+    6.19
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-31-3",
+   "shape": "sphere",
+   "pos": [
+    39.83,
+    22.99,
+    23.26
+   ],
+   "size": [
+    3.45,
+    2.42,
+    3.45
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-31-4",
+   "shape": "sphere",
+   "pos": [
+    41.39,
+    6.84,
+    22.71
+   ],
+   "size": [
+    6.08,
+    4.26,
+    6.08
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-31-5",
+   "shape": "sphere",
+   "pos": [
+    39.48,
+    34.14,
+    22.96
+   ],
+   "size": [
+    4.53,
+    3.17,
+    4.53
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-trunk-32",
+   "shape": "cylinder",
+   "pos": [
+    -47.25,
+    13.356928632918489,
+    -5.91
+   ],
+   "size": [
+    1.31,
+    74.7
+   ],
+   "texture": "bark",
+   "tint": 10260090,
+   "body": "static",
+   "tags": [
+    "nograft"
+   ],
+   "name": "Giant trunk"
+  },
+  {
+   "id": "jungle-crown-32-0",
+   "shape": "sphere",
+   "pos": [
+    -49.3,
+    19.54,
+    -4.31
+   ],
+   "size": [
+    5.48,
+    3.84,
+    5.48
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-32-1",
+   "shape": "sphere",
+   "pos": [
+    -48.13,
+    16.79,
+    -5.91
+   ],
+   "size": [
+    5.26,
+    3.68,
+    5.26
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-32-2",
+   "shape": "sphere",
+   "pos": [
+    -44.33,
+    43.7,
+    -5.81
+   ],
+   "size": [
+    5.83,
+    4.08,
+    5.83
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-32-3",
+   "shape": "sphere",
+   "pos": [
+    -49.06,
+    23.42,
+    -3.24
+   ],
+   "size": [
+    6.24,
+    4.37,
+    6.24
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-32-4",
+   "shape": "sphere",
+   "pos": [
+    -49.75,
+    26.54,
+    -7.44
+   ],
+   "size": [
+    4.07,
+    2.85,
+    4.07
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-32-5",
+   "shape": "sphere",
+   "pos": [
+    -48.27,
+    28.33,
+    -3.34
+   ],
+   "size": [
+    5.77,
+    4.04,
+    5.77
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-trunk-33",
+   "shape": "cylinder",
+   "pos": [
+    -45.12,
+    14.80071660218055,
+    71.57
+   ],
+   "size": [
+    0.94,
+    77.6
+   ],
+   "texture": "bark",
+   "tint": 10260090,
+   "body": "static",
+   "tags": [
+    "nograft"
+   ],
+   "name": "Giant trunk"
+  },
+  {
+   "id": "jungle-crown-33-0",
+   "shape": "sphere",
+   "pos": [
+    -44.75,
+    31.6,
+    70.15
+   ],
+   "size": [
+    5.31,
+    3.71,
+    5.31
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-33-1",
+   "shape": "sphere",
+   "pos": [
+    -43.21,
+    18.14,
+    72.17
+   ],
+   "size": [
+    6.77,
+    4.74,
+    6.77
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-33-2",
+   "shape": "sphere",
+   "pos": [
+    -46.39,
+    47.09,
+    73.95
+   ],
+   "size": [
+    6.2,
+    4.34,
+    6.2
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-33-3",
+   "shape": "sphere",
+   "pos": [
+    -43.13,
+    42.74,
+    69.68
+   ],
+   "size": [
+    5.35,
+    3.75,
+    5.35
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-33-4",
+   "shape": "sphere",
+   "pos": [
+    -47.92,
+    31.44,
+    69.65
+   ],
+   "size": [
+    3.66,
+    2.56,
+    3.66
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-33-5",
+   "shape": "sphere",
+   "pos": [
+    -44.17,
+    15.28,
+    70.41
+   ],
+   "size": [
+    6.59,
+    4.62,
+    6.59
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-trunk-34",
+   "shape": "cylinder",
+   "pos": [
+    20.55,
+    10.898725640058927,
+    40.9
+   ],
+   "size": [
+    1.18,
+    69.8
+   ],
+   "texture": "bark",
+   "tint": 10260090,
+   "body": "static",
+   "tags": [
+    "nograft"
+   ],
+   "name": "Giant trunk"
+  },
+  {
+   "id": "jungle-crown-34-0",
+   "shape": "sphere",
+   "pos": [
+    18.75,
+    17.35,
+    40.71
+   ],
+   "size": [
+    3.46,
+    2.42,
+    3.46
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-34-1",
+   "shape": "sphere",
+   "pos": [
+    20.97,
+    39.09,
+    38.94
+   ],
+   "size": [
+    4.71,
+    3.3,
+    4.71
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-34-2",
+   "shape": "sphere",
+   "pos": [
+    20.96,
+    26.7,
+    39.89
+   ],
+   "size": [
+    4.3,
+    3.01,
+    4.3
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-34-3",
+   "shape": "sphere",
+   "pos": [
+    21.57,
+    22.69,
+    38.77
+   ],
+   "size": [
+    3.53,
+    2.47,
+    3.53
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-34-4",
+   "shape": "sphere",
+   "pos": [
+    20.37,
+    12.24,
+    40.37
+   ],
+   "size": [
+    5.44,
+    3.81,
+    5.44
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-34-5",
+   "shape": "sphere",
+   "pos": [
+    22.1,
+    23.28,
+    42.41
+   ],
+   "size": [
+    5.74,
+    4.02,
+    5.74
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-trunk-35",
+   "shape": "cylinder",
+   "pos": [
+    -1.71,
+    14.188090295557181,
+    74.3
+   ],
+   "size": [
+    1.64,
+    76.4
+   ],
+   "texture": "bark",
+   "tint": 10260090,
+   "body": "static",
+   "tags": [
+    "nograft"
+   ],
+   "name": "Giant trunk"
+  },
+  {
+   "id": "jungle-crown-35-0",
+   "shape": "sphere",
+   "pos": [
+    -1.31,
+    35.57,
+    76.73
+   ],
+   "size": [
+    4.88,
+    3.41,
+    4.88
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-35-1",
+   "shape": "sphere",
+   "pos": [
+    -2.11,
+    31.34,
+    76.73
+   ],
+   "size": [
+    5.19,
+    3.63,
+    5.19
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-35-2",
+   "shape": "sphere",
+   "pos": [
+    -0.35,
+    38.77,
+    76.7
+   ],
+   "size": [
+    3.59,
+    2.51,
+    3.59
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-35-3",
+   "shape": "sphere",
+   "pos": [
+    -0.19,
+    23.89,
+    73.13
+   ],
+   "size": [
+    5.43,
+    3.8,
+    5.43
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-35-4",
+   "shape": "sphere",
+   "pos": [
+    -3.96,
+    28.9,
+    73.98
+   ],
+   "size": [
+    3.64,
+    2.55,
+    3.64
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-35-5",
+   "shape": "sphere",
+   "pos": [
+    -4.39,
+    32.19,
+    75.47
+   ],
+   "size": [
+    4.75,
+    3.32,
+    4.75
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-trunk-36",
+   "shape": "cylinder",
+   "pos": [
+    3.15,
+    8.44408113325403,
+    -23.91
+   ],
+   "size": [
+    1.11,
+    64.9
+   ],
+   "texture": "bark",
+   "tint": 10260090,
+   "body": "static",
+   "tags": [
+    "nograft"
+   ],
+   "name": "Giant trunk"
+  },
+  {
+   "id": "jungle-crown-36-0",
+   "shape": "sphere",
+   "pos": [
+    5.61,
+    31.71,
+    -21.11
+   ],
+   "size": [
+    3.63,
+    2.54,
+    3.63
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-36-1",
+   "shape": "sphere",
+   "pos": [
+    2.67,
+    18.62,
+    -22.08
+   ],
+   "size": [
+    6.35,
+    4.44,
+    6.35
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-36-2",
+   "shape": "sphere",
+   "pos": [
+    3.55,
+    32.14,
+    -21.49
+   ],
+   "size": [
+    5.94,
+    4.16,
+    5.94
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-36-3",
+   "shape": "sphere",
+   "pos": [
+    0.89,
+    35.89,
+    -23.69
+   ],
+   "size": [
+    6.09,
+    4.27,
+    6.09
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-36-4",
+   "shape": "sphere",
+   "pos": [
+    1.61,
+    9.94,
+    -25.12
+   ],
+   "size": [
+    3.4,
+    2.38,
+    3.4
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-36-5",
+   "shape": "sphere",
+   "pos": [
+    5.52,
+    29.0,
+    -22.02
+   ],
+   "size": [
+    3.61,
+    2.53,
+    3.61
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-trunk-37",
+   "shape": "cylinder",
+   "pos": [
+    10.26,
+    14.731402150707801,
+    -49.03
+   ],
+   "size": [
+    0.83,
+    77.5
+   ],
+   "texture": "bark",
+   "tint": 10260090,
+   "body": "static",
+   "tags": [
+    "nograft"
+   ],
+   "name": "Giant trunk"
+  },
+  {
+   "id": "jungle-crown-37-0",
+   "shape": "sphere",
+   "pos": [
+    12.86,
+    40.16,
+    -46.17
+   ],
+   "size": [
+    5.09,
+    3.57,
+    5.09
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-37-1",
+   "shape": "sphere",
+   "pos": [
+    9.03,
+    34.1,
+    -46.5
+   ],
+   "size": [
+    4.1,
+    2.87,
+    4.1
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-37-2",
+   "shape": "sphere",
+   "pos": [
+    12.29,
+    18.52,
+    -49.91
+   ],
+   "size": [
+    4.06,
+    2.85,
+    4.06
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-37-3",
+   "shape": "sphere",
+   "pos": [
+    12.54,
+    34.11,
+    -46.06
+   ],
+   "size": [
+    3.98,
+    2.79,
+    3.98
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-37-4",
+   "shape": "sphere",
+   "pos": [
+    8.41,
+    44.04,
+    -46.75
+   ],
+   "size": [
+    5.55,
+    3.89,
+    5.55
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-37-5",
+   "shape": "sphere",
+   "pos": [
+    11.62,
+    49.63,
+    -50.16
+   ],
+   "size": [
+    3.76,
+    2.63,
+    3.76
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-trunk-38",
+   "shape": "cylinder",
+   "pos": [
+    48.04,
+    5.18599759553879,
+    58.05
+   ],
+   "size": [
+    1.51,
+    58.4
+   ],
+   "texture": "bark",
+   "tint": 10260090,
+   "body": "static",
+   "tags": [
+    "nograft"
+   ],
+   "name": "Giant trunk"
+  },
+  {
+   "id": "jungle-crown-38-0",
+   "shape": "sphere",
+   "pos": [
+    47.71,
+    13.45,
+    55.52
+   ],
+   "size": [
+    6.59,
+    4.61,
+    6.59
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-38-1",
+   "shape": "sphere",
+   "pos": [
+    49.3,
+    26.3,
+    56.23
+   ],
+   "size": [
+    4.44,
+    3.11,
+    4.44
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-38-2",
+   "shape": "sphere",
+   "pos": [
+    49.02,
+    27.45,
+    59.79
+   ],
+   "size": [
+    4.2,
+    2.94,
+    4.2
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-38-3",
+   "shape": "sphere",
+   "pos": [
+    50.34,
+    22.24,
+    58.59
+   ],
+   "size": [
+    5.65,
+    3.96,
+    5.65
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-38-4",
+   "shape": "sphere",
+   "pos": [
+    50.6,
+    26.15,
+    59.05
+   ],
+   "size": [
+    4.42,
+    3.1,
+    4.42
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-38-5",
+   "shape": "sphere",
+   "pos": [
+    45.58,
+    24.85,
+    60.94
+   ],
+   "size": [
+    5.58,
+    3.9,
+    5.58
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-trunk-39",
+   "shape": "cylinder",
+   "pos": [
+    3.7,
+    7.056746108201764,
+    -49.11
+   ],
+   "size": [
+    1.4,
+    62.1
+   ],
+   "texture": "bark",
+   "tint": 10260090,
+   "body": "static",
+   "tags": [
+    "nograft"
+   ],
+   "name": "Giant trunk"
+  },
+  {
+   "id": "jungle-crown-39-0",
+   "shape": "sphere",
+   "pos": [
+    1.22,
+    28.82,
+    -50.39
+   ],
+   "size": [
+    6.13,
+    4.29,
+    6.13
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-39-1",
+   "shape": "sphere",
+   "pos": [
+    2.37,
+    14.16,
+    -48.82
+   ],
+   "size": [
+    4.24,
+    2.97,
+    4.24
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-39-2",
+   "shape": "sphere",
+   "pos": [
+    6.62,
+    30.7,
+    -51.9
+   ],
+   "size": [
+    6.45,
+    4.51,
+    6.45
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-39-3",
+   "shape": "sphere",
+   "pos": [
+    3.01,
+    22.7,
+    -46.53
+   ],
+   "size": [
+    5.95,
+    4.17,
+    5.95
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-39-4",
+   "shape": "sphere",
+   "pos": [
+    4.03,
+    21.59,
+    -48.24
+   ],
+   "size": [
+    4.01,
+    2.81,
+    4.01
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  },
+  {
+   "id": "jungle-crown-39-5",
+   "shape": "sphere",
+   "pos": [
+    5.4,
+    25.66,
+    -49.01
+   ],
+   "size": [
+    5.64,
+    3.95,
+    5.64
+   ],
+   "texture": "leaves",
+   "tint": 5204547,
+   "body": "none"
+  }
+ ],
+ "chainSpan": {
+  "Civic Span (Bloom Week repairs)": "fb-span"
+ },
+ "skipNames": [
+  "Template",
+  "Basin Water"
+ ],
+ "skipRoots": [
+  "Mara",
+  "UI Canvas",
+  "Storm"
+ ],
+ "skipExact": [],
+ "hangFromScript": true,
+ "lanterns": [
+  "Square Lamp",
+  "Square Centre Lamp",
+  "Arch Lantern"
+ ],
+ "restyle": {
+  "Firstbloom House": {
+   "texture": "planks",
+   "tint": 13146716
+  },
+  "Lit Window": {
+   "texture": "glow",
+   "tint": 13208122
+  },
+  "Door": {
+   "texture": "planks",
+   "tint": 7031338
+  },
+  "Roof": {
+   "texture": "planks",
+   "tint": 8014378
+  },
+  "BloomBannerBoardN": {
+   "texture": "canvas",
+   "tint": 3428399
+  },
+  "BloomBannerBoardS": {
+   "texture": "canvas",
+   "tint": 3428399
+  },
+  "Arch Civic Banner": {
+   "texture": "canvas",
+   "tint": 6957602
+  }
+ }
+}

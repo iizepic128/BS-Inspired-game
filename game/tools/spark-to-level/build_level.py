@@ -94,6 +94,18 @@ def build(scene, mapping, out_path, header):
         if 'notice' in ml or 'parchment' in ml: tex, color = 'canvas', 0xcfbf98
         elif 'emblem' in ml: tex, color = 'canvas', 0x7a2e22
         elif 'banner' in ml and color == 0xffffff: tex, color = 'canvas', 0x5a2a22
+        rs = mapping.get('restyle', {}).get(x['name'])
+        if rs: tex, color = rs.get('texture', tex), rs.get('tint', color)
+        if x['name'] in mapping.get('lanterns', []) and shape == 'sphere':
+            # Spark draws these lamps as caged lanterns from instanced models; build the cage here
+            X, Y, Z = x['three']['t']; r = max(size) / 2
+            lan = [('bulb', [X, Y, Z], [r * 1.0, r * 1.4, r * 1.0], 'glow', 0xebb85c),
+                   ('cap', [X, Y + r * 0.95, Z], [r * 1.6, r * 0.3, r * 1.6], 'brass', 0xb88f47),
+                   ('base', [X, Y - r * 0.85, Z], [r * 1.4, r * 0.25, r * 1.4], 'brass', 0xb88f47)]
+            lan += [(f'rib{k}', [X + dx * r * 0.6, Y, Z + dz * r * 0.6], [r * 0.12, r * 1.7, r * 0.12], 'brass', 0x383633) for k, (dx, dz) in enumerate([(-1, -1), (1, -1), (-1, 1), (1, 1)])]
+            for suf, pos, sz, tx, tn in lan:
+                pieces.append({'id': uid(x['name'] + '-' + suf), 'shape': 'box', 'pos': fmt(pos), 'size': fmt(sz), 'tint': tn, 'texture': tx, 'body': 'none', 'tags': ['nograft'], 'spark': x['name'] + ' cage'})
+            continue
         p = {'shape': shape, 'pos': fmt(x['three']['t']), 'size': fmt(size), 'rot': fmt(quat_to_euler_xyz(x['three']['q']), 4), 'tint': color, 'texture': tex, 'spark': x['name']}
         if x['alpha'] < 0.99: p['opacity'] = round(x['alpha'], 2)
         owner = under_dynamic(x)
@@ -139,8 +151,8 @@ def build(scene, mapping, out_path, header):
     chains = []
     for sp in d:
         if 'GraftSpan' not in sp['rest']: continue
-        segs = [c for c in children.get(sp['id'], []) if re.search(r'Span Seg \d+$', c['name'])]
-        segs.sort(key=lambda c: int(re.search(r'(\d+)', c['name']).group(1)))
+        # segments: the span's children that carry pieces (row order is segment order)
+        segs = [c for c in children.get(sp['id'], []) if children.get(c['id'])]
         L = float(re.search(r'Seg Length ~([\d.]+)', sp['rest']).group(1))
         piv = sp['three']['t']; pq = sp['three']['q']
         seginfo = []

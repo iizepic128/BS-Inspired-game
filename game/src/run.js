@@ -114,9 +114,19 @@ export class Run {
       const [x, y, z] = e.piece.pos, [w, h, d] = e.piece.size;
       if (Math.abs(position.x - x) <= w / 2 && Math.abs(position.y - y) <= h / 2 && Math.abs(position.z - z) <= d / 2) {
         if (zone === "mast") { if (!this.state.mastReached) this.arriveAtMast(); continue; }
+        if (zone === "goal") { this.reachGoal(); continue; }
         this.strand[this.world.level.id] = zone;
       }
     }
+  }
+
+  // A district's end point (Spark's overlook, square or landing): the objective is met once per run.
+  reachGoal() {
+    const id = this.world.level.id;
+    this.state.goals = this.state.goals ?? {};
+    if (this.state.goals[id]) return;
+    this.state.goals[id] = this.strand[id] ?? true;
+    this.events.push({ type: "objective-done" });
   }
 
   // Spark's DistrictExit: walk into the gate's mouth and the district loads.
@@ -275,7 +285,8 @@ export class Run {
   talk(entity) {
     const lines = entity.piece.lines ?? {};
     const strand = this.strand[this.world.level.id];
-    const flagLine = Object.entries(lines.ifFlag ?? {}).find(([flag]) => this.flags[flag]);
+    const flagLine = Object.entries(lines.ifFlag ?? {}).find(([flag]) => this.flags[flag])
+      ?? Object.entries(lines.ifKnows ?? {}).find(([verb]) => this.knows[verb]);
     const line = flagLine?.[1] ?? (strand && lines[strand]) ?? lines.default ?? "…";
     this.events.push({ type: "talk", entity });
     return `${entity.piece.name}: “${line}”`;

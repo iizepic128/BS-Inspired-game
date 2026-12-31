@@ -35,7 +35,7 @@ async function start() {
     run.enter(world);
     fork = new GraftingFork(world, player, run);
     view.load(world, level);
-    const done = id === "opening" ? run.state.mastReached : id === "center" && run.state.ending;
+    const done = id === "opening" ? run.state.mastReached : id === "center" ? run.state.ending : run.state.goals?.[id];
     hud.setObjective(done ? level.objectiveDone : level.objective, done ? level.objectiveDoneDetail : level.objectiveDetail);
     window.calyx = { world, player, view, fork, run, level, enter };
   }
