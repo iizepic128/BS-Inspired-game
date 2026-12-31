@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d1a17">
+  <title>Calyx: working build</title>
+  <meta name="claude:search" content="A first-person 3D browser game build: a crash deck high in a jungle canopy, with decks, giant trunks and a flooded sinkhole below. Walk, look, jump and sprint around a greybox level. An early immersive-sim prototype in the style of a first-person adventure.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.js", "rapier": "./vendor/rapier.mjs" } }
+  </script>
+  <script type="module" src="src/main.js"></script>
+</head>
+<body>
+  <canvas id="game" aria-label="First-person game view"></canvas>
+  <div class="reticle" aria-hidden="true"></div>
+
+  <section class="panel objective-panel" aria-live="polite">
+    <div class="eyebrow">Objective</div>
+    <div id="objective"></div>
+    <div id="objective-detail"></div>
+  </section>
+  <div id="toast" class="panel toast" role="status" aria-live="polite"></div>
+  <div id="pause-hint" class="panel pause-hint" hidden>Click to look around again</div>
+
+  <section id="start-screen" class="start-screen">
+    <div class="eyebrow">Working build · title not settled</div>
+    <h1>Calyx</h1>
+    <p class="place">The outer canopy</p>
+    <p class="copy">Mara's plane is down in the canopy. The Rain Mast still signals through the storm.</p>
+    <div class="controls">
+      <span><kbd>W A S D</kbd> Move</span>
+      <span><kbd>Mouse</kbd> Look (or drag)</span>
+      <span><kbd>Space</kbd> Jump</span>
+      <span><kbd>Shift</kbd> Sprint</span>
+      <span><kbd>Esc</kbd> Free the cursor</span>
+    </div>
+    <button id="start-button" type="button" disabled>Wake up</button>
+    <p id="loading" class="loading">Loading…</p>
+  </section>
+</body>
+</html>
