@@ -4,6 +4,7 @@ import RAPIER from "../vendor/rapier.mjs";
 import { GameWorld } from "../src/world.js";
 import { Player } from "../src/player.js";
 import { opening } from "../src/levels/opening.js";
+import { GraftingFork } from "../src/fork.js";
 
 const STEP = 1 / 60;
 await RAPIER.init();
@@ -11,8 +12,18 @@ await RAPIER.init();
 function fresh(spawn = opening.spawn) {
   const world = new GameWorld(RAPIER, opening);
   const player = new Player(world, spawn);
-  return { world, player };
+  const fork = new GraftingFork(world, player);
+  return { world, player, fork };
 }
+
+// Turns the player to look straight at a world point.
+function lookAt(player, x, y, z) {
+  const e = player.eye;
+  const dx = x - e.x, dy = y - e.y, dz = z - e.z;
+  player.yaw = Math.atan2(-dx, -dz);
+  player.pitch = Math.atan2(dy, Math.hypot(dx, dz));
+}
+const ent = (g, id) => g.world.entities.get(id);
 
 function run({ world, player }, seconds, input = {}) {
   const steps = Math.round(seconds / STEP);
@@ -138,6 +149,109 @@ check("loose crates settle on the deck and can be shoved", () => {
   run(g, 2.5, { forward: 1 });
   const after = crate.translation();
   expect(Math.hypot(after.x - before.x, after.z - before.z) > 0.2, `crate didn't move from ${fmt(before)}`);
+});
+
+check("graft: two crates fuse into one body and move together", () => {
+  const g = fresh({ pos: [2.9, 0.05, 3.6], yaw: 0 });
+  run(g, 1);
+  const a = ent(g, "crate-a"), b = ent(g, "crate-b");
+  lookAt(g.player, a.body.translation().x, 0.5, a.body.translation().z);
+  const first = g.fork.tap();
+  expect(g.fork.seated?.entity === a, `first tap: ${first}`);
+  lookAt(g.player, b.body.translation().x, 0.5, b.body.translation().z);
+  const second = g.fork.tap();
+  expect(a.body === b.body, `not fused: ${second}`);
+  expect(!g.fork.seated, "tine still seated after fusing");
+  // The fused pair moves as one when shoved.
+  const before = [a, b].map(e => g.world.worldPose(e).t);
+  const gap = Math.hypot(before[0].x - before[1].x, before[0].z - before[1].z);
+  a.body.applyImpulse({ x: 0, y: 0, z: -120 }, true);
+  run(g, 1);
+  const after = [a, b].map(e => g.world.worldPose(e).t);
+  const gapAfter = Math.hypot(after[0].x - after[1].x, after[0].z - after[1].z);
+  expect(after[1].z < before[1].z - 0.3, `second crate didn't come along: ${fmt(before[1])} -> ${fmt(after[1])}`);
+  expect(Math.abs(gapAfter - gap) < 0.02, `fused pair came apart: ${gap.toFixed(3)} -> ${gapAfter.toFixed(3)}`);
+});
+
+check("graft: once fused, fusing again just says so", () => {
+  const g = fresh({ pos: [2.9, 0.05, 3.6], yaw: 0 });
+  run(g, 1);
+  const a = ent(g, "crate-a"), b = ent(g, "crate-b");
+  const at = e => { const t = g.world.worldPose(e).t; lookAt(g.player, t.x, 0.5, t.z); };
+  at(a); g.fork.tap(); at(b); g.fork.tap();
+  run(g, 0.1);                                  // the world steps between taps in play, too
+  at(a); g.fork.tap();
+  at(b);
+  const msg = g.fork.tap();
+  expect(/already/i.test(msg), `got: ${msg}`);
+  expect(a.body === b.body, "came apart");
+});
+
+check("graft: a loose plank fused to the deck is fixed for good", () => {
+  const g = fresh({ pos: [4.5, 0.05, -0.2], yaw: 0 });
+  run(g, 1);
+  const plank = ent(g, "plank-a");
+  const t = plank.body.translation();
+  lookAt(g.player, t.x, t.y + 0.06, t.z + 0.4);
+  const first = g.fork.tap();
+  expect(g.fork.seated?.entity === plank, `first tap: ${first}`);
+  lookAt(g.player, 4.5, 0, -0.9);
+  const second = g.fork.tap();
+  expect(plank.body.isFixed(), `plank not fixed: ${second}`);
+  const before = plank.body.translation();
+  plank.body.applyImpulse({ x: 40, y: 0, z: 0 }, true);
+  run(g, 1);
+  const after = plank.body.translation();
+  expect(Math.hypot(after.x - before.x, after.z - before.z) < 0.001, `fixed plank moved: ${fmt(before)} -> ${fmt(after)}`);
+});
+
+check("graft: two fixed things won't fuse, and every tap answers", () => {
+  const g = fresh({ pos: [6, 0.05, -1.5], yaw: 0 });
+  run(g, 0.5);
+  lookAt(g.player, 6, 0, -0.5);                 // the deck
+  const first = g.fork.tap();
+  expect(g.fork.seated?.entity === ent(g, "crash-deck"), `first: ${first}`);
+  lookAt(g.player, 7.6, 0.8, -2.4);             // the west anchor
+  const second = g.fork.tap();
+  expect(/held fast/i.test(second), `got: ${second}`);
+  lookAt(g.player, 6, 30, -1.5);                // the sky
+  g.fork.lift();
+  const third = g.fork.tap();
+  expect(third.length > 0 && !g.fork.seated, `sky tap: ${third}`);
+});
+
+check("graft: the vine only takes on an anchor, and not its own", () => {
+  const g = fresh({ pos: [7.4, 0.05, -1.5], yaw: -Math.PI / 2 });
+  run(g, 0.5);
+  lookAt(g.player, 8.15, 0.1, -1.5);
+  const first = g.fork.tap();
+  expect(g.fork.seated?.entity === ent(g, "vine-span"), `first: ${first}`);
+  lookAt(g.player, 6, 0, -0.5);
+  expect(/anchor/i.test(g.fork.tap()), "vine took on the deck");
+  lookAt(g.player, 7.6, 0.8, -2.4);
+  expect(/another/i.test(g.fork.tap()), "vine took on its own anchor");
+  expect(!ent(g, "vine-span").body.isFixed(), "vine got fixed");
+});
+
+check("upper route: graft the vine to the east anchor, then walk across", () => {
+  const g = fresh({ pos: [7.4, 0.05, -1.5], yaw: -Math.PI / 2 });
+  run(g, 1);
+  const vine = ent(g, "vine-span");
+  lookAt(g.player, 8.15, 0.1, -1.5);
+  const first = g.fork.tap();
+  expect(g.fork.seated?.entity === vine, `first: ${first}`);
+  lookAt(g.player, 14.4, 1.2, -2.4);
+  const second = g.fork.tap();
+  expect(vine.body.isFixed(), `vine not fixed: ${second}`);
+  run(g, 0.5);
+  face(g.player, 18, -1.5);
+  let fell = false;
+  run(g, 4, () => {
+    if (g.player.events.length) fell = true;
+    return g.player.position.x < 16 ? { forward: 1 } : {};
+  });
+  const p = g.player.position;
+  expect(!fell && p.x > 15 && p.y > 1.2 && g.player.grounded, `ended at ${fmt(p)}, fell: ${fell}`);
 });
 
 let failed = 0;

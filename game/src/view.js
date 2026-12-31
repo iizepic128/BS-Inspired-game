@@ -21,6 +21,8 @@ export class View {
 
     this.addLights();
     this.meshes = new Map(); // piece id -> mesh
+    this.knots = [];         // graft knots: { mesh, entity, local } riding on a fused body
+    this.tine = this.makeTine();
     for (const [id, entity] of world.entities) this.addPiece(id, entity);
     this.resize();
     window.addEventListener("resize", () => this.resize());
@@ -74,6 +76,37 @@ export class View {
     }
   }
 
+  makeTine() {
+    const mesh = new THREE.Mesh(
+      new THREE.SphereGeometry(0.06, 12, 8),
+      new THREE.MeshStandardMaterial({ color: 0xffc46b, emissive: 0xffa53a, emissiveIntensity: 3 })
+    );
+    mesh.visible = false;
+    this.scene.add(mesh);
+    return mesh;
+  }
+
+  // A permanent knot of grown wood where two things were fused. It rides on the fused body.
+  addKnot(entity, point) {
+    const mesh = new THREE.Mesh(
+      new THREE.IcosahedronGeometry(0.11, 0),
+      new THREE.MeshStandardMaterial({ color: 0x4c6b2f, roughness: 0.9, emissive: 0x1c2a10, emissiveIntensity: 0.6 })
+    );
+    mesh.castShadow = true;
+    const t = entity.body.translation(), q = entity.body.rotation();
+    const inv = new THREE.Quaternion(q.x, q.y, q.z, q.w).invert();
+    const local = new THREE.Vector3(point.x - t.x, point.y - t.y, point.z - t.z).applyQuaternion(inv);
+    this.knots.push({ mesh, entity, local });
+    this.scene.add(mesh);
+  }
+
+  // Reacts to what the fork did since last frame.
+  handleForkEvents(events) {
+    for (const event of events) {
+      if (event.type === "fused") for (const point of event.points) this.addKnot(event.b, point);
+    }
+  }
+
   removePiece(id) {
     const mesh = this.meshes.get(id);
     if (mesh) this.scene.remove(mesh);
@@ -89,13 +122,32 @@ export class View {
     this.camera.updateProjectionMatrix();
   }
 
-  render(player) {
+  render(player, fork) {
+    const pos = new THREE.Vector3();
+    const quat = new THREE.Quaternion();
     for (const [id, entity] of this.world.entities) {
-      if (!entity.body || !entity.body.isDynamic()) continue;
       const mesh = this.meshes.get(id);
       if (!mesh) continue;
-      mesh.position.copy(entity.body.translation());
-      mesh.quaternion.copy(entity.body.rotation());
+      if (entity.removed) { mesh.visible = false; continue; }
+      if ((entity.piece.body ?? "static") !== "dynamic" || !entity.body) continue;
+      const t = entity.body.translation(), q = entity.body.rotation();
+      quat.set(q.x, q.y, q.z, q.w);
+      pos.set(entity.local.t.x, entity.local.t.y, entity.local.t.z).applyQuaternion(quat);
+      mesh.position.set(t.x + pos.x, t.y + pos.y, t.z + pos.z);
+      mesh.quaternion.copy(quat).multiply(new THREE.Quaternion(entity.local.q.x, entity.local.q.y, entity.local.q.z, entity.local.q.w));
+    }
+    for (const knot of this.knots) {
+      if (!knot.entity.body) continue;
+      const t = knot.entity.body.translation(), q = knot.entity.body.rotation();
+      quat.set(q.x, q.y, q.z, q.w);
+      knot.mesh.position.copy(knot.local).applyQuaternion(quat).add(new THREE.Vector3(t.x, t.y, t.z));
+    }
+    if (fork?.seated) {
+      const p = fork.worldPoint(fork.seated);
+      this.tine.position.set(p.x, p.y, p.z);
+      this.tine.visible = true;
+    } else {
+      this.tine.visible = false;
     }
     const eye = player.eye;
     this.camera.position.set(eye.x, eye.y, eye.z);

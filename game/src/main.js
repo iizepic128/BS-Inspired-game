@@ -5,6 +5,7 @@ import { Player } from "./player.js";
 import { View } from "./view.js";
 import { Input } from "./input.js";
 import { Hud } from "./hud.js";
+import { GraftingFork } from "./fork.js";
 import { opening } from "./levels/opening.js";
 
 const STEP = 1 / 60;
@@ -15,6 +16,7 @@ async function start() {
   const canvas = document.getElementById("game");
   const world = new GameWorld(RAPIER, opening);
   const player = new Player(world, opening.spawn);
+  const fork = new GraftingFork(world, player);
   const view = new View(canvas, world);
   const input = new Input(canvas);
   const hud = new Hud();
@@ -46,7 +48,10 @@ async function start() {
       acc += dt;
       let steps = 0;
       while (acc >= STEP && steps < MAX_STEPS_PER_FRAME) {
-        player.update(STEP, input.sample(STEP));
+        const sample = input.sample(STEP);
+        player.update(STEP, sample);
+        if (sample.lift) { const msg = fork.lift(); if (msg) hud.toast(msg); }
+        if (sample.use) hud.toast(fork.tap());
         world.step(STEP);
         acc -= STEP;
         steps += 1;
@@ -55,9 +60,12 @@ async function start() {
       for (const event of player.events.splice(0)) {
         if (event.type === "fell") hud.toast("You come to on firmer footing.");
       }
+      view.handleForkEvents(fork.events.splice(0));
+      hud.setPrompt(fork.prompt());
+      hud.setForkStatus(fork.status);
       hud.update(dt);
     }
-    view.render(player);
+    view.render(player, fork);
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
@@ -70,7 +78,7 @@ async function start() {
     player.yaw = saved.yaw;
     player.pitch = saved.pitch;
   });
-  window.calyx = { world, player, view }; // handy for poking at things from the browser console
+  window.calyx = { world, player, view, fork }; // handy for poking at things from the browser console
 }
 
 start().catch(error => {

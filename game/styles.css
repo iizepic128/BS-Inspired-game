@@ -53,3 +53,11 @@ kbd { font-family: var(--display); font-size: 12px; color: var(--gold); border: 
 #start-button:disabled { opacity: 0.4; cursor: wait; }
 .loading { font-size: 13px; color: var(--ink-soft); }
 .loading[hidden] { display: none; }
+
+.prompt {
+  left: 50%; top: calc(50% + 28px); transform: translateX(-50%); font-family: var(--display); font-size: 14px;
+  color: var(--gold); padding: 6px 12px; opacity: 0; transition: opacity 0.15s; white-space: nowrap;
+}
+.prompt.visible { opacity: 1; }
+.fork-panel { left: 18px; bottom: 18px; min-width: 200px; }
+#fork-status { font-family: var(--display); color: var(--gold); font-size: 15px; margin-top: 2px; }

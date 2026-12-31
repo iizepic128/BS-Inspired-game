@@ -10,12 +10,16 @@ export class Input {
     this.mouseX = 0;
     this.mouseY = 0;
     this.jumpQueued = false;
+    this.useQueued = false;
+    this.liftQueued = false;
     this.locked = false;
     this.dragging = false;   // fallback look: hold the mouse button and drag, if pointer lock is refused
 
     window.addEventListener("keydown", e => {
       if (e.code === "Space") { this.jumpQueued = true; e.preventDefault(); }
       if (e.code.startsWith("Arrow")) e.preventDefault();
+      if (e.code === "KeyE" && !e.repeat) this.useQueued = true;
+      if (e.code === "KeyQ" && !e.repeat) this.liftQueued = true;
       this.keys.add(e.code);
     });
     window.addEventListener("keyup", e => this.keys.delete(e.code));
@@ -50,11 +54,15 @@ export class Input {
       lookX: this.mouseX * MOUSE_SENSITIVITY + (k("ArrowRight") - k("ArrowLeft")) * KEY_LOOK_SPEED * dt,
       lookY: this.mouseY * MOUSE_SENSITIVITY + (k("ArrowDown") - k("ArrowUp")) * KEY_LOOK_SPEED * dt,
       jump: this.jumpQueued,
+      use: this.useQueued,
+      lift: this.liftQueued,
       sprint: this.keys.has("ShiftLeft") || this.keys.has("ShiftRight")
     };
     this.mouseX = 0;
     this.mouseY = 0;
     this.jumpQueued = false;
+    this.useQueued = false;
+    this.liftQueued = false;
     return input;
   }
 }

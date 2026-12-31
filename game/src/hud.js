@@ -6,6 +6,17 @@ export class Hud {
     this.detail = document.getElementById("objective-detail");
     this.toastEl = document.getElementById("toast");
     this.toastTimer = 0;
+    this.promptEl = document.getElementById("prompt");
+    this.forkEl = document.getElementById("fork-status");
+  }
+
+  setPrompt(text) {
+    if (this.promptEl.textContent !== text) this.promptEl.textContent = text;
+    this.promptEl.classList.toggle("visible", !!text);
+  }
+
+  setForkStatus(text) {
+    if (this.forkEl.textContent !== text) this.forkEl.textContent = text;
   }
 
   setObjective(title, detail = "") {
