@@ -31,7 +31,7 @@ export class View {
     // A cloudy sky dome (Spark shows storm clouds over the canopy); the fog fades into its horizon.
     const horizon = new THREE.Color(fog).lerp(new THREE.Color(0x6a8192), 0.5);
     this.scene.background = horizon.clone();
-    this.scene.fog = new THREE.FogExp2(horizon, (level.sky?.density ?? 0.022) * 0.7);
+    this.scene.fog = new THREE.FogExp2(horizon.clone().multiplyScalar(0.72), (level.sky?.density ?? 0.022) * 0.7);
     this.sky = new THREE.Mesh(new THREE.SphereGeometry(260, 32, 16),
       new THREE.MeshBasicMaterial({ map: skyTexture(horizon, level.id ?? "x"), side: THREE.BackSide, fog: false, depthWrite: false }));
     this.sky.renderOrder = -1;
@@ -158,6 +158,14 @@ export class View {
   addPiece(id, entity) {
     const { piece } = entity;
     const tags = piece.tags ?? [];
+    if ((tags.includes("pod") || piece.use === "resin-bloom") && !piece.hidden) {
+      // Resin glows: a small amber light at each pod or bloom, so they read from across a deck.
+      const glow = new THREE.PointLight(0xffa040, 5, 5, 1.8);
+      glow.position.set(piece.pos[0], piece.pos[1] + 0.3, piece.pos[2]);
+      this.scene.add(glow);
+      this.podGlows = this.podGlows ?? [];
+      this.podGlows.push({ light: glow, id, phase: (piece.pos[0] + piece.pos[2]) % 6 });
+    }
     if (tags.includes("invisible") || tags.includes("invisible-mesh") || piece.zone) return;
     if (tags.includes("resident")) return this.addResident(id, piece);
     if (piece.shape === "label") return this.addLabel(id, piece);
@@ -210,8 +218,14 @@ export class View {
     while (size > 10 && Math.max(...lines.map(l => ctx.measureText(l).width)) > canvas.width * 0.8) { size -= 2; ctx.font = font(size); }
     ctx.textAlign = "center"; ctx.textBaseline = "middle";
     ctx.shadowColor = "rgba(0,0,0,0.55)"; ctx.shadowBlur = size * 0.12; ctx.shadowOffsetY = size * 0.04;
+    const light = new THREE.Color(color).getHSL({}).l > 0.45;
+    ctx.lineJoin = "round"; ctx.lineWidth = size * 0.14;
+    ctx.strokeStyle = light ? "rgba(20,12,6,0.85)" : "rgba(255,238,200,0.55)";
+    const at = i => canvas.height / 2 + (i - (lines.length - 1) / 2) * size * 1.15;
+    lines.forEach((l, i) => ctx.strokeText(l, canvas.width / 2, at(i)));
+    ctx.shadowColor = "transparent";
     ctx.fillStyle = color;
-    lines.forEach((l, i) => ctx.fillText(l, canvas.width / 2, canvas.height / 2 + (i - (lines.length - 1) / 2) * size * 1.15));
+    lines.forEach((l, i) => ctx.fillText(l, canvas.width / 2, at(i)));
     const texture = new THREE.CanvasTexture(canvas);
     texture.colorSpace = THREE.SRGBColorSpace;
     texture.anisotropy = 8;
@@ -219,8 +233,17 @@ export class View {
       new THREE.MeshBasicMaterial({ map: texture, transparent: true, depthWrite: false, toneMapped: false }));
     mesh.position.set(...piece.pos);
     if (piece.rot) mesh.rotation.set(...piece.rot);
+    mesh.translateZ(piece.offset ?? 0.25);   // stand just proud of the board it is painted on
     mesh.renderOrder = 2;
     this.scene.add(mesh);
+    if (piece.sides === 2) {                 // a board readable from both faces
+      const back = mesh.clone();
+      back.position.set(...piece.pos);
+      back.rotation.copy(mesh.rotation);
+      back.rotateY(Math.PI);
+      back.translateZ(piece.offset ?? 0.25);
+      this.scene.add(back);
+    }
     this.meshes.set(id, mesh);
   }
 
@@ -241,7 +264,7 @@ export class View {
     if (isLamp || kind === "glow") {
       material = new THREE.MeshStandardMaterial({ color: tint, emissive: tint, emissiveIntensity: isLamp ? 2.2 : 1.6, roughness: 0.4 });
     } else if (kind === "water") {
-      material = new THREE.MeshStandardMaterial({ color: piece.tint ?? 0x1c4a52, roughness: 0.06, metalness: 0.3, transparent: true,
+      material = new THREE.MeshStandardMaterial({ color: piece.tint ?? 0x1c4a52, roughness: 0.22, metalness: 0.15, transparent: true,
         opacity: piece.opacity ?? 0.85, normalMap: this.fileTex("water", s[0] / 6, (s[2] ?? s[1]) / 6, true) });
     } else if (kind === "decal") {
       material = new THREE.MeshBasicMaterial({ color: 0x140e0a, transparent: true, opacity: 0.55, depthWrite: false });
@@ -264,29 +287,60 @@ export class View {
 
   // A resident: a simple figure that turns to face Mara when she comes close.
   addResident(id, piece) {
-    // A resident: coat, trousers, boots, arms, a head with a brimmed hat. Turns to face Mara.
+    // A resident: coat, trousers, boots, arms, a face, and a hat, cap or hair. Details are picked from
+    // the resident's id so each one looks the same every visit. Turns to face Mara.
+    let st = [...String(id)].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 11);
+    const r = () => ((st = (st * 1664525 + 1013904223) >>> 0) / 4294967296);
+    const pick = list => list[Math.floor(r() * list.length)];
     const group = new THREE.Group();
     const mat = (color, roughness = 0.85) => new THREE.MeshStandardMaterial({ color, roughness });
-    const coat = mat(piece.color ?? 0x4a3b2a), trousers = mat(0x2a2620), boots = mat(0x1a1410, 0.6);
-    const skin = mat(0xb08a6e, 0.7), hat = mat(0x2b231b), brass = mat(0xb88f47, 0.4);
+    const coatCol = new THREE.Color(piece.color ?? 0x4a3b2a);
+    const coat = mat(coatCol), lining = mat(coatCol.clone().multiplyScalar(0.55));
+    const trousers = mat(pick([0x2a2620, 0x33302a, 0x26292c, 0x3a3024])), boots = mat(0x1a1410, 0.6);
+    const skin = mat(pick([0xe2b996, 0xc99a74, 0xa8774f, 0x7d5338, 0x5a3a26]), 0.7);
+    const hairCol = mat(pick([0x1c1410, 0x3b2a1c, 0x6a4a2c, 0x8f8f8f, 0x2a1c14]), 0.9);
+    const hatMat = mat(pick([0x2b231b, 0x3a3226, 0x1f2a24, 0x4a3a2a]));
+    const brass = mat(0xb88f47, 0.4), eye = mat(0x14100c, 0.4);
+    const scarf = r() < 0.5 ? mat(pick([0x7a2e24, 0x2e5a4a, 0x8a6a2a, 0x3a4a6a])) : null;
     const add = (geo, m, x, y, z, rx = 0) => { const mesh = new THREE.Mesh(geo, m); mesh.position.set(x, y, z); mesh.rotation.x = rx; group.add(mesh); return mesh; };
+    const long = r() < 0.6, k = 0.94 + r() * 0.12;
     for (const sx of [-0.1, 0.1]) {
       add(new THREE.CylinderGeometry(0.065, 0.055, 0.78, 8), trousers, sx, 0.47, 0);
-      add(new THREE.BoxGeometry(0.11, 0.08, 0.2), boots, sx, 0.04, -0.03);
+      add(new THREE.BoxGeometry(0.11, 0.08, 0.21), boots, sx, 0.04, -0.03);
     }
-    add(new THREE.CylinderGeometry(0.2, 0.25, 0.72, 12), coat, 0, 1.12, 0);          // coat body, flared
-    add(new THREE.CylinderGeometry(0.17, 0.2, 0.18, 12), coat, 0, 1.52, 0);          // shoulders
-    add(new THREE.BoxGeometry(0.42, 0.05, 0.05), brass, 0, 1.0, -0.2);               // belt buckle line
-    for (const sx of [-0.24, 0.24]) {
-      const arm = add(new THREE.CylinderGeometry(0.055, 0.05, 0.62, 8), coat, sx, 1.22, 0);
-      arm.rotation.z = sx > 0 ? -0.12 : 0.12;
-      add(new THREE.SphereGeometry(0.05, 8, 6), skin, sx * 1.12, 0.9, 0);
+    const body = add(new THREE.CylinderGeometry(0.19, long ? 0.27 : 0.23, long ? 0.92 : 0.66, 14), coat, 0, long ? 1.04 : 1.16, 0);
+    body.scale.z = 0.78;
+    add(new THREE.CylinderGeometry(0.16, 0.19, 0.16, 14), coat, 0, 1.52, 0).scale.z = 0.8;   // shoulders
+    for (const sx of [-1, 1]) {                                                             // lapels
+      const lap = add(new THREE.BoxGeometry(0.07, 0.3, 0.02), lining, sx * 0.06, 1.42, -0.15);
+      lap.rotation.z = sx * 0.35;
     }
-    add(new THREE.CylinderGeometry(0.06, 0.06, 0.08, 8), skin, 0, 1.64, 0);          // neck
-    add(new THREE.SphereGeometry(0.13, 14, 12), skin, 0, 1.78, 0);
-    add(new THREE.BoxGeometry(0.035, 0.04, 0.06), skin, 0, 1.77, -0.13);             // nose
-    add(new THREE.CylinderGeometry(0.22, 0.22, 0.02, 16), hat, 0, 1.88, 0);          // brim
-    add(new THREE.CylinderGeometry(0.12, 0.13, 0.13, 14), hat, 0, 1.95, 0);          // crown
+    for (let i = 0; i < 3; i += 1) add(new THREE.SphereGeometry(0.014, 6, 4), brass, 0, 1.3 - i * 0.13, -0.17);
+    add(new THREE.BoxGeometry(0.38, 0.045, 0.3), lining, 0, 1.02, 0);                        // belt
+    for (const sx of [-0.23, 0.23]) {
+      const arm = add(new THREE.CylinderGeometry(0.055, 0.048, 0.6, 8), coat, sx, 1.23, -0.03);
+      arm.rotation.z = sx > 0 ? -0.1 : 0.1; arm.rotation.x = 0.12;
+      add(new THREE.SphereGeometry(0.048, 8, 6), skin, sx * 1.1, 0.92, -0.07);
+    }
+    if (scarf) add(new THREE.TorusGeometry(0.085, 0.035, 6, 14), scarf, 0, 1.62, 0, Math.PI / 2);
+    add(new THREE.CylinderGeometry(0.055, 0.055, 0.08, 8), skin, 0, 1.64, 0);               // neck
+    const head = add(new THREE.SphereGeometry(0.11, 16, 12), skin, 0, 1.77, 0);
+    head.scale.set(0.95, 1.12, 1);
+    add(new THREE.BoxGeometry(0.03, 0.04, 0.05), skin, 0, 1.76, -0.11);                     // nose
+    for (const sx of [-0.04, 0.04]) add(new THREE.SphereGeometry(0.013, 6, 4), eye, sx, 1.795, -0.1);
+    const top = pick(["hat", "hat", "cap", "hair"]);
+    if (top === "hat") {
+      add(new THREE.CylinderGeometry(0.2, 0.2, 0.02, 16), hatMat, 0, 1.88, 0);
+      add(new THREE.CylinderGeometry(0.11, 0.12, 0.13 + r() * 0.06, 14), hatMat, 0, 1.95, 0);
+    } else if (top === "cap") {
+      const cap = add(new THREE.SphereGeometry(0.12, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), hatMat, 0, 1.84, 0.01);
+      cap.scale.set(1.05, 0.7, 1.1);
+      add(new THREE.BoxGeometry(0.18, 0.015, 0.09), hatMat, 0, 1.845, -0.12);               // peak
+    } else {
+      const hair = add(new THREE.SphereGeometry(0.118, 14, 8, 0, Math.PI * 2, 0, Math.PI * 0.55), hairCol, 0, 1.79, 0.015);
+      hair.scale.set(1, 1.1, 1.05);
+    }
+    group.scale.setScalar(k);
     group.traverse(m => { m.castShadow = true; });
     group.position.set(piece.pos[0], piece.pos[1] - piece.size[1] / 2, piece.pos[2]);
     group.rotation.y = piece.facing ?? 0;
@@ -466,6 +520,10 @@ export class View {
   render(player, fork, dt = 1 / 60) {
     this.storm.update(dt, this.camera);
     this.sky.position.copy(this.camera.position);
+    for (const g of this.podGlows ?? []) {
+      const e = this.world.entities.get(g.id);
+      g.light.intensity = e?.removed || e?.harvested ? 0 : 5 * (0.8 + 0.2 * Math.sin(performance.now() / 700 + g.phase));
+    }
     if (this.flareT > 0) this.flareT = Math.max(0, this.flareT - dt / 2.5);
     for (const b of this.beacons) b.light.intensity = b.base * (1 + 8 * (this.flareT ?? 0)) * (0.85 + 0.15 * Math.sin(performance.now() / 300));
     const pos = new THREE.Vector3();
@@ -549,7 +607,9 @@ function skyTexture(horizon, seed) {
   grad.addColorStop(0.75, `#${top.clone().lerp(hz, 0.7).getHexString()}`);
   grad.addColorStop(1, `#${hz.getHexString()}`);
   g.fillStyle = grad; g.fillRect(0, 0, 1024, 256);
-  g.fillStyle = `#${hz.getHexString()}`; g.fillRect(0, 256, 1024, 256);
+  const low = g.createLinearGradient(0, 256, 0, 330);       // below the horizon: down to the fog colour
+  low.addColorStop(0, `#${hz.getHexString()}`); low.addColorStop(1, `#${horizon.clone().multiplyScalar(0.72).getHexString()}`);
+  g.fillStyle = low; g.fillRect(0, 256, 1024, 256);
   // Cloud banks: soft radial puffs (no canvas blur, which is slow), denser toward the horizon.
   for (let i = 0; i < 220; i += 1) {
     const y = 40 + Math.pow(r(), 0.7) * 215, x = r() * 1024, w = 40 + r() * 120, h = 10 + r() * 26;
