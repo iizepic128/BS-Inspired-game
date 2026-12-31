@@ -1,0 +1,830 @@
+1^0319498^^~Rain Mast Opening ~1 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+2^0867283^0319498^~Crash Deck ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+3^4558530^0867283^~Crash Deck Floor ~0 ~11.5 ~0 ~0 ~0 ~0 ~8 ~1 ~10 ~0 old weathered wooden walkway planks, rai ~#dbccb8ff tex ~0.380 Cube BoxCollider Graftable Permit Role ~ Next Hint ~ Label ~crash deck Kind ~timber Reach Bonus ~0
+3^1271993^0867283^~Deck Trunk ~0 ~5.5 ~0 ~0 ~0 ~0 ~3.5 ~6 ~3.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cylinder Graftable Permit Role ~ Next Hint ~ Label ~living trunk Kind ~root Reach Bonus ~0 BoxCollider Center ~5.960464e-8 ~0 ~-8.940696e-8 Size ~1 ~2 ~1.00000012
+3^1065435^0867283^~Tool Crate ~3.2 ~12.35 ~3.6 ~0 ~20.0000019 ~0 ~0.8 ~0.7 ~0.8 ~0 SG_AgedCrateWood ~#ffffffff SG_Tex_AgedCrate ~0.250 Cube BoxCollider
+3^4470084^0867283^~Loose Crate (light) ~1.2 ~12.4 ~0.5 ~0 ~0 ~0 ~0.8 ~0.7 ~0.8 ~0 SG_AgedCrateWood ~#ffffffff SG_Tex_AgedCrate ~0.250 Cube BoxCollider Rigidbody Mass ~2 Graftable Permit Role ~ Next Hint ~ Label ~light crate Kind ~loose Reach Bonus ~0 LooseProp Kill Y ~0.8
+4^7740554^4470084^~Vine Lashing ~0 ~0 ~0.22 ~0 ~0 ~0 ~1.04 ~1.04 ~0.08 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cube
+4^9674104^4470084^~Vine Lashing ~0 ~0 ~-0.22 ~0 ~0 ~0 ~1.04 ~1.04 ~0.08 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cube
+4^9102133^4470084^~Vine Lashing Knot ~0 ~0.5 ~0 ~0 ~45.0000038 ~0 ~0.18 ~0.06 ~0.18 ~0 SG_Anchor ~#9edb61ff ~0.500 Cube
+3^1842068^0867283^~Loose Crate (rootworks) ~-9.1 ~4.4 ~-3.5 ~0 ~344.999969 ~0 ~0.8 ~0.7 ~0.8 ~0 SG_AgedCrateWood ~#ffffffff SG_Tex_AgedCrate ~0.250 Cube BoxCollider Rigidbody Mass ~2 Graftable Permit Role ~ Next Hint ~ Label ~light crate Kind ~loose Reach Bonus ~0 LooseProp Kill Y ~0.8
+4^9494487^1842068^~Vine Lashing ~0 ~0 ~0.22 ~0 ~0 ~0 ~1.04 ~1.04 ~0.08 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cube
+4^2634882^1842068^~Vine Lashing ~0 ~0 ~-0.22 ~0 ~0 ~0 ~1.04 ~1.04 ~0.08 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cube
+4^4772158^1842068^~Vine Lashing Knot ~0 ~0.5 ~0 ~0 ~45.0000038 ~0 ~0.18 ~0.06 ~0.18 ~0 SG_Anchor ~#9edb61ff ~0.500 Cube
+3^5364154^0867283^~Loose Signpost (light) ~0.7 ~12.3 ~9 ~0 ~0 ~0 ~0.18 ~0.5 ~1.6 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider Rigidbody Mass ~2 Graftable Permit Role ~ Next Hint ~ Label ~fallen signpost Kind ~loose Reach Bonus ~0 LooseProp Kill Y ~0.8
+4^2060286^5364154^~Vine Lashing ~0 ~0 ~-0.3 ~0 ~0 ~0 ~1.08 ~1.15 ~0.03 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cube
+4^2250202^5364154^~Vine Lashing ~0 ~0 ~0.3 ~0 ~0 ~0 ~1.08 ~1.15 ~0.03 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cube
+4^7754059^5364154^~Vine Lashing Knot ~0 ~0.55 ~-0.3 ~0 ~0 ~0 ~0.35 ~0.25 ~0.05 ~0 SG_Anchor ~#9edb61ff ~0.500 Cube
+3^6079417^0867283^~Loose Plank (light) ~2.2 ~12.15 ~2.2 ~0 ~0 ~0 ~0.45 ~0.12 ~2.6 ~0 fired clay and lime plaster wall, cracke ~#f5ebdbff tex ~0.550 ~1.000 Cube BoxCollider Rigidbody Mass ~3 Graftable Permit Role ~ Next Hint ~ Label ~light plank Kind ~loose Reach Bonus ~0 LooseProp Kill Y ~0.8
+4^6018581^6079417^~Vine Lashing ~0 ~0 ~-0.35 ~0 ~0 ~0 ~1.08 ~1.15 ~0.03 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cube
+4^7439320^6079417^~Vine Lashing ~0 ~0 ~0 ~0 ~0 ~0 ~1.08 ~1.15 ~0.03 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cube
+4^8442461^6079417^~Vine Lashing ~0 ~0 ~0.35 ~0 ~0 ~0 ~1.08 ~1.15 ~0.03 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cube
+4^8914674^6079417^~Vine Lashing Knot ~0 ~0.55 ~-0.35 ~0 ~0 ~0 ~0.35 ~0.25 ~0.05 ~0 SG_Anchor ~#9edb61ff ~0.500 Cube
+3^5632540^0867283^~Climb Step Platform ~2.8 ~12.125 ~44.2 ~0 ~0 ~0 ~1.6 ~0.25 ~1.6 ~0 old weathered wooden walkway planks, rai ~#dbccb8ff tex ~0.380 Cube BoxCollider Rigidbody Mass ~8 Graftable Permit Role ~ Next Hint ~now tap the mast housing to fuse it as a step Label ~loose platform Kind ~loose Reach Bonus ~0 LooseProp Kill Y ~0.8 MastClimbBeat Mode ~step On Complete ~ Lift Anchor Mast Housing Prop Climb Step Platform
+4^4695358^5632540^~Vine Lashing ~0 ~0 ~-0.35 ~0 ~0 ~0 ~1.08 ~1.15 ~0.03 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cube
+4^7344023^5632540^~Vine Lashing ~0 ~0 ~0 ~0 ~0 ~0 ~1.08 ~1.15 ~0.03 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cube
+4^0073965^5632540^~Vine Lashing ~0 ~0 ~0.35 ~0 ~0 ~0 ~1.08 ~1.15 ~0.03 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cube
+4^9613799^5632540^~Vine Lashing Knot ~0 ~0.55 ~-0.35 ~0 ~0 ~0 ~0.35 ~0.25 ~0.05 ~0 SG_Anchor ~#9edb61ff ~0.500 Cube
+3^6564869^0867283^~Climb Lift Segment ~2.8 ~12.45 ~45.6 ~0 ~0 ~0 ~1.4 ~0.9 ~1.4 ~0 old weathered wooden walkway planks, rai ~#dbccb8ff tex ~0.380 Cube BoxCollider Rigidbody Mass ~12 Graftable Permit Role ~ Next Hint ~now tap the mast housing to fuse it as a scaffold Label ~broken lift segment Kind ~loose Reach Bonus ~0 LooseProp Kill Y ~0.8 MastClimbBeat Mode ~lift On Complete ~ Lift Anchor Mast Housing Prop Climb Lift Segment
+4^5135599^6564869^~Vine Lashing ~0 ~0 ~-0.35 ~0 ~0 ~0 ~1.08 ~1.15 ~0.03 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cube
+4^7325032^6564869^~Vine Lashing ~0 ~0 ~0 ~0 ~0 ~0 ~1.08 ~1.15 ~0.03 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cube
+4^8253745^6564869^~Vine Lashing ~0 ~0 ~0.35 ~0 ~0 ~0 ~1.08 ~1.15 ~0.03 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cube
+4^7064847^6564869^~Vine Lashing Knot ~0 ~0.55 ~-0.35 ~0 ~0 ~0 ~0.35 ~0.25 ~0.05 ~0 SG_Anchor ~#9edb61ff ~0.500 Cube
+3^8219456^0867283^~Climb Bridge Plank ~4.025 ~13.05 ~45.6 ~0 ~0 ~0 ~2.45 ~0.3 ~0.9 ~0 old weathered wooden walkway planks, rai ~#dbccb8ff tex ~0.380 Cube BoxCollider Rigidbody Mass ~4 Graftable Permit Role ~ Next Hint ~now tap the anchor post at its far end to fuse your bridge Label ~loose plank Kind ~loose Reach Bonus ~0 LooseProp Kill Y ~0.8 MastClimbBeat Mode ~bridge On Complete ~ Lift Anchor Climb Far Anchor Prop Climb Bridge Plank
+4^8504981^8219456^~Vine Lashing ~0 ~0 ~-0.35 ~0 ~0 ~0 ~1.08 ~1.15 ~0.03 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cube
+4^7108431^8219456^~Vine Lashing ~0 ~0 ~0 ~0 ~0 ~0 ~1.08 ~1.15 ~0.03 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cube
+4^3521310^8219456^~Vine Lashing ~0 ~0 ~0.35 ~0 ~0 ~0 ~1.08 ~1.15 ~0.03 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cube
+4^9696885^8219456^~Vine Lashing Knot ~0 ~0.55 ~-0.35 ~0 ~0 ~0 ~0.35 ~0.25 ~0.05 ~0 SG_Anchor ~#9edb61ff ~0.500 Cube
+3^6535074^0867283^~Loose Plank (rootworks) ~-9.6 ~4.1 ~-8.6 ~0 ~90 ~0 ~0.45 ~0.12 ~2.6 ~0 fired clay and lime plaster wall, cracke ~#f5ebdbff tex ~0.550 ~1.000 Cube BoxCollider Rigidbody Mass ~3 Graftable Permit Role ~ Next Hint ~ Label ~light plank Kind ~loose Reach Bonus ~0 LooseProp Kill Y ~0.8
+4^4047689^6535074^~Vine Lashing ~0 ~0 ~-0.35 ~0 ~0 ~0 ~1.08 ~1.15 ~0.03 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cube
+4^9641794^6535074^~Vine Lashing ~0 ~0 ~0 ~0 ~0 ~0 ~1.08 ~1.15 ~0.03 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cube
+4^9762633^6535074^~Vine Lashing ~0 ~0 ~0.35 ~0 ~0 ~0 ~1.08 ~1.15 ~0.03 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cube
+4^6246336^6535074^~Vine Lashing Knot ~0 ~0.55 ~-0.35 ~0 ~0 ~0 ~0.35 ~0.25 ~0.05 ~0 SG_Anchor ~#9edb61ff ~0.500 Cube
+3^7468963^0867283^~Loose Heavy Crate ~-1.9 ~12.45 ~0.8 ~0 ~0 ~0 ~0.7 ~0.9 ~0.7 ~0 SG_AgedCrateWood ~#ffffffff SG_Tex_AgedCrate ~0.250 Cube BoxCollider Rigidbody Mass ~45 Graftable Permit Role ~ Next Hint ~ Label ~heavy crate Kind ~loose Reach Bonus ~0 LooseProp Kill Y ~0.8
+4^9312315^7468963^~Vine Lashing ~0 ~0 ~0.22 ~0 ~0 ~0 ~1.04 ~1.04 ~0.08 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cube
+4^1231846^7468963^~Vine Lashing ~0 ~0 ~-0.22 ~0 ~0 ~0 ~1.04 ~1.04 ~0.08 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cube
+4^3832905^7468963^~Vine Lashing Knot ~0 ~0.5 ~0 ~0 ~45.0000038 ~0 ~0.18 ~0.06 ~0.18 ~0 SG_Anchor ~#9edb61ff ~0.500 Cube
+3^3724361^0867283^~Loose Debris Chunk (rootworks) ~-9 ~4.5 ~1.5 ~0 ~24.9999981 ~0 ~0.7 ~0.9 ~0.7 ~0 wet dark basalt rock surface, rough, pat ~#c7c7c7ff tex ~0.550 ~1.000 Cube BoxCollider Rigidbody Mass ~50 Graftable Permit Role ~ Next Hint ~ Label ~debris chunk Kind ~loose Reach Bonus ~0 LooseProp Kill Y ~0.8
+4^1365868^3724361^~Vine Lashing ~0 ~0 ~0.22 ~0 ~0 ~0 ~1.04 ~1.04 ~0.08 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cube
+4^0490074^3724361^~Vine Lashing ~0 ~0 ~-0.22 ~0 ~0 ~0 ~1.04 ~1.04 ~0.08 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cube
+4^7176970^3724361^~Vine Lashing Knot ~0 ~0.5 ~0 ~0 ~45.0000038 ~0 ~0.18 ~0.06 ~0.18 ~0 SG_Anchor ~#9edb61ff ~0.500 Cube
+3^7576093^0867283^~Tool Crate 2 ~2.4 ~12.3 ~4.3 ~0 ~345 ~0 ~0.6 ~0.6 ~0.6 ~0 SG_AgedCrateWood ~#ffffffff SG_Tex_AgedCrate ~0.250 Cube BoxCollider
+3^5484522^0867283^~Wreck Smoke ~0.7 ~12.8 ~-2.1 ~0 ~0 ~0 ~1 ~1 ~1 ParticleSystem Sorting Layer Default Order in Layer ~0 Render Mode Billboard ParticleMaterial Particle (Unlit) Read-only. Use “Edit Material” below to make an editable copy. Transparent Blend Mode Additive Color Mode Multiply ~#ffffffff Default-Particle Emission Emission Color ~#000000ff Emission Map Edit Material
+3^3923829^0867283^~Crashed Cargo Plane ~2.1 ~11.45 ~-2.6 ~342 ~64.00001 ~25.9999943 ~0.145 ~0.145 ~0.145
+4^4267934^3923829^~SA_Prop_PlaneCrash_01 ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1 ~0 lambert2 (Instance) glTF PBR (Metallic) ~#70786eff simpleapocalypse_texture_4ff1af79d71131d4baa930635e93b073__rgb-92af09ed Roughness ~0.720 ~0.452 lambert13 (Instance) glTF PBR (Metallic) ~#57473dff simpleapocalypse_texture_4ff1af79d71131d4baa930635e93b073__rgb-92af09ed Roughness ~0.780 ~0.452 SA_Prop_PlaneCrash_01 MeshCollider SA_Prop_PlaneCrash_01
+2^2176504^0319498^~Upper Route ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+3^8541125^2176504^~Upper Walkway Near ~0 ~11.75 ~12.5 ~0 ~0 ~0 ~2.5 ~0.5 ~15 ~0 old weathered wooden walkway planks, rai ~#dbccb8ff tex ~0.380 Cube BoxCollider Graftable Permit Role ~ Next Hint ~ Label ~walkway Kind ~timber Reach Bonus ~0
+3^6381068^2176504^~Broken Span Stub Near ~0 ~11.45 ~20.6 ~22.0000038 ~0 ~0 ~1.6 ~0.25 ~1.3 ~0 old weathered wooden walkway planks, rai ~#dbccb8ff tex ~0.380 Cube
+3^5197407^2176504^~Broken Span Stub Far ~0 ~11.45 ~29.4 ~338 ~0 ~0 ~1.6 ~0.25 ~1.3 ~0 old weathered wooden walkway planks, rai ~#dbccb8ff tex ~0.380 Cube
+3^3222961^2176504^~Upper Walkway Far ~0 ~11.75 ~36.5 ~0 ~0 ~0 ~2.5 ~0.5 ~13 ~0 old weathered wooden walkway planks, rai ~#dbccb8ff tex ~0.380 Cube BoxCollider Graftable Permit Role ~ Next Hint ~ Label ~walkway Kind ~timber Reach Bonus ~0
+3^2463258^2176504^~Timber Post ~1 ~12.6 ~19.6 ~0 ~0 ~0 ~0.34 ~0.6 ~0.34 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cylinder BoxCollider Center ~5.96046448e-8 ~0 ~-8.940697e-8 Size ~1.00000012 ~2 ~1.00000024 Graftable Permit Role ~spanAnchor Next Hint ~ Label ~timber post Kind ~timber Reach Bonus ~0
+3^2140790^2176504^~Living Vine ~-1.2 ~11.7 ~19.6 ~350 ~-5.418404e-8 ~7.999998 ~0.24 ~1.6 ~0.24 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cylinder BoxCollider Center ~5.96046448e-8 ~2.220446e-16 ~-8.940697e-8 Size ~1.00000024 ~2.00000024 ~1.00000024 Graftable Permit Role ~spanAnchor Next Hint ~ Label ~living vine Kind ~vine Reach Bonus ~0
+3^4970741^2176504^~Hanging Span ~0 ~11.85 ~30 ~0 ~0 ~0 ~1 ~1 ~1 GraftSpan Seg Length ~1.33 Sway Degrees ~1.5 Pull Time ~1.8 Joint Graft Joint
+4^9593264^4970741^~Span Seg 1 ~0 ~-0.662469447 ~-0.05795857 ~85.00005 ~180 ~0 ~1 ~1 ~1
+5^9250227^9593264^~Slat ~0 ~0 ~0 ~0 ~0 ~0 ~1.5 ~0.16 ~1.25 ~0 old weathered wooden walkway planks, rai ~#dbccb8ff tex ~0.380 Cube BoxCollider Center ~0 ~-0.0000152587891 ~9.536743e-7 Size ~1.0000006 ~1.00000215 ~1.00000012 Graftable Permit Role ~spanEnd Next Hint ~now climb back up and tap the walkway, the timber post or the living vine to knit it Label ~hanging span Kind ~vine Reach Bonus ~1.2
+5^5924763^9593264^~Rope L ~-0.72 ~0.12 ~0 ~90 ~0 ~0 ~0.045 ~0.685 ~0.045 ~0 SG_VineRope ~#386629ff ~0.300 Cylinder
+5^3601098^9593264^~Rope R ~0.72 ~0.12 ~0 ~90 ~0 ~0 ~0.045 ~0.685 ~0.045 ~0 SG_VineRope ~#386629ff ~0.300 Cylinder
+4^6718232^4970741^~Span Seg 2 ~0 ~-1.9874084 ~-0.1738757 ~85.00005 ~180 ~0 ~1 ~1 ~1
+5^3716553^6718232^~Slat ~0 ~0 ~0 ~0 ~0 ~0 ~1.5 ~0.16 ~1.25 ~0 old weathered wooden walkway planks, rai ~#dbccb8ff tex ~0.380 Cube BoxCollider Center ~0 ~-0.0000152587891 ~9.536743e-7 Size ~1.0000006 ~1.00000215 ~1.00000012 Graftable Permit Role ~spanEnd Next Hint ~now climb back up and tap the walkway, the timber post or the living vine to knit it Label ~hanging span Kind ~vine Reach Bonus ~1.2
+5^8591525^6718232^~Rope L ~-0.72 ~0.12 ~0 ~90 ~0 ~0 ~0.045 ~0.685 ~0.045 ~0 SG_VineRope ~#386629ff ~0.300 Cylinder
+5^2119921^6718232^~Rope R ~0.72 ~0.12 ~0 ~90 ~0 ~0 ~0.045 ~0.685 ~0.045 ~0 SG_VineRope ~#386629ff ~0.300 Cylinder
+4^0769863^4970741^~Span Seg 3 ~0 ~-3.31234741 ~-0.289792836 ~85.00005 ~180 ~0 ~1 ~1 ~1
+5^2807250^0769863^~Slat ~0 ~0 ~0 ~0 ~0 ~0 ~1.5 ~0.16 ~1.25 ~0 old weathered wooden walkway planks, rai ~#dbccb8ff tex ~0.380 Cube BoxCollider Center ~0 ~-0.0000152587891 ~0 Size ~1.0000006 ~1.00000215 ~1.00000012 Graftable Permit Role ~spanEnd Next Hint ~now climb back up and tap the walkway, the timber post or the living vine to knit it Label ~hanging span Kind ~vine Reach Bonus ~1.2
+5^9002113^0769863^~Rope L ~-0.72 ~0.12 ~0 ~90 ~0 ~0 ~0.045 ~0.685 ~0.045 ~0 SG_VineRope ~#386629ff ~0.300 Cylinder
+5^0989904^0769863^~Rope R ~0.72 ~0.12 ~0 ~90 ~0 ~0 ~0.045 ~0.685 ~0.045 ~0 SG_VineRope ~#386629ff ~0.300 Cylinder
+4^0565932^4970741^~Span Seg 4 ~0 ~-4.637286 ~-0.405709982 ~85.00005 ~180 ~0 ~1 ~1 ~1
+5^0740967^0565932^~Slat ~0 ~0 ~0 ~0 ~0 ~0 ~1.5 ~0.16 ~1.25 ~0 old weathered wooden walkway planks, rai ~#dbccb8ff tex ~0.380 Cube BoxCollider Center ~-1.13686838e-13 ~-0.0000152587891 ~9.536743e-7 Size ~1.0000006 ~1.00000215 ~1.00000012 Graftable Permit Role ~spanEnd Next Hint ~now climb back up and tap the walkway, the timber post or the living vine to knit it Label ~hanging span Kind ~vine Reach Bonus ~1.2
+5^6628878^0565932^~Rope L ~-0.72 ~0.12 ~0 ~90 ~0 ~0 ~0.045 ~0.685 ~0.045 ~0 SG_VineRope ~#386629ff ~0.300 Cylinder
+5^1901589^0565932^~Rope R ~0.72 ~0.12 ~0 ~90 ~0 ~0 ~0.045 ~0.685 ~0.045 ~0 SG_VineRope ~#386629ff ~0.300 Cylinder
+4^9580960^4970741^~Span Seg 5 ~0 ~-5.96222544 ~-0.5216271 ~85.00005 ~180 ~0 ~1 ~1 ~1
+5^7150234^9580960^~Slat ~0 ~0 ~0 ~0 ~0 ~0 ~1.5 ~0.16 ~1.25 ~0 old weathered wooden walkway planks, rai ~#dbccb8ff tex ~0.380 Cube BoxCollider Center ~0 ~-0.0000152587891 ~0 Size ~1.0000006 ~1.00000215 ~1.00000012 Graftable Permit Role ~spanEnd Next Hint ~now climb back up and tap the walkway, the timber post or the living vine to knit it Label ~hanging span Kind ~vine Reach Bonus ~1.2
+5^2615632^9580960^~Rope L ~-0.72 ~0.12 ~0 ~90 ~0 ~0 ~0.045 ~0.685 ~0.045 ~0 SG_VineRope ~#386629ff ~0.300 Cylinder
+5^8394175^9580960^~Rope R ~0.72 ~0.12 ~0 ~90 ~0 ~0 ~0.045 ~0.685 ~0.045 ~0 SG_VineRope ~#386629ff ~0.300 Cylinder
+4^7585456^4970741^~Span Seg 6 ~0 ~-6.830191 ~-1.21203828 ~18.0000019 ~180 ~0 ~1 ~1 ~1
+5^7470174^7585456^~Slat ~0 ~0 ~0 ~0 ~0 ~0 ~1.5 ~0.16 ~1.25 ~0 old weathered wooden walkway planks, rai ~#dbccb8ff tex ~0.380 Cube BoxCollider Center ~0 ~-0.00000190734863 ~0 Size ~1 ~1 ~1.00000024 Graftable Permit Role ~spanEnd Next Hint ~now climb back up and tap the walkway, the timber post or the living vine to knit it Label ~hanging span Kind ~vine Reach Bonus ~1.2
+5^4353032^7585456^~Rope L ~-0.72 ~0.12 ~0 ~90 ~0 ~0 ~0.045 ~0.685 ~0.045 ~0 SG_VineRope ~#386629ff ~0.300 Cylinder
+5^1143653^7585456^~Rope R ~0.72 ~0.12 ~0 ~90 ~0 ~0 ~0.045 ~0.685 ~0.045 ~0 SG_VineRope ~#386629ff ~0.300 Cylinder
+4^3301554^4970741^~Span Seg 7 ~0 ~-7.03568745 ~-2.509491 ~0 ~180 ~0 ~1 ~1 ~1
+5^4496149^3301554^~Slat ~0 ~0 ~0 ~0 ~0 ~0 ~1.5 ~0.16 ~1.25 ~0 old weathered wooden walkway planks, rai ~#dbccb8ff tex ~0.380 Cube BoxCollider Center ~0 ~-0.00000381469727 ~-0.00000190734863 Size ~1 ~1 ~1 Graftable Permit Role ~spanEnd Next Hint ~now climb back up and tap the walkway, the timber post or the living vine to knit it Label ~hanging span Kind ~vine Reach Bonus ~1.2
+5^9180392^3301554^~Rope L ~-0.72 ~0.12 ~0 ~90 ~0 ~0 ~0.045 ~0.685 ~0.045 ~0 SG_VineRope ~#386629ff ~0.300 Cylinder
+5^4405528^3301554^~Rope R ~0.72 ~0.12 ~0 ~90 ~0 ~0 ~0.045 ~0.685 ~0.045 ~0 SG_VineRope ~#386629ff ~0.300 Cylinder
+4^2094682^4970741^~Span Seg 8 ~0 ~-6.943137 ~-3.833019 ~352 ~180 ~2.5694492e-14 ~1 ~1 ~1
+5^5610758^2094682^~Slat ~0 ~0 ~0 ~0 ~0 ~0 ~1.5 ~0.16 ~1.25 ~0 old weathered wooden walkway planks, rai ~#dbccb8ff tex ~0.380 Cube BoxCollider Center ~1.13686838e-13 ~-0.00000762939453 ~-0.00000190734863 Size ~1.0000006 ~1.00000024 ~1.00000036 Graftable Permit Role ~spanEnd Next Hint ~now climb back up and tap the walkway, the timber post or the living vine to knit it Label ~span's loose end Kind ~vine Reach Bonus ~1.2
+5^1217548^2094682^~Rope L ~-0.72 ~0.12 ~0 ~90 ~0 ~0 ~0.045 ~0.685 ~0.045 ~0 SG_VineRope ~#386629ff ~0.300 Cylinder
+5^4862216^2094682^~Rope R ~0.72 ~0.12 ~0 ~90 ~0 ~0 ~0.045 ~0.685 ~0.045 ~0 SG_VineRope ~#386629ff ~0.300 Cylinder
+5^9796436^2094682^~Loose End Shoot L ~-0.6 ~0.2 ~0.665 ~0 ~0 ~0 ~0.2 ~0.2 ~0.2 ~0 SG_Anchor ~#9edb61ff ~0.500 Sphere
+5^3454567^2094682^~Loose End Shoot R ~0.55 ~0.15 ~0.565 ~0 ~0 ~0 ~0.16 ~0.16 ~0.16 ~0 SG_Anchor ~#9edb61ff ~0.500 Sphere
+5^8651103^2094682^~Frayed Rope L ~-0.75 ~0.1 ~0.965 ~70.00001 ~25.0000019 ~0 ~0.035 ~0.3 ~0.035 ~0 SG_VineRope ~#386629ff ~0.300 Cylinder
+5^5507552^2094682^~Frayed Rope R ~0.7 ~0.1 ~0.915 ~80.00003 ~330 ~-0.00000491668652 ~0.035 ~0.25 ~0.035 ~0 SG_VineRope ~#386629ff ~0.300 Cylinder
+5^5043773^2094682^~Graft Joint ~0 ~0.1 ~0.665 ~0 ~0 ~0 ~0.8 ~0.6 ~0.8 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Sphere
+3^1927861^2176504^~Span Root Stair ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+4^6671383^1927861^~Span Step 1 ~2.5 ~11.1 ~10.75 ~0 ~0 ~0 ~2 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^2172429^1927861^~Span Step 2 ~2.5 ~10.7 ~11.25 ~0 ~0 ~0 ~2 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^1171482^1927861^~Span Step 3 ~2.5 ~10.3 ~11.75 ~0 ~0 ~0 ~2 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^9313294^1927861^~Span Step 4 ~2.5 ~9.9 ~12.25 ~0 ~0 ~0 ~2 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^4493830^1927861^~Span Step 5 ~2.5 ~9.5 ~12.75 ~0 ~0 ~0 ~2 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^5879803^1927861^~Span Step 6 ~2.5 ~9.1 ~13.25 ~0 ~0 ~0 ~2 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^5583158^1927861^~Span Step 7 ~2.5 ~8.7 ~13.75 ~0 ~0 ~0 ~2 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^8475607^1927861^~Span Step 8 ~2.5 ~8.3 ~14.25 ~0 ~0 ~0 ~2 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^5187436^1927861^~Span Step 9 ~2.5 ~7.9 ~14.75 ~0 ~0 ~0 ~2 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^4101512^1927861^~Span Step 10 ~2.5 ~7.5 ~15.25 ~0 ~0 ~0 ~2 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^0660897^1927861^~Span Step 11 ~2.5 ~7.1 ~15.75 ~0 ~0 ~0 ~2 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^8994634^1927861^~Span Step 12 ~2.5 ~6.7 ~16.25 ~0 ~0 ~0 ~2 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^0617042^1927861^~Span Step 13 ~2.5 ~6.3 ~16.75 ~0 ~0 ~0 ~2 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^7558885^1927861^~Span Step 14 ~2.5 ~5.9 ~17.25 ~0 ~0 ~0 ~2 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^9341738^1927861^~Span Step 15 ~2.5 ~5.5 ~17.75 ~0 ~0 ~0 ~2 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^3046996^1927861^~Span Step 16 ~2.5 ~5.1 ~18.25 ~0 ~0 ~0 ~2 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^7006032^1927861^~Span Step 17 ~2.5 ~4.7 ~18.75 ~0 ~0 ~0 ~2 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^3214206^1927861^~Span Step 18 ~2.5 ~4.3 ~19.25 ~0 ~0 ~0 ~2 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+3^0163929^2176504^~Span Shelf ~0.6 ~4.55 ~25.25 ~0 ~0 ~0 ~4 ~0.5 ~10.5 ~0 thick wet forest moss carpet with small ~#f2ffe6ff tex ~0.550 ~1.000 Cube BoxCollider Graftable Permit Role ~ Next Hint ~ Label ~root shelf Kind ~stone Reach Bonus ~0
+3^0375925^2176504^~Shelf Root ~2.5 ~7 ~14 ~309 ~0 ~0 ~0.8 ~5.75 ~0.8 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cylinder BoxCollider Center ~5.96046448e-8 ~0 ~-8.940698e-8 Size ~1.00000012 ~2.00000024 ~1.00000131 Graftable Permit Role ~ Next Hint ~ Label ~buttress root Kind ~root Reach Bonus ~0
+3^7224515^2176504^~Shelf Trunk ~0.6 ~2.2 ~26 ~0 ~0 ~0 ~2.4 ~2.3 ~2.4 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cylinder BoxCollider Center ~5.96046448e-8 ~0 ~-8.940697e-8 Size ~1.00000012 ~2 ~1.00000024 Graftable Permit Role ~ Next Hint ~ Label ~root trunk Kind ~root Reach Bonus ~0
+3^5428749^2176504^~Shelf Moss Tuft 1 ~-0.9 ~4.95 ~21.2 ~0 ~0 ~0 ~1.2 ~0.35 ~1 ~0 thick wet forest moss carpet with small ~#f2ffe6ff tex ~0.550 ~1.000 Sphere
+3^8980534^2176504^~Shelf Moss Tuft 2 ~2.1 ~4.9 ~29.6 ~0 ~0 ~0 ~1 ~0.3 ~1.3 ~0 thick wet forest moss carpet with small ~#f2ffe6ff tex ~0.550 ~1.000 Sphere
+3^1994468^2176504^~Vine Leaf 1 ~-1.5 ~12.9 ~19.4 ~0 ~30.0000019 ~20.0000019 ~0.55 ~0.14 ~0.35 ~0 thick wet forest moss carpet with small ~#f2ffe6ff tex ~0.550 ~1.000 Sphere
+3^3373334^2176504^~Vine Leaf 2 ~-0.95 ~13.1 ~19.9 ~0 ~320 ~345 ~0.5 ~0.14 ~0.3 ~0 thick wet forest moss carpet with small ~#f2ffe6ff tex ~0.550 ~1.000 Sphere
+3^3028158^2176504^~Vine Leaf 3 ~-1.35 ~12.2 ~20 ~0 ~70 ~25.0000019 ~0.45 ~0.14 ~0.3 ~0 thick wet forest moss carpet with small ~#f2ffe6ff tex ~0.550 ~1.000 Sphere
+3^7844830^2176504^~Vine Leaf 4 ~-1.1 ~11.2 ~19.3 ~2.13443414e-7 ~350 ~30.0000019 ~0.5 ~0.14 ~0.32 ~0 thick wet forest moss carpet with small ~#f2ffe6ff tex ~0.550 ~1.000 Sphere
+3^4990607^2176504^~Vine Tendril ~-0.75 ~12.35 ~19.6 ~0 ~0 ~305 ~0.07 ~0.45 ~0.07 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cylinder
+3^3582133^2176504^~Vine Bud ~-1.05 ~13.35 ~19.55 ~0 ~0 ~0 ~0.18 ~0.18 ~0.18 ~0 thick wet forest moss carpet with small ~#f2ffe6ff tex ~0.550 ~1.000 Sphere
+3^7528296^2176504^~Post Lashing ~1 ~12.9 ~19.6 ~0 ~0 ~0 ~0.38 ~0.06 ~0.38 ~0 SG_VineRope ~#386629ff ~0.300 Cylinder
+3^8299453^2176504^~Span Stair Landing ~2.4 ~11.75 ~9.6 ~0 ~0 ~0 ~2.3 ~0.5 ~1.8 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider Graftable Permit Role ~ Next Hint ~ Label ~stair landing Kind ~timber Reach Bonus ~0
+2^7429730^0319498^~Rootworks Route ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+3^9091618^7429730^~Root Landing ~-5.5 ~11.75 ~4.5 ~0 ~0 ~0 ~3 ~0.5 ~3 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider Graftable Permit Role ~ Next Hint ~ Label ~root landing Kind ~timber Reach Bonus ~0
+3^1202482^7429730^~Buttress Root Stair ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+4^5779967^1202482^~Root Step 1 ~-6 ~11.1 ~2.75 ~0 ~0 ~0 ~2 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^6786468^1202482^~Root Step 2 ~-6 ~10.7 ~2.25 ~0 ~0 ~0 ~2 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^3884348^1202482^~Root Step 3 ~-6 ~10.3 ~1.75 ~0 ~0 ~0 ~2 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^8420700^1202482^~Root Step 4 ~-6 ~9.9 ~1.25 ~0 ~0 ~0 ~2 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^2101003^1202482^~Root Step 5 ~-6 ~9.5 ~0.75 ~0 ~0 ~0 ~2 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^3304345^1202482^~Root Step 6 ~-6 ~9.1 ~0.25 ~0 ~0 ~0 ~2 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^2899798^1202482^~Root Step 7 ~-6 ~8.7 ~-0.25 ~0 ~0 ~0 ~2 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^7707703^1202482^~Root Step 8 ~-6 ~8.3 ~-0.75 ~0 ~0 ~0 ~2 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^7685187^1202482^~Root Step 9 ~-6 ~7.9 ~-1.25 ~0 ~0 ~0 ~2 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^2054768^1202482^~Root Step 10 ~-6 ~7.5 ~-1.75 ~0 ~0 ~0 ~2 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^5695258^1202482^~Root Step 11 ~-6 ~7.1 ~-2.25 ~0 ~0 ~0 ~2 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^9796451^1202482^~Root Step 12 ~-6 ~6.7 ~-2.75 ~0 ~0 ~0 ~2 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^0763720^1202482^~Root Step 13 ~-6 ~6.3 ~-3.25 ~0 ~0 ~0 ~2 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^1104357^1202482^~Root Step 14 ~-6 ~5.9 ~-3.75 ~0 ~0 ~0 ~2 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^1699817^1202482^~Root Step 15 ~-6 ~5.5 ~-4.25 ~0 ~0 ~0 ~2 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^6371734^1202482^~Root Step 16 ~-6 ~5.1 ~-4.75 ~0 ~0 ~0 ~2 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^6035405^1202482^~Root Step 17 ~-6 ~4.7 ~-5.25 ~0 ~0 ~0 ~2 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^8394568^1202482^~Root Step 18 ~-6 ~4.3 ~-5.75 ~0 ~0 ~0 ~2 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^0130159^1202482^~Root Step 19 ~-6 ~3.9 ~-6.25 ~0 ~0 ~0 ~2 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^9923020^1202482^~Root Step 20 ~-6 ~3.5 ~-6.75 ~0 ~0 ~0 ~2 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+3^8359912^7429730^~Rootworks Landing ~-8.25 ~3.75 ~-7.75 ~0 ~0 ~0 ~6.5 ~0.5 ~2.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider Graftable Permit Role ~ Next Hint ~ Label ~rootworks landing Kind ~timber Reach Bonus ~0
+3^3285575^7429730^~Rootworks Ledge ~-10 ~3.75 ~4.5 ~0 ~0 ~0 ~3 ~0.5 ~27 ~0 thick wet forest moss carpet with small ~#f2ffe6ff tex ~0.550 ~1.000 Cube BoxCollider Graftable Permit Role ~ Next Hint ~ Label ~rootworks ledge Kind ~timber Reach Bonus ~0
+3^4491467^7429730^~Exposed Plank ~-13 ~3.85 ~10 ~0 ~0 ~0 ~3 ~0.3 ~0.7 ~0 old weathered wooden walkway planks, rai ~#dbccb8ff tex ~0.380 Cube BoxCollider
+3^2084566^7429730^~Bloom Pad ~-15.25 ~3.75 ~10 ~0 ~0 ~0 ~1.6 ~0.5 ~1.6 ~0 thick wet forest moss carpet with small ~#f2ffe6ff tex ~0.550 ~1.000 Cube BoxCollider
+3^6146936^7429730^~Bloom Stem ~-15.25 ~4.35 ~10 ~0 ~0 ~0 ~0.08 ~0.35 ~0.08 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cylinder
+3^0219027^7429730^~ResinBloom ~-15.25 ~4.85 ~10 ~0 ~0 ~0 ~0.6 ~0.5 ~0.6 ~0 SG_ResinGoo Resin Goo CoreGlow ~#8c3305ff DeepColor ~#6b2605ff Gloss ~0.98 WobbleAmount ~0.07 WobbleScale ~4 WobbleSpeed ~0.35 Sphere SphereCollider Center ~0 ~0 ~0 Radius ~0.5 StaysDrained
+4^3229439^0219027^~Resin Drip 1 ~0.33 ~-0.48 ~0.12 ~0 ~0 ~0 ~0.13 ~0.34 ~0.13 ~0 SG_ResinGoo_Small Resin Goo CoreGlow ~#8c3305ff DeepColor ~#6b2605ff Gloss ~0.98 WobbleAmount ~0.015 WobbleScale ~8 WobbleSpeed ~0.5 Sphere
+4^6200586^0219027^~Resin Drop 1 ~0.33 ~-0.65 ~0.12 ~0 ~0 ~0 ~0.1495 ~0.169 ~0.1495 ~0 SG_ResinGoo_Small Resin Goo CoreGlow ~#8c3305ff DeepColor ~#6b2605ff Gloss ~0.98 WobbleAmount ~0.015 WobbleScale ~8 WobbleSpeed ~0.5 Sphere
+4^0707099^0219027^~Resin Drip 2 ~-0.3 ~-0.5 ~-0.18 ~0 ~0 ~0 ~0.1 ~0.42 ~0.1 ~0 SG_ResinGoo_Small Resin Goo CoreGlow ~#8c3305ff DeepColor ~#6b2605ff Gloss ~0.98 WobbleAmount ~0.015 WobbleScale ~8 WobbleSpeed ~0.5 Sphere
+4^6514221^0219027^~Resin Drop 2 ~-0.3 ~-0.71 ~-0.18 ~0 ~0 ~0 ~0.115 ~0.13 ~0.115 ~0 SG_ResinGoo_Small Resin Goo CoreGlow ~#8c3305ff DeepColor ~#6b2605ff Gloss ~0.98 WobbleAmount ~0.015 WobbleScale ~8 WobbleSpeed ~0.5 Sphere
+4^9907159^0219027^~Resin Drip 3 ~0.06 ~-0.46 ~-0.36 ~0 ~0 ~0 ~0.11 ~0.28 ~0.11 ~0 SG_ResinGoo_Small Resin Goo CoreGlow ~#8c3305ff DeepColor ~#6b2605ff Gloss ~0.98 WobbleAmount ~0.015 WobbleScale ~8 WobbleSpeed ~0.5 Sphere
+4^0841776^0219027^~Resin Drop 3 ~0.06 ~-0.6 ~-0.36 ~0 ~0 ~0 ~0.1265 ~0.143 ~0.1265 ~0 SG_ResinGoo_Small Resin Goo CoreGlow ~#8c3305ff DeepColor ~#6b2605ff Gloss ~0.98 WobbleAmount ~0.015 WobbleScale ~8 WobbleSpeed ~0.5 Sphere
+4^5081818^0219027^~Resin Drip 4 ~-0.14 ~-0.44 ~0.34 ~0 ~0 ~0 ~0.09 ~0.24 ~0.09 ~0 SG_ResinGoo_Small Resin Goo CoreGlow ~#8c3305ff DeepColor ~#6b2605ff Gloss ~0.98 WobbleAmount ~0.015 WobbleScale ~8 WobbleSpeed ~0.5 Sphere
+4^5952411^0219027^~Resin Drop 4 ~-0.14 ~-0.56 ~0.34 ~0 ~0 ~0 ~0.1035 ~0.117 ~0.1035 ~0 SG_ResinGoo_Small Resin Goo CoreGlow ~#8c3305ff DeepColor ~#6b2605ff Gloss ~0.98 WobbleAmount ~0.015 WobbleScale ~8 WobbleSpeed ~0.5 Sphere
+4^6737841^0219027^~Resin Drip Fall ~0 ~-1.2 ~0 ~-0.000005008956 ~180 ~180 ~1.66666663 ~2 ~1.66666663 ParticleSystem Sorting Layer Default Order in Layer ~0 Render Mode Billboard ParticleMaterial Particle (Unlit) Read-only. Use “Edit Material” below to make an editable copy. Transparent Blend Mode Additive Color Mode Multiply ~#ffffffff Default-Particle Emission Emission Color ~#000000ff Emission Map Edit Material
+4^8218234^0219027^~BloomBase ~0 ~0.1 ~0 ~0 ~0 ~0 ~0.55 ~0.22 ~0.55 ~0 thick wet forest moss carpet with small ~#f2ffe6ff tex ~0.550 ~1.000 Sphere
+4^3716785^0219027^~BloomFernCollar ~0 ~0.08 ~0 ~0 ~0 ~0 ~0.52 ~0.42 ~0.52
+5^6883403^3716785^~Fern_A2 ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+6^8872879^6883403^~Fern_A2_LOD0 ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+7^9229062^8872879^~Fern_A2_LOD0 (1) ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1 ~0 Fern glTF PBR (Metallic) Read-only. Use “Edit Material” below to make an editable copy. Alpha Cutoff ~0.500 ~#ffffffff ferns_albedo_2b119d7024d523941978270a3c642141 Roughness ~0.500 Edit Material Scene.005
+4^8751407^0219027^~BloomPetal_0 ~0.22 ~0.44 ~0 ~0 ~0 ~328 ~0.07 ~0.34 ~0.18 ~0 SG_Cloth_Ochre ~#9e7333ff ~0.200 Cube
+4^8829794^0219027^~BloomPetal_1 ~0.06798374 ~0.44 ~0.209232435 ~0 ~288 ~328 ~0.07 ~0.34 ~0.18 ~0 SG_Cloth_Ochre ~#9e7333ff ~0.200 Cube
+4^6424603^0219027^~BloomPetal_2 ~-0.177983746 ~0.44 ~0.129312754 ~8.53773656e-7 ~216 ~328 ~0.07 ~0.34 ~0.18 ~0 SG_Cloth_Ochre ~#9e7333ff ~0.200 Cube
+4^3299263^0219027^~BloomPetal_3 ~-0.177983746 ~0.44 ~-0.129312754 ~-8.53773656e-7 ~144 ~328 ~0.07 ~0.34 ~0.18 ~0 SG_Cloth_Ochre ~#9e7333ff ~0.200 Cube
+4^9644902^0219027^~BloomPetal_4 ~0.06798374 ~0.44 ~-0.209232435 ~0 ~71.99999 ~328 ~0.07 ~0.34 ~0.18 ~0 SG_Cloth_Ochre ~#9e7333ff ~0.200 Cube
+4^9485884^0219027^~BloomCrystalA ~0 ~0.48 ~0 ~18.0000038 ~35 ~24 ~0.22 ~0.3 ~0.22 ~0 SG_Resin ~#ff9e2eff ~0.800 Cube
+4^4300864^0219027^~BloomCrystalB ~0.08 ~0.44 ~-0.06 ~338 ~71.99999 ~340 ~0.16 ~0.24 ~0.16 ~0 SG_LanternGlass ~#ebb85cff ~0.800 Cube
+4^1561323^0219027^~BloomRoot_0 ~0.2 ~0.12 ~0 ~0 ~0 ~334 ~0.32 ~0.14 ~0.14 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube
+4^6938807^0219027^~BloomRoot_1 ~1.22464677e-17 ~0.12 ~0.2 ~0 ~270 ~334 ~0.32 ~0.14 ~0.14 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube
+4^8156431^0219027^~BloomRoot_2 ~-0.2 ~0.12 ~2.44929354e-17 ~0 ~180 ~334 ~0.32 ~0.14 ~0.14 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube
+4^9788951^0219027^~BloomRoot_3 ~-3.67394056e-17 ~0.12 ~-0.2 ~0 ~90 ~334 ~0.32 ~0.14 ~0.14 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube
+3^0142297^7429730^~Passage Floor ~-10 ~0.7 ~26 ~0 ~0 ~0 ~3 ~1 ~16 ~0 wet dark basalt rock surface, rough, pat ~#c7c7c7ff tex ~0.550 ~1.000 Cube BoxCollider
+3^3473845^7429730^~Passage Wall L ~-11.75 ~5.5 ~26 ~0 ~0 ~0 ~0.5 ~11 ~16 ~0 fired clay and lime plaster wall, cracke ~#f5ebdbff tex ~0.550 ~1.000 Cube BoxCollider Graftable Permit Role ~ Next Hint ~ Label ~clay wall Kind ~clay Reach Bonus ~0
+3^0086678^7429730^~Passage Wall R ~-8.25 ~5.5 ~26 ~0 ~0 ~0 ~0.5 ~11 ~16 ~0 fired clay and lime plaster wall, cracke ~#f5ebdbff tex ~0.550 ~1.000 Cube BoxCollider Graftable Permit Role ~ Next Hint ~ Label ~clay wall Kind ~clay Reach Bonus ~0
+3^1233830^7429730^~Floodwater ~-10 ~2.55 ~26 ~0 ~0 ~0 ~3 ~2.7 ~16 ~0 SG_Floodwater Transparent Blend Mode Alpha ~#1f4c4cdb ~0.950 ~0.180 Cube BoxCollider SluiceDrain Drained Y ~-0.4 Drain Speed ~0.7 Player Mara Drain Clip passage-draining-loop.wav AudioSource Is Playing Loop Max Distance ~500 Min Distance ~1 Mute Pitch ~1 Play On Awake Time ~0 Volume ~1 Spatial Blend ~0 Clip 
+3^9023552^7429730^~Sluice Housing ~-12.4 ~5.2 ~17.2 ~0 ~0 ~0 ~1.2 ~2.4 ~1.6 ~0 SG_Timber ~#8f6640ff SG Plank Grain ~0.450 Cube BoxCollider
+3^6852852^7429730^~SluiceGasket ~-11.75 ~5.2 ~17.2 ~0 ~0 ~90 ~0.9 ~0.08 ~0.9 ~0 SG_Gasket ~#732914ff ~0.300 Cylinder BoxCollider Center ~5.960466e-8 ~0 ~-8.940697e-8 Size ~1.00000036 ~2.00000048 ~1.00000024
+3^8578133^7429730^~Mast Root Stair ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+4^8266443^8578133^~Mast Step 1 ~-10 ~1.1 ~34.25 ~0 ~0 ~0 ~3 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^0117837^8578133^~Mast Step 2 ~-10 ~1.5 ~34.75 ~0 ~0 ~0 ~3 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^8636796^8578133^~Mast Step 3 ~-10 ~1.9 ~35.25 ~0 ~0 ~0 ~3 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^5136834^8578133^~Mast Step 4 ~-10 ~2.3 ~35.75 ~0 ~0 ~0 ~3 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^7270585^8578133^~Mast Step 5 ~-10 ~2.7 ~36.25 ~0 ~0 ~0 ~3 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^9308234^8578133^~Mast Step 6 ~-10 ~3.1 ~36.75 ~0 ~0 ~0 ~3 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^9960980^8578133^~Mast Step 7 ~-10 ~3.5 ~37.25 ~0 ~0 ~0 ~3 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^1845066^8578133^~Mast Step 8 ~-10 ~3.9 ~37.75 ~0 ~0 ~0 ~3 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^4347808^8578133^~Mast Step 9 ~-10 ~4.3 ~38.25 ~0 ~0 ~0 ~3 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^6256765^8578133^~Mast Step 10 ~-10 ~4.7 ~38.75 ~0 ~0 ~0 ~3 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^3461390^8578133^~Mast Step 11 ~-10 ~5.1 ~39.25 ~0 ~0 ~0 ~3 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^5543478^8578133^~Mast Step 12 ~-10 ~5.5 ~39.75 ~0 ~0 ~0 ~3 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^0668689^8578133^~Mast Step 13 ~-10 ~5.9 ~40.25 ~0 ~0 ~0 ~3 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^4822943^8578133^~Mast Step 14 ~-10 ~6.3 ~40.75 ~0 ~0 ~0 ~3 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^2045869^8578133^~Mast Step 15 ~-10 ~6.7 ~41.25 ~0 ~0 ~0 ~3 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^7153524^8578133^~Mast Step 16 ~-10 ~7.1 ~41.75 ~0 ~0 ~0 ~3 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^0169465^8578133^~Mast Step 17 ~-10 ~7.5 ~42.25 ~0 ~0 ~0 ~3 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^4867689^8578133^~Mast Step 18 ~-10 ~7.9 ~42.75 ~0 ~0 ~0 ~3 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^1850149^8578133^~Mast Step 19 ~-10 ~8.3 ~43.25 ~0 ~0 ~0 ~3 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^6697684^8578133^~Mast Step 20 ~-10 ~8.7 ~43.75 ~0 ~0 ~0 ~3 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^2279372^8578133^~Mast Step 21 ~-10 ~9.1 ~44.25 ~0 ~0 ~0 ~3 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^8394162^8578133^~Mast Step 22 ~-10 ~9.5 ~44.75 ~0 ~0 ~0 ~3 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^4638554^8578133^~Mast Step 23 ~-10 ~9.9 ~45.25 ~0 ~0 ~0 ~3 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^5413263^8578133^~Mast Step 24 ~-10 ~10.3 ~45.75 ~0 ~0 ~0 ~3 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^4518612^8578133^~Mast Step 25 ~-10 ~10.7 ~46.25 ~0 ~0 ~0 ~3 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^7652733^8578133^~Mast Step 26 ~-10 ~11.1 ~46.75 ~0 ~0 ~0 ~3 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+4^8756704^8578133^~Mast Step 27 ~-10 ~11.5 ~47.25 ~0 ~0 ~0 ~3 ~1 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider
+3^0686356^7429730^~Mast Landing ~-8.25 ~11.75 ~49.75 ~0 ~0 ~0 ~6.5 ~0.5 ~4.5 ~0 old weathered wooden walkway planks, rai ~#dbccb8ff tex ~0.380 Cube BoxCollider Graftable Permit Role ~ Next Hint ~ Label ~mast landing Kind ~timber Reach Bonus ~0
+3^3008492^7429730^~Buttress Root A ~-6 ~6.9 ~-2 ~50.9999962 ~0 ~0 ~0.7 ~6.4 ~0.7 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cylinder BoxCollider Center ~5.96046448e-8 ~0 ~-8.940696e-8 Size ~1.00000012 ~1.99999976 ~1.00000012 Graftable Permit Role ~ Next Hint ~ Label ~buttress root Kind ~root Reach Bonus ~0
+3^7159190^7429730^~Buttress Root B ~-10 ~5.4 ~40.75 ~50.9999962 ~0 ~0 ~0.8 ~8.6 ~0.8 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cylinder BoxCollider Center ~5.96046448e-8 ~0 ~-8.940695e-8 Size ~1.00000012 ~2 ~1.00000012 Graftable Permit Role ~ Next Hint ~ Label ~buttress root Kind ~root Reach Bonus ~0
+3^7071255^7429730^~Walkway Strut Near ~0 ~6.2 ~12.5 ~0 ~0 ~0 ~0.5 ~5.6 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cylinder
+3^4978362^7429730^~Walkway Strut Far ~0 ~6.2 ~37 ~0 ~0 ~0 ~0.5 ~5.6 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cylinder
+3^8227076^7429730^~Resin Lift ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+4^3138756^8227076^~Lift Dock ~-5.75 ~0.7 ~40.75 ~0 ~0 ~0 ~5.5 ~1 ~13.5 ~0 wet dark basalt rock surface, rough, pat ~#c7c7c7ff tex ~0.550 ~1.000 Cube BoxCollider Graftable Permit Role ~ Next Hint ~ Label ~lift dock Kind ~timber Reach Bonus ~0
+4^9146157^8227076^~Lift Platform ~-6.5 ~1.2 ~46.3 ~0 ~0 ~0 ~2.2 ~0.4 ~2.2 ~0 old weathered wooden walkway planks, rai ~#dbccb8ff tex ~0.380 Cube BoxCollider ResinLift Bottom Y ~1.2 Top Y ~11.8 Travel Time ~3.2 Wait Bottom ~3 Wait Top ~4 Player Mara
+4^1635769^8227076^~Lift Guide L ~-7.8 ~6.8 ~45 ~0 ~0 ~0 ~0.25 ~5.6 ~0.25 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cylinder BoxCollider Center ~5.96046448e-8 ~0 ~-8.940697e-8 Size ~1.00000012 ~2 ~1.00000024
+4^0273037^8227076^~Lift Guide R ~-5.2 ~6.8 ~45 ~0 ~0 ~0 ~0.25 ~5.6 ~0.25 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cylinder BoxCollider Center ~5.96046448e-8 ~0 ~-8.940697e-8 Size ~1.00000012 ~2 ~1.00000024
+4^0885580^8227076^~Lift Crossbeam ~-6.5 ~12.6 ~45 ~0 ~0 ~0 ~2.9 ~0.3 ~0.3 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube
+4^6517956^8227076^~Lift Cable ~-6.5 ~7 ~46.3 ~0 ~0 ~0 ~0.05 ~5.6 ~0.05 ~0 SG_VineRope ~#386629ff ~0.300 Cylinder
+4^1386434^8227076^~Lift Bladder ~-3.9 ~2.4 ~46.3 ~0 ~0 ~0 ~1.8 ~2.2 ~1.8 ~0 SG_Bladder ~#7a4c33ff ~0.700 Sphere
+4^4366969^8227076^~LiftLeak ~-4.85 ~2.3 ~46.3 ~0 ~0 ~90 ~0.6 ~0.06 ~0.6 ~0 SG_Gasket ~#732914ff ~0.300 Cylinder BoxCollider Center ~5.960466e-8 ~0 ~-8.940697e-8 Size ~1.00000036 ~2.00000048 ~1.00000024
+4^8600850^8227076^~Bladder Hose ~-5 ~1.6 ~46.3 ~0 ~0 ~70 ~0.12 ~0.6 ~0.12 ~0 SG_VineRope ~#386629ff ~0.300 Cylinder
+4^9724020^8227076^~Lift Resin Seal ~-4.9 ~2.3 ~46.3 ~0 ~0 ~0 ~0.22 ~0.75 ~0.75 ~0 SG_ResinGoo Resin Goo CoreGlow ~#8c3305ff DeepColor ~#6b2605ff Gloss ~0.98 WobbleAmount ~0.07 WobbleScale ~4 WobbleSpeed ~0.35 Sphere
+5^5266584^9724020^~Seal Drip ~0.1 ~-0.55 ~0.15 ~0 ~0 ~0 ~0.5 ~0.45 ~0.14 ~0 SG_ResinGoo_Small Resin Goo CoreGlow ~#8c3305ff DeepColor ~#6b2605ff Gloss ~0.98 WobbleAmount ~0.015 WobbleScale ~8 WobbleSpeed ~0.5 Sphere
+5^0308891^9724020^~Seal Drip ~0.1 ~-0.6 ~-0.2 ~0 ~0 ~0 ~0.5 ~0.6 ~0.14 ~0 SG_ResinGoo_Small Resin Goo CoreGlow ~#8c3305ff DeepColor ~#6b2605ff Gloss ~0.98 WobbleAmount ~0.015 WobbleScale ~8 WobbleSpeed ~0.5 Sphere
+3^7878787^7429730^~Resin Puddle ~-15.15 ~4.005 ~10.1 ~0 ~0 ~0 ~0.45 ~0.005 ~0.32 ~0 SG_ResinGoo_Small Resin Goo CoreGlow ~#8c3305ff DeepColor ~#6b2605ff Gloss ~0.98 WobbleAmount ~0.015 WobbleScale ~8 WobbleSpeed ~0.5 Cylinder
+3^0831520^7429730^~Gasket Resin Seal ~-11.7 ~5.2 ~17.2 ~0 ~0 ~0 ~0.2 ~0.8 ~0.8 ~0 SG_ResinGoo Resin Goo CoreGlow ~#8c3305ff DeepColor ~#6b2605ff Gloss ~0.98 WobbleAmount ~0.07 WobbleScale ~4 WobbleSpeed ~0.35 Sphere
+4^7597986^0831520^~Seal Drip ~0.1 ~-0.55 ~0.15 ~0 ~0 ~0 ~0.5 ~0.45 ~0.14 ~0 SG_ResinGoo_Small Resin Goo CoreGlow ~#8c3305ff DeepColor ~#6b2605ff Gloss ~0.98 WobbleAmount ~0.015 WobbleScale ~8 WobbleSpeed ~0.5 Sphere
+4^7169851^0831520^~Seal Drip ~0.1 ~-0.6 ~-0.2 ~0 ~0 ~0 ~0.5 ~0.6 ~0.14 ~0 SG_ResinGoo_Small Resin Goo CoreGlow ~#8c3305ff DeepColor ~#6b2605ff Gloss ~0.98 WobbleAmount ~0.015 WobbleScale ~8 WobbleSpeed ~0.5 Sphere
+3^7063410^7429730^~Moss Clump ~-6.5 ~12.05 ~5.5 ~0 ~20.0000038 ~0 ~0.9 ~1.5 ~0.9
+4^8116649^7063410^~Moss Lobe 0 ~0 ~0 ~0 ~0 ~9.999999 ~0 ~0.62 ~0.11 ~0.55 ~0 Moss Clump Green ~#335419ff ~0.300 Sphere
+4^8095292^7063410^~Moss Lobe 1 ~0.24 ~0 ~0.12 ~0 ~40.0000038 ~0 ~0.42 ~0.09 ~0.36 ~0 Moss Clump Green ~#335419ff ~0.300 Sphere
+4^3390331^7063410^~Moss Lobe 2 ~-0.26 ~0 ~0.15 ~0 ~75 ~0 ~0.38 ~0.08 ~0.44 ~0 Moss Clump Green ~#335419ff ~0.300 Sphere
+4^3236008^7063410^~Moss Lobe 3 ~0.18 ~0 ~-0.24 ~0 ~120.000008 ~0 ~0.44 ~0.1 ~0.34 ~0 Moss Clump Green ~#335419ff ~0.300 Sphere
+4^9648782^7063410^~Moss Lobe 4 ~-0.22 ~0 ~-0.2 ~0 ~160 ~0 ~0.36 ~0.075 ~0.3 ~0 Moss Clump Green ~#335419ff ~0.300 Sphere
+4^7418354^7063410^~Moss Lobe 5 ~0.33 ~0 ~-0.05 ~0 ~200 ~0 ~0.28 ~0.07 ~0.26 ~0 Moss Clump Green ~#335419ff ~0.300 Sphere
+4^9110326^7063410^~Moss Lobe 6 ~-0.05 ~0 ~0.3 ~0 ~250 ~0 ~0.3 ~0.065 ~0.24 ~0 Moss Clump Green ~#335419ff ~0.300 Sphere
+4^2986780^7063410^~Moss Lobe 7 ~0.02 ~0 ~-0.02 ~0 ~300 ~0 ~0.3 ~0.16 ~0.28 ~0 Moss Clump Green ~#335419ff ~0.300 Sphere
+4^5049063^7063410^~Moss Lobe 8 ~-0.34 ~0 ~0 ~0 ~330 ~0 ~0.22 ~0.06 ~0.22 ~0 Moss Clump Green ~#335419ff ~0.300 Sphere
+3^2275196^7429730^~Moss Clump ~-4.45 ~12.05 ~3.55 ~0 ~140 ~0 ~0.8 ~1.5 ~0.8
+4^7662347^2275196^~Moss Lobe 0 ~0 ~0 ~0 ~0 ~9.999999 ~0 ~0.62 ~0.11 ~0.55 ~0 Moss Clump Green ~#335419ff ~0.300 Sphere
+4^6095187^2275196^~Moss Lobe 1 ~0.24 ~0 ~0.12 ~0 ~40.0000038 ~0 ~0.42 ~0.09 ~0.36 ~0 Moss Clump Green ~#335419ff ~0.300 Sphere
+4^1577638^2275196^~Moss Lobe 2 ~-0.26 ~0 ~0.15 ~0 ~75 ~0 ~0.38 ~0.08 ~0.44 ~0 Moss Clump Green ~#335419ff ~0.300 Sphere
+4^0280001^2275196^~Moss Lobe 3 ~0.18 ~0 ~-0.24 ~0 ~120.000008 ~0 ~0.44 ~0.1 ~0.34 ~0 Moss Clump Green ~#335419ff ~0.300 Sphere
+4^1769658^2275196^~Moss Lobe 4 ~-0.22 ~0 ~-0.2 ~0 ~160 ~0 ~0.36 ~0.075 ~0.3 ~0 Moss Clump Green ~#335419ff ~0.300 Sphere
+4^4682773^2275196^~Moss Lobe 5 ~0.33 ~0 ~-0.05 ~0 ~200 ~0 ~0.28 ~0.07 ~0.26 ~0 Moss Clump Green ~#335419ff ~0.300 Sphere
+4^1763243^2275196^~Moss Lobe 6 ~-0.05 ~0 ~0.3 ~0 ~250 ~0 ~0.3 ~0.065 ~0.24 ~0 Moss Clump Green ~#335419ff ~0.300 Sphere
+4^0797934^2275196^~Moss Lobe 7 ~0.02 ~0 ~-0.02 ~0 ~300 ~0 ~0.3 ~0.16 ~0.28 ~0 Moss Clump Green ~#335419ff ~0.300 Sphere
+4^8680282^2275196^~Moss Lobe 8 ~-0.34 ~0 ~0 ~0 ~330 ~0 ~0.22 ~0.06 ~0.22 ~0 Moss Clump Green ~#335419ff ~0.300 Sphere
+3^2856721^7429730^~Moss Clump ~-6.55 ~12.05 ~3.5 ~0 ~260 ~0 ~0.6 ~1.5 ~0.6
+4^5169872^2856721^~Moss Lobe 0 ~0 ~0 ~0 ~0 ~9.999999 ~0 ~0.62 ~0.11 ~0.55 ~0 Moss Clump Green ~#335419ff ~0.300 Sphere
+4^0121011^2856721^~Moss Lobe 1 ~0.24 ~0 ~0.12 ~0 ~40.0000038 ~0 ~0.42 ~0.09 ~0.36 ~0 Moss Clump Green ~#335419ff ~0.300 Sphere
+4^5459236^2856721^~Moss Lobe 2 ~-0.26 ~0 ~0.15 ~0 ~75 ~0 ~0.38 ~0.08 ~0.44 ~0 Moss Clump Green ~#335419ff ~0.300 Sphere
+4^0762409^2856721^~Moss Lobe 3 ~0.18 ~0 ~-0.24 ~0 ~120.000008 ~0 ~0.44 ~0.1 ~0.34 ~0 Moss Clump Green ~#335419ff ~0.300 Sphere
+4^1658154^2856721^~Moss Lobe 4 ~-0.22 ~0 ~-0.2 ~0 ~160 ~0 ~0.36 ~0.075 ~0.3 ~0 Moss Clump Green ~#335419ff ~0.300 Sphere
+4^5493595^2856721^~Moss Lobe 5 ~0.33 ~0 ~-0.05 ~0 ~200 ~0 ~0.28 ~0.07 ~0.26 ~0 Moss Clump Green ~#335419ff ~0.300 Sphere
+4^3497879^2856721^~Moss Lobe 6 ~-0.05 ~0 ~0.3 ~0 ~250 ~0 ~0.3 ~0.065 ~0.24 ~0 Moss Clump Green ~#335419ff ~0.300 Sphere
+4^8701279^2856721^~Moss Lobe 7 ~0.02 ~0 ~-0.02 ~0 ~300 ~0 ~0.3 ~0.16 ~0.28 ~0 Moss Clump Green ~#335419ff ~0.300 Sphere
+4^3141580^2856721^~Moss Lobe 8 ~-0.34 ~0 ~0 ~0 ~330 ~0 ~0.22 ~0.06 ~0.22 ~0 Moss Clump Green ~#335419ff ~0.300 Sphere
+3^1501120^7429730^~Sluice Dressing ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+4^9281403^1501120^~Sluice Iron Band Low ~-12.4 ~4.2 ~17.2 ~0 ~0 ~0 ~1.27 ~0.14 ~1.67 ~0 SG_Iron ~#383633ff ~0.400 ~0.800 Cube
+4^0137967^1501120^~Sluice Iron Band High ~-12.4 ~6.2 ~17.2 ~0 ~0 ~0 ~1.27 ~0.14 ~1.67 ~0 SG_Iron ~#383633ff ~0.400 ~0.800 Cube
+4^2716235^1501120^~Sluice Iron Strap Front ~-12.4 ~5.2 ~16.39 ~0 ~0 ~0 ~1.27 ~2.45 ~0.06 ~0 SG_Iron ~#383633ff ~0.400 ~0.800 Cube
+4^5811948^1501120^~Sluice Iron Strap Back ~-12.4 ~5.2 ~18.01 ~0 ~0 ~0 ~1.27 ~2.45 ~0.06 ~0 SG_Iron ~#383633ff ~0.400 ~0.800 Cube
+4^5949031^1501120^~Sluice Timber Cap ~-12.4 ~6.47 ~17.2 ~0 ~0 ~0 ~1.4 ~0.12 ~1.8 ~0 SG_Timber ~#8f6640ff SG Plank Grain ~0.450 Cube
+4^9750183^1501120^~Gasket Brass Flange ~-11.775 ~5.2 ~17.2 ~0 ~0 ~90 ~1.18 ~0.045 ~1.18 ~0 SG_OfficialBrass ~#b88f47ff ~0.750 ~0.900 Cylinder
+4^3229527^1501120^~Gasket Bolt 0 ~-11.72 ~5.2 ~17.73 ~0 ~0 ~0 ~0.07 ~0.07 ~0.07 ~0 SG_Iron ~#383633ff ~0.400 ~0.800 Sphere
+4^3906835^1501120^~Gasket Bolt 1 ~-11.72 ~5.57476664 ~17.5747662 ~0 ~0 ~0 ~0.07 ~0.07 ~0.07 ~0 SG_Iron ~#383633ff ~0.400 ~0.800 Sphere
+4^1127954^1501120^~Gasket Bolt 2 ~-11.72 ~5.73 ~17.2 ~0 ~0 ~0 ~0.07 ~0.07 ~0.07 ~0 SG_Iron ~#383633ff ~0.400 ~0.800 Sphere
+4^5704863^1501120^~Gasket Bolt 3 ~-11.72 ~5.57476664 ~16.8252335 ~0 ~0 ~0 ~0.07 ~0.07 ~0.07 ~0 SG_Iron ~#383633ff ~0.400 ~0.800 Sphere
+4^1272304^1501120^~Gasket Bolt 4 ~-11.72 ~5.2 ~16.67 ~0 ~0 ~0 ~0.07 ~0.07 ~0.07 ~0 SG_Iron ~#383633ff ~0.400 ~0.800 Sphere
+4^3062067^1501120^~Gasket Bolt 5 ~-11.72 ~4.82523346 ~16.8252335 ~0 ~0 ~0 ~0.07 ~0.07 ~0.07 ~0 SG_Iron ~#383633ff ~0.400 ~0.800 Sphere
+4^9952882^1501120^~Gasket Bolt 6 ~-11.72 ~4.67 ~17.2 ~0 ~0 ~0 ~0.07 ~0.07 ~0.07 ~0 SG_Iron ~#383633ff ~0.400 ~0.800 Sphere
+4^3905349^1501120^~Gasket Bolt 7 ~-11.72 ~4.82523346 ~17.5747662 ~0 ~0 ~0 ~0.07 ~0.07 ~0.07 ~0 SG_Iron ~#383633ff ~0.400 ~0.800 Sphere
+4^7043497^1501120^~Sluice Outlet Pipe ~-12.4 ~3.45 ~17.2 ~0 ~0 ~0 ~0.42 ~0.6 ~0.42 ~0 SG_Iron ~#383633ff ~0.400 ~0.800 Cylinder
+4^7676158^1501120^~Sluice Valve Stem ~-12.4 ~6.7 ~17.2 ~0 ~0 ~0 ~0.06 ~0.14 ~0.06 ~0 SG_Iron ~#383633ff ~0.400 ~0.800 Cylinder
+4^3956600^1501120^~Sluice Valve Wheel ~-12.4 ~6.86 ~17.2 ~0 ~0 ~0 ~0.55 ~0.025 ~0.55 ~0 SG_OfficialBrass ~#b88f47ff ~0.750 ~0.900 Cylinder
+2^2484445^0319498^~Rain Mast ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+3^9031035^2484445^~Mast Platform ~0 ~11.5 ~48 ~0 ~0 ~0 ~10 ~1 ~10 ~0 old weathered wooden walkway planks, rai ~#dbccb8ff tex ~0.380 Cube BoxCollider
+3^5516391^2484445^~Mast Trunk ~0 ~5.5 ~48 ~0 ~0 ~0 ~3 ~6 ~3 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cylinder
+3^7707188^2484445^~Mast Housing ~0 ~13 ~48 ~0 ~0 ~0 ~2 ~2 ~2 ~0 SG_WreckHullMetal ~#ffffffff SG_Tex_RivetedHull ~0.340 ~0.480 Cube BoxCollider Graftable Permit Role ~ Next Hint ~ Label ~clay housing Kind ~clay Reach Bonus ~0
+3^9178946^2484445^~Climb Far Anchor ~4.9 ~13.3 ~44.85 ~0 ~0 ~0 ~0.5 ~2.6 ~0.5 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider Graftable Permit Role ~ Next Hint ~ Label ~anchor post Kind ~timber Reach Bonus ~0
+3^5841196^2484445^~Mast Pole ~0 ~19 ~48 ~0 ~0 ~0 ~0.6 ~6 ~0.6 ~0 SG_Iron ~#383633ff ~0.400 ~0.800 Cylinder BoxCollider Center ~5.96046448e-8 ~0 ~-8.940697e-8 Size ~1.00000012 ~2 ~1.00000024
+3^1725297^2484445^~MirrorHub ~0 ~24 ~48 ~0 ~0 ~0 ~1 ~1 ~1
+4^8597085^1725297^~Mirror Panel 1 ~1.7 ~0 ~0 ~0 ~0 ~12 ~0.15 ~2.4 ~1.5 ~0 SG_Mirror ~#d9d1bdff ~0.950 ~0.900 Cube
+4^5290040^1725297^~Mirror Panel 2 ~1.04094976e-16 ~0 ~1.7 ~0 ~270 ~12 ~0.15 ~2.4 ~1.5 ~0 SG_Mirror ~#d9d1bdff ~0.950 ~0.900 Cube
+4^4925213^1725297^~Mirror Panel 3 ~-1.7 ~0 ~2.08189952e-16 ~0 ~180 ~12 ~0.15 ~2.4 ~1.5 ~0 SG_Mirror ~#d9d1bdff ~0.950 ~0.900 Cube
+4^6126535^1725297^~Mirror Panel 4 ~-3.12284928e-16 ~0 ~-1.7 ~0 ~90 ~12 ~0.15 ~2.4 ~1.5 ~0 SG_Mirror ~#d9d1bdff ~0.950 ~0.900 Cube
+3^1465517^2484445^~Seed Lamp 1 ~1.1 ~21.8 ~48 ~0 ~0 ~0 ~0.45 ~0.45 ~0.45 ~0 SG_Resin ~#ff9e2eff ~0.800 Sphere
+3^2993084^2484445^~Seed Lamp 2 ~-0.55 ~21.8 ~48.95263 ~0 ~0 ~0 ~0.45 ~0.45 ~0.45 ~0 SG_Resin ~#ff9e2eff ~0.800 Sphere
+3^4471509^2484445^~Seed Lamp 3 ~-0.55 ~21.8 ~47.04737 ~0 ~0 ~0 ~0.45 ~0.45 ~0.45 ~0 SG_Resin ~#ff9e2eff ~0.800 Sphere
+3^9363625^2484445^~MastArrival ~0 ~13.5 ~48 ~0 ~0 ~0 ~1 ~1 ~1 BoxCollider Center ~0 ~0 ~0 Size ~9 ~3 ~9 RainMast Spin Speed ~25 Gondola Z ~48 Next Scene ~Calyx Center Card Time ~7 Gondola Y ~12.05 Gondola X ~6.4 Fork GraftingFork Player Mara Hub MirrorHub Hud Hud
+3^4550174^2484445^~Mast Beacon Light ~0 ~22.5 ~48 ~0 ~0 ~0 ~1 ~1 ~1 Light Type Point Color ~#ffcc57 Intensity ~7.40 Range ~34.0 Shadows Shadow Type None
+3^0420178^2484445^~Cable Gondola ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+4^5011358^0420178^~Gondola Floor ~6.4 ~11.9 ~48 ~0 ~0 ~0 ~2.4 ~0.2 ~2.6 ~0 old weathered wooden walkway planks, rai ~#dbccb8ff tex ~0.380 Cube BoxCollider
+4^8902564^0420178^~Gondola Back Wall ~7.55 ~13.1 ~48 ~0 ~0 ~0 ~0.12 ~2.3 ~2.6 ~0 old weathered wooden walkway planks, rai ~#dbccb8ff tex ~0.380 Cube BoxCollider
+4^7048185^0420178^~Gondola Side N ~6.4 ~13.1 ~49.25 ~0 ~0 ~0 ~2.4 ~2.3 ~0.12 ~0 old weathered wooden walkway planks, rai ~#dbccb8ff tex ~0.380 Cube BoxCollider
+4^7243610^0420178^~Gondola Side S ~6.4 ~13.1 ~46.75 ~0 ~0 ~0 ~2.4 ~2.3 ~0.12 ~0 old weathered wooden walkway planks, rai ~#dbccb8ff tex ~0.380 Cube BoxCollider
+4^4301695^0420178^~Gondola Roof ~6.4 ~14.3 ~48 ~0 ~0 ~0 ~2.7 ~0.15 ~2.9 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube BoxCollider Center ~0 ~0 ~0 Size ~1 ~1 ~0.99999994
+4^2049727^0420178^~Gondola Window N ~6.6 ~13.5 ~49.32 ~0 ~0 ~0 ~1.4 ~0.7 ~0.04 ~0 SG_Resin ~#ff9e2eff ~0.800 Cube
+4^2949794^0420178^~Gondola Window S ~6.6 ~13.5 ~46.68 ~0 ~0 ~0 ~1.4 ~0.7 ~0.04 ~0 SG_Resin ~#ff9e2eff ~0.800 Cube
+4^2758363^0420178^~Gondola Hanger ~6.4 ~15 ~48 ~0 ~0 ~0 ~0.12 ~0.7 ~0.12 ~0 SG_Hull ~#9ea399ff ~0.550 ~0.400 Cylinder
+4^8119222^0420178^~Gondola Cable East ~38.2 ~24.85 ~48 ~0 ~0 ~286.052429 ~0.07 ~33.0902176 ~0.07 ~0 SG_VineRope ~#386629ff ~0.300 Cylinder
+4^6530610^0420178^~Gondola Cable Mast ~3.2 ~18.6 ~48 ~0 ~0 ~227.815552 ~0.07 ~4.31856441 ~0.07 ~0 SG_VineRope ~#386629ff ~0.300 Cylinder
+4^1886968^0420178^~Gondola Lamp ~6.4 ~13.9 ~48 ~0 ~0 ~0 ~1 ~1 ~1 Light Type Point Color ~#ffa64d Intensity ~3.40 Range ~16.0 Shadows Shadow Type None
+4^0360110^0420178^~GondWinTop ~6.6 ~13.85 ~49.32 ~0 ~0 ~0 ~1.47 ~0.07 ~0.11 ~0 SG_FreshTimber ~#6b5740ff ~0.250 Cube
+4^2699441^0420178^~GondWinBot ~6.6 ~13.15 ~49.32 ~0 ~0 ~0 ~1.47 ~0.07 ~0.11 ~0 SG_FreshTimber ~#6b5740ff ~0.250 Cube
+4^5817327^0420178^~GondWinL ~5.9 ~13.5 ~49.32 ~0 ~0 ~0 ~0.07 ~0.7 ~0.11 ~0 SG_FreshTimber ~#6b5740ff ~0.250 Cube
+4^1962136^0420178^~GondWinR ~7.3 ~13.5 ~49.32 ~0 ~0 ~0 ~0.07 ~0.7 ~0.11 ~0 SG_FreshTimber ~#6b5740ff ~0.250 Cube
+4^9222249^0420178^~GondWinMulV ~6.6 ~13.5 ~49.32 ~0 ~0 ~0 ~0.05 ~0.7 ~0.11 ~0 SG_FreshTimber ~#6b5740ff ~0.250 Cube
+4^9092558^0420178^~GondWinMulH ~6.6 ~13.5 ~49.32 ~0 ~0 ~0 ~1.4 ~0.05 ~0.11 ~0 SG_FreshTimber ~#6b5740ff ~0.250 Cube
+4^1373076^0420178^~GondWinTop ~6.6 ~13.85 ~46.68 ~0 ~0 ~0 ~1.47 ~0.07 ~0.11 ~0 SG_FreshTimber ~#6b5740ff ~0.250 Cube
+4^3972216^0420178^~GondWinBot ~6.6 ~13.15 ~46.68 ~0 ~0 ~0 ~1.47 ~0.07 ~0.11 ~0 SG_FreshTimber ~#6b5740ff ~0.250 Cube
+4^0287070^0420178^~GondWinL ~5.9 ~13.5 ~46.68 ~0 ~0 ~0 ~0.07 ~0.7 ~0.11 ~0 SG_FreshTimber ~#6b5740ff ~0.250 Cube
+4^0937464^0420178^~GondWinR ~7.3 ~13.5 ~46.68 ~0 ~0 ~0 ~0.07 ~0.7 ~0.11 ~0 SG_FreshTimber ~#6b5740ff ~0.250 Cube
+4^2992965^0420178^~GondWinMulV ~6.6 ~13.5 ~46.68 ~0 ~0 ~0 ~0.05 ~0.7 ~0.11 ~0 SG_FreshTimber ~#6b5740ff ~0.250 Cube
+4^1585769^0420178^~GondWinMulH ~6.6 ~13.5 ~46.68 ~0 ~0 ~0 ~1.4 ~0.05 ~0.11 ~0 SG_FreshTimber ~#6b5740ff ~0.250 Cube
+3^8650805^2484445^~Climb Bridge Rest ~4.9 ~12.45 ~45.6 ~0 ~0 ~0 ~0.5 ~0.9 ~0.5 ~0 SG_Iron ~#383633ff ~0.400 ~0.800 Cube BoxCollider
+2^2557990^0319498^~Jungle Basin ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+3^1814508^2557990^~Basalt Cliff 1 ~0 ~35 ~95 ~0 ~0 ~0 ~180 ~80 ~8 ~0 wet dark basalt rock surface, rough, pat ~#c7c7c7ff tex ~0.550 ~1.000 Cube
+3^7667055^2557990^~Basalt Cliff 2 ~0 ~35 ~-55 ~0 ~0 ~0 ~180 ~80 ~8 ~0 wet dark basalt rock surface, rough, pat ~#c7c7c7ff tex ~0.550 ~1.000 Cube
+3^7694066^2557990^~Basalt Cliff 3 ~75 ~35 ~20 ~0 ~0 ~0 ~8 ~80 ~160 ~0 wet dark basalt rock surface, rough, pat ~#c7c7c7ff tex ~0.550 ~1.000 Cube
+3^4893407^2557990^~Basalt Cliff 4 ~-70 ~35 ~20 ~0 ~0 ~0 ~8 ~80 ~160 ~0 wet dark basalt rock surface, rough, pat ~#c7c7c7ff tex ~0.550 ~1.000 Cube
+2^4523110^0319498^~Jungle Dressing ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+3^4327557^4523110^~Rail Post Template ~0 ~-60 ~0 ~0 ~0 ~0 ~0.08 ~0.45 ~0.08 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cylinder
+3^8813380^4523110^~Rope Rail 5 L ~-1.2 ~12.85 ~12.5 ~90 ~0 ~0 ~0.05 ~7.5 ~0.05 ~0 SG_VineRope ~#386629ff ~0.300 Cylinder
+3^2336336^4523110^~Rope Rail 5 R ~1.2 ~12.85 ~12.5 ~90 ~0 ~0 ~0.05 ~7.5 ~0.05 ~0 SG_VineRope ~#386629ff ~0.300 Cylinder
+3^2397965^4523110^~Rope Rail 30 L ~-1.2 ~12.85 ~36.5 ~90 ~0 ~0 ~0.05 ~6.5 ~0.05 ~0 SG_VineRope ~#386629ff ~0.300 Cylinder
+3^0840794^4523110^~Rope Rail 30 R ~1.2 ~12.85 ~36.5 ~90 ~0 ~0 ~0.05 ~6.5 ~0.05 ~0 SG_VineRope ~#386629ff ~0.300 Cylinder
+3^6329672^4523110^~Rail Posts ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+4^2172371^6329672^~Rail Post Template ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1 Cylinder ~0 SG_Bark (Instanced) Instanced Lit AlphaClip ~0 BaseColor ~#573d29ff BaseMap SG Bark Grain Tiling ~1 ~1 Offset ~0 ~0 Blend ~0 BumpMap Tiling ~1 ~1 Offset ~0 ~0 BumpScale ~1 Cull ~2 Cutoff ~0.500 EmissionColor ~#000000ff EmissionMap Tiling ~1 ~1 Offset ~0 ~0 MetallicGlossMap Tiling ~1 ~1 Offset ~0 ~0 OcclusionMap Tiling ~1 ~1 Offset ~0 ~0 OcclusionStrength ~1.000 QueueOffset ~0 ~0.550 SpecColor SpecGlossMap Tiling ~1 ~1 Offset ~0 ~0 ~0 WorkflowMode ~1 _EMISSION ~0 InstancedMeshRenderer Count ~24 Update Once Graph Place Copies Draws all 24 copies Graph Properties Copies Rail_Posts_Rail_Post_Template_Transforms
+3^5706340^4523110^~Wreck Lantern Light ~-2.6 ~13.2 ~1.5 ~0 ~0 ~0 ~1 ~1 ~1 Light Type Point Color ~#ff9e40 Intensity ~3.40 Range ~16.0 Shadows Shadow Type None
+3^0803830^4523110^~Wreck Lantern ~-2.6 ~12.14 ~1.5 ~0 ~0 ~0 ~0.22 ~0.28 ~0.22 ~0 SG_Resin ~#ff9e2eff ~0.800 Sphere
+3^6141872^4523110^~Resin Bloom Glow ~-15.25 ~5.3 ~10 ~0 ~0 ~0 ~1 ~1 ~1 Light Type Point Color ~#ff9e40 Intensity ~1.20 Range ~5.0 Shadows Shadow Type None
+3^3195308^4523110^~Living Vine Glow ~-1 ~13.3 ~19.4 ~0 ~0 ~0 ~1 ~1 ~1 Light Type Point Color ~#73e06b Intensity ~0.85 Range ~4.0 Shadows Shadow Type None
+3^5271290^4523110^~Gasket Glow ~-11.2 ~5.2 ~17.2 ~0 ~0 ~0 ~1 ~1 ~1 Light Type Point Color ~#ff6626 Intensity ~1.20 Range ~5.0 Shadows Shadow Type None
+3^9007207^4523110^~Lift Bladder Glow ~-5.2 ~2.6 ~46.3 ~0 ~0 ~0 ~1 ~1 ~1 Light Type Point Color ~#ff6626 Intensity ~3.40 Range ~16.0 Shadows Shadow Type None
+3^4945688^4523110^~Jungle Trees ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+4^3464766^4945688^~TallJungle ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1 TallJungle ~0 8dda7c72b1e3e144ea76cde8cf88e070 (Instanced) Instanced glTF Metallic Roughness AlphaClip ~0 Blend ~0 Cull ~2 QueueOffset ~0 ~0 WorkflowMode ~1 _CLEARCOAT ~0 _EMISSIVE ~1 alphaCutoff baseColorFactor ~#ffffffff baseColorTexture barks_1_88905904a57212c438ca1835b9c2ff83 Tiling ~1 ~4 Offset ~0 ~0 baseColorTexture_Rotation ~0 ~0 ~0 ~0 W baseColorTexture_texCoord ~0 clearcoatFactor clearcoatRoughnessFactor clearcoatRoughnessTexture Tiling ~1 ~1 Offset ~0 ~0 clearcoatRoughnessTexture_Rotation ~0 ~0 ~0 ~0 W clearcoatRoughnessTexture_texCoord ~0 clearcoatTexture Tiling ~1 ~1 Offset ~0 ~0 clearcoatTexture_Rotation ~0 ~0 ~0 ~0 W clearcoatTexture_texCoord ~0 emissiveFactor ~#000000ff emissiveTexture Tiling ~1 ~1 Offset ~0 ~0 emissiveTexture_Rotation ~0 ~0 ~0 ~0 W emissiveTexture_texCoord ~0 metallicFactor metallicRoughnessTextur
+2^7349460^0319498^~Graftwright's Cache ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+3^7798669^7349460^~Cache Crate ~-3.3 ~12.3 ~-4.3 ~0 ~20.0000019 ~0 ~0.9 ~0.6 ~0.6 ~0 SG_AgedCrateWood ~#ffffffff SG_Tex_AgedCrate ~0.250 Cube BoxCollider
+3^4292170^7349460^~Graftwright Tool Roll ~-3.3 ~12.68 ~-4.3 ~0 ~20 ~90 ~0.22 ~0.38 ~0.22 ~0 SG_Leather ~#381f12ff ~0.400 Cylinder BoxCollider Center ~5.96046661e-8 ~2.41645074e-15 ~-8.940697e-8 Size ~1.00000036 ~2.00000048 ~1.00000036 Interactable Reach ~2.6 Action Id ~toolRoll Text ~ Director Spent District Ending Spent Show Fork GraftingFork
+3^2100217^7349460^~Tool Roll Lashing ~-3.50673246 ~12.68 ~-4.224756 ~0 ~20 ~90 ~0.24 ~0.025 ~0.24 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cylinder
+3^3083302^7349460^~Tool Roll Lashing ~-3.09326768 ~12.68 ~-4.37524462 ~0 ~20 ~90 ~0.24 ~0.025 ~0.24 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cylinder
+3^9570320^7349460^~Tool Roll Knot ~-3.3 ~12.82 ~-4.3 ~0 ~0 ~0 ~0.09 ~0.06 ~0.09 ~0 SG_Anchor ~#9edb61ff ~0.500 Sphere
+3^0083389^7349460^~Pruning Tine ~-3.55 ~12.66 ~-4.12 ~80.00003 ~20.000001900491668425 ~0.015 ~0.16 ~0.015 ~0 SG_Iron ~#383633ff ~0.400 ~0.800 Cylinder
+3^0811016^7349460^~Pruning Tine ~-3.43 ~12.66 ~-4.12 ~80.00003 ~20.000001900491668425 ~0.015 ~0.16 ~0.015 ~0 SG_Iron ~#383633ff ~0.400 ~0.800 Cylinder
+3^3448642^7349460^~Pruning Tine ~-3.31 ~12.66 ~-4.12 ~80.00003 ~20.000001900491668425 ~0.015 ~0.16 ~0.015 ~0 SG_Iron ~#383633ff ~0.400 ~0.800 Cylinder
+3^9087253^7349460^~Cache Lantern ~-2.95 ~12.75 ~-4.4 ~0 ~0 ~0 ~0.14 ~0.18 ~0.14 ~0 SG_Resin ~#ff9e2eff ~0.800 Sphere Light Type Point Color ~#ffa64d Intensity ~3.40 Range ~16.0 Shadows Shadow Type None
+3^2904231^7349460^~Chalk Graft Mark ~-3.3 ~12.62 ~-4.61 ~-4.26886828e-7 ~20.0000019 ~35 ~0.35 ~0.04 ~0.01 ~0 SG_Chalk ~#d9d6ccff ~0.050 Cube
+3^9275450^7349460^~Chalk Graft Mark ~-3.3 ~12.62 ~-4.61 ~4.26886828e-7 ~20.0000019 ~325 ~0.35 ~0.04 ~0.01 ~0 SG_Chalk ~#d9d6ccff ~0.050 Cube
+1^6961432^^~Mara ~-0.674138069 ~12.05 ~2.87103462 ~0 ~0 ~0 ~1 ~1 ~1 CharacterController Center ~0 ~0.9 ~0 Radius ~0.35 Height ~1.8 Slope Limit ~50 Step Offset ~0.45 Skin Width ~0.08 Min Move Distance ~0.001 Detect Collisions Enable Overlap Recovery Velocity ~0 ~0 ~0 Is Grounded Collision Flags None FirstPersonController Jump Height ~1.2 Run Speed ~6.5 Gravity ~20 Touch Look Sensitivity ~0.15 Fall Limit Y ~0.8 Walk Speed ~4 Mouse Sensitivity ~0.12 Touch Controls Hud Hud Vitality Vitality Cam Camera GraftingFork Reach ~2.4 Civic Permits Sight Range ~9 Carry Over Start Resin ~3 Sample Life ~20 Tank Capacity ~6 Probe Interval ~0.06 Writ Required Strand Grow Time ~1.4 Visuals ForkVisuals Vitality Vitality Fork Model Grafting Fork Lift ResinLift Cam Camera Sluice SluiceDrain Strand Template Graft Strand Template Hud Hud Sfx Sfx Sample Glow Sample Glow Wither Template Withered Strand T
+2^5777074^6961432^~Rain ~0 ~14 ~3 ~-0.000005008956 ~180 ~180 ~1 ~1 ~1 ParticleSystem Sorting Layer Default Order in Layer ~0 Render Mode Stretched Billboard ParticleMaterial Particle (Unlit) Read-only. Use “Edit Material” below to make an editable copy. Transparent Blend Mode Additive Color Mode Multiply ~#ffffffff Default-Particle Emission Emission Color ~#000000ff Emission Map Edit Material
+2^21^6961432^~Camera ~0 ~1.65 ~0010017912200381469727 ~5.499442e-8 ~1.19624972 ~1.1962502 ~1.19624949 Camera Render Mode 3D Background Type Skybox Culling Mask Mixed… Projection Perspective Field of View ~60 Clipping Near ~0.3 Clipping Far ~1000 ~0 Viewport Rect ~0 ~0 ~1 W ~1 H Occlusion Culling HDR MSAA Dynamic Resolution Target Display ~0 Align To View Align View To Camera AudioListener
+3^8116665^21^~Grafting Fork ~0.3 ~-0.3 ~0.55 ~0 ~354 ~0 ~0.835945666 ~0.835945666 ~0.835945666
+4^3323849^8116665^~Fork Handle ~0 ~0 ~0 ~90 ~0 ~0 ~0.04 ~0.16 ~0.04 ~0 old weathered wooden walkway planks, rai ~#dbccb8ff tex ~0.380 Cylinder
+4^6032818^8116665^~Fork Yoke ~0 ~0 ~0.17 ~0 ~0 ~0 ~0.11 ~0.025 ~0.03 ~0 SG_Hull ~#9ea399ff ~0.550 ~0.400 Cube
+4^9167333^8116665^~Tine A ~-0.045 ~0 ~0.27 ~90 ~0 ~0 ~0.012 ~0.1 ~0.012 ~0 SG_Hull ~#9ea399ff ~0.550 ~0.400 Cylinder
+4^1185195^8116665^~Tine B ~0.045 ~0 ~0.27 ~90 ~0 ~0 ~0.012 ~0.1 ~0.012 ~0 SG_Hull ~#9ea399ff ~0.550 ~0.400 Cylinder
+4^0787478^8116665^~Sample Glow ~0 ~0.016 ~0.305 ~0 ~0 ~0 ~0.085 ~0.085 ~0.085 ~0 SG_Anchor ~#9edb61ff ~0.500 Sphere
+5^2454847^0787478^~StemCutBase ~-0.06 ~-0.58 ~-0.14 ~24.0000038 ~12 ~342 ~0.14 ~0.03 ~0.14 ~0 SG_CutHeartwood ~#ffffffff SG_Tex_CutHeartwood ~0.180 Cylinder
+5^3652600^0787478^~StemSeg1 ~-0.02 ~-0.3 ~-0.06 ~22.0000019 ~9.999996 ~342 ~0.15 ~0.32 ~0.15 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cylinder
+5^2848579^0787478^~StemSeg2 ~0.08 ~0.12 ~0.06 ~14.0000019 ~18 ~334 ~0.12 ~0.32 ~0.12 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cylinder
+5^1957567^0787478^~StemSeg3 ~0.22 ~0.5 ~0.14 ~8.000001 ~24 ~324 ~0.085 ~0.28 ~0.085 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cylinder
+5^1821834^0787478^~TwigLeft ~-0.16 ~0.08 ~0.04 ~10.0000019 ~345 ~48 ~0.075 ~0.26 ~0.075 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cylinder
+5^3998657^0787478^~TwigRight ~0.26 ~0.24 ~0.04 ~348 ~20 ~298 ~0.07 ~0.24 ~0.07 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cylinder
+5^5426890^0787478^~Leaf_L1 ~-0.44 ~0.22 ~0.12 ~22.0000038 ~342 ~54.0000038 ~0.62 ~0.92 ~1 ~0 SG_BotanicalLeaf Unlit Transparent Blend Mode Alpha ~#d9e6d6ff SG_Tex_BotanicalLeaf Quad
+5^5791038^0787478^~Leaf_L2 ~-0.3 ~-0.12 ~0.06 ~14.000001 ~12 ~72 ~0.52 ~0.78 ~1 ~0 SG_BotanicalLeaf Unlit Transparent Blend Mode Alpha ~#d9e6d6ff SG_Tex_BotanicalLeaf Quad
+5^3302451^0787478^~Leaf_R1 ~0.54 ~0.36 ~0.06 ~342 ~22.0000019 ~302 ~0.6 ~0.9 ~1 ~0 SG_BotanicalLeaf Unlit Transparent Blend Mode Alpha ~#d9e6d6ff SG_Tex_BotanicalLeaf Quad
+5^5701436^0787478^~Leaf_R2 ~0.38 ~0.02 ~-0.04 ~348 ~344 ~284 ~0.5 ~0.76 ~1 ~0 SG_BotanicalLeaf Unlit Transparent Blend Mode Alpha ~#d9e6d6ff SG_Tex_BotanicalLeaf Quad
+5^8248234^0787478^~Leaf_TopA ~0.34 ~0.84 ~0.18 ~26.0000019 ~9.999999 ~332 ~0.56 ~0.86 ~1 ~0 SG_BotanicalLeaf Unlit Transparent Blend Mode Alpha ~#d9e6d6ff SG_Tex_BotanicalLeaf Quad
+5^5757058^0787478^~Leaf_TopB ~0.04 ~0.68 ~0.2 ~30.0000076 ~338 ~17.9999981 ~0.5 ~0.78 ~1 ~0 SG_BotanicalLeaf Unlit Transparent Blend Mode Alpha ~#d9e6d6ff SG_Tex_BotanicalLeaf Quad
+5^6440090^0787478^~Water Vial ~0.05 ~0.55 ~0 ~348 ~-5.4552963e-8 ~352 ~1.35 ~1.35 ~1.35
+6^9844822^6440090^~Vial Water ~0 ~-0.2 ~0 ~10.965 ~7.744001 ~9.376002 ~0.585 ~0.45 ~0.585 ~0 Vial Glow Water ~#0f6b80ff ~0.900 Cylinder
+6^4887092^6440090^~Vial Meniscus ~0 ~0.245 ~0 ~10.965 ~7.744001 ~9.376002 ~0.6 ~0.012 ~0.6 ~0 Vial Glow Water ~#0f6b80ff ~0.900 Cylinder
+6^1411266^6440090^~Vial Glass ~0 ~0 ~0 ~10.965 ~7.744001 ~9.376002 ~0.6 ~0.22 ~0.6 ~0 Vial Glass ~#9eccd1ff ~0.950 ~0.100 Cylinder
+6^2916104^6440090^~Vial Bulb ~0 ~-0.68 ~0 ~10.965 ~7.744001 ~9.376002 ~0.585 ~0.28 ~0.585 ~0 Vial Glass ~#9eccd1ff ~0.950 ~0.100 Sphere
+6^9323525^6440090^~Vial Brass Cap ~0 ~0.74 ~0 ~10.965 ~7.744001 ~9.376002 ~0.68 ~0.08 ~0.68 ~0 SG_OfficialBrass ~#b88f47ff ~0.750 ~0.900 Cylinder
+6^1580804^6440090^~Vial Stopper ~0 ~0.86 ~0 ~10.965 ~7.744001 ~9.376002 ~0.42 ~0.08 ~0.42 ~0 SG_Timber ~#8f6640ff SG Plank Grain ~0.450 Cylinder
+6^7806472^6440090^~Vial Brass Band ~0 ~-0.35 ~0 ~10.965 ~7.744001 ~9.376002 ~0.64 ~0.035 ~0.64 ~0 SG_OfficialBrass ~#b88f47ff ~0.750 ~0.900 Cylinder
+4^3305644^8116665^~Resin Glob ~0 ~0.016 ~0.175 ~0 ~0 ~0 ~0.028 ~0.022 ~0.028 ~0 SG_ResinGoo_Small Resin Goo CoreGlow ~#8c3305ff DeepColor ~#6b2605ff Gloss ~0.98 WobbleAmount ~0.015 WobbleScale ~8 WobbleSpeed ~0.5 Sphere
+5^2319671^3305644^~YokeBead ~0 ~0.12 ~0 ~24.0000019 ~37.9999962 ~20.0000019 ~0.65 ~0.65 ~0.65 ~0 SG_YokeResinBead ~#d17019ff ~0.850 Cube
+5^1066924^3305644^~YokeRim ~0 ~-0.22 ~0 ~0 ~0 ~0 ~0.92 ~0.3 ~0.92 ~0 SG_OfficialBrass ~#b88f47ff ~0.750 ~0.900 Cube
+1^4639060^^~Graft Strand Template ~0 ~-50 ~0 ~0 ~0 ~0 ~0.07 ~1 ~0.07 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cylinder
+1^8060992^^~Withered Strand Template ~0 ~-50 ~0 ~0 ~0 ~0 ~0.07 ~1 ~0.07 ~0 SG_WitheredVine ~#4c3017ff ~0.150 Cylinder
+1^5750341^^~Storm ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1 AudioSource Is Playing Loop Max Distance ~500 Min Distance ~1 Mute Pitch ~1 Play On Awake Time ~0 Volume ~1 Spatial Blend ~0 Clip StormFx Max Gap ~15 Min Gap ~6 Flash Strength ~4 Sun Directional Light Sfx Sfx Rain Clip Rain (1) Loop
+1^0304189^^~Sap and Resin ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+2^7967514^0304189^~ResinBloom ~3.2 ~12 ~3.6 ~0 ~0 ~0 ~1 ~1 ~1 BoxCollider Center ~0 ~0.45 ~0 Size ~0.9 ~0.9 ~0.9 StaysDrained
+3^3368835^7967514^~Bloom Sac ~0 ~0.5 ~0 ~0 ~0 ~0 ~0.42 ~0.36 ~0.42 ~0 SG_ResinGoo Resin Goo CoreGlow ~#8c3305ff DeepColor ~#6b2605ff Gloss ~0.98 WobbleAmount ~0.07 WobbleScale ~4 WobbleSpeed ~0.35 Sphere
+3^0420701^7967514^~Bloom Stem ~0 ~0.199999809 ~0 ~0 ~0 ~0 ~0.16 ~0.22 ~0.16 ~0 SG_Bark ~#c7ad8fff SG Bark Grain ~0.350 Cylinder
+3^9963803^7967514^~BloomBase ~0 ~0.1 ~0 ~0 ~0 ~0 ~0.55 ~0.22 ~0.55 ~0 thick wet forest moss carpet with small ~#f2ffe6ff tex ~0.550 ~1.000 Sphere
+3^1014306^7967514^~BloomFernCollar ~0 ~0.08 ~0 ~0 ~0 ~0 ~0.52 ~0.42 ~0.52
+4^0283842^1014306^~Fern_A2 ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+5^5677413^0283842^~Fern_A2_LOD0 ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+6^6717055^5677413^~Fern_A2_LOD0 (1) ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1 ~0 Fern glTF PBR (Metallic) Read-only. Use “Edit Material” below to make an editable copy. Alpha Cutoff ~0.500 ~#ffffffff ferns_albedo_2b119d7024d523941978270a3c642141 Roughness ~0.500 Edit Material Scene.005
+3^1352573^7967514^~BloomPetal_0 ~0.22 ~0.44 ~0 ~0 ~0 ~328 ~0.07 ~0.34 ~0.18 ~0 SG_Cloth_Ochre ~#9e7333ff ~0.200 Cube
+3^5968406^7967514^~BloomPetal_1 ~0.06798374 ~0.44 ~0.209232435 ~0 ~288 ~328 ~0.07 ~0.34 ~0.18 ~0 SG_Cloth_Ochre ~#9e7333ff ~0.200 Cube
+3^5369409^7967514^~BloomPetal_2 ~-0.177983746 ~0.44 ~0.129312754 ~8.53773656e-7 ~216 ~328 ~0.07 ~0.34 ~0.18 ~0 SG_Cloth_Ochre ~#9e7333ff ~0.200 Cube
+3^0539672^7967514^~BloomPetal_3 ~-0.177983746 ~0.44 ~-0.129312754 ~-8.53773656e-7 ~144 ~328 ~0.07 ~0.34 ~0.18 ~0 SG_Cloth_Ochre ~#9e7333ff ~0.200 Cube
+3^5752127^7967514^~BloomPetal_4 ~0.06798374 ~0.44 ~-0.209232435 ~0 ~71.99999 ~328 ~0.07 ~0.34 ~0.18 ~0 SG_Cloth_Ochre ~#9e7333ff ~0.200 Cube
+3^9140537^7967514^~BloomCrystalA ~0 ~0.48 ~0 ~18.0000038 ~35 ~24 ~0.22 ~0.3 ~0.22 ~0 SG_Resin ~#ff9e2eff ~0.800 Cube
+3^0089925^7967514^~BloomCrystalB ~0.08 ~0.44 ~-0.06 ~338 ~71.99999 ~340 ~0.16 ~0.24 ~0.16 ~0 SG_LanternGlass ~#ebb85cff ~0.800 Cube
+3^1467554^7967514^~BloomRoot_0 ~0.2 ~0.12 ~0 ~0 ~0 ~334 ~0.32 ~0.14 ~0.14 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube
+3^1773823^7967514^~BloomRoot_1 ~1.22464677e-17 ~0.12 ~0.2 ~0 ~270 ~334 ~0.32 ~0.14 ~0.14 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube
+3^8963554^7967514^~BloomRoot_2 ~-0.2 ~0.12 ~2.44929354e-17 ~0 ~180 ~334 ~0.32 ~0.14 ~0.14 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube
+3^8381376^7967514^~BloomRoot_3 ~-3.67394056e-17 ~0.12 ~-0.2 ~0 ~90 ~334 ~0.32 ~0.14 ~0.14 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube
+2^8267547^0304189^~ResinBloom ~-3.8 ~12 ~51.5 ~0 ~0 ~0 ~1 ~1 ~1 BoxCollider Center ~0 ~0.45 ~0 Size ~0.9 ~0.9 ~0.9 StaysDrained
+3^2163551^8267547^~Bloom Sac ~0 ~0.5 ~0 ~0 ~0 ~0 ~0.42 ~0.36 ~0.42 ~0 SG_ResinGoo Resin Goo CoreGlow ~#8c3305ff DeepColor ~#6b2605ff Gloss ~0.98 WobbleAmount ~0.07 WobbleScale ~4 WobbleSpeed ~0.35 Sphere
+3^0738207^8267547^~Bloom Stem ~0 ~0.199999809 ~0 ~0 ~0 ~0 ~0.16 ~0.22 ~0.16 ~0 SG_Bark ~#c7ad8fff SG Bark Grain ~0.350 Cylinder
+3^2978964^8267547^~BloomBase ~0 ~0.1 ~0 ~0 ~0 ~0 ~0.55 ~0.22 ~0.55 ~0 thick wet forest moss carpet with small ~#f2ffe6ff tex ~0.550 ~1.000 Sphere
+3^5237497^8267547^~BloomFernCollar ~0 ~0.08 ~0 ~0 ~0 ~0 ~0.52 ~0.42 ~0.52
+4^7201192^5237497^~Fern_A2 ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+5^8654761^7201192^~Fern_A2_LOD0 ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+6^0672177^8654761^~Fern_A2_LOD0 (1) ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1 ~0 Fern glTF PBR (Metallic) Read-only. Use “Edit Material” below to make an editable copy. Alpha Cutoff ~0.500 ~#ffffffff ferns_albedo_2b119d7024d523941978270a3c642141 Roughness ~0.500 Edit Material Scene.005
+3^6649969^8267547^~BloomPetal_0 ~0.22 ~0.44 ~0 ~0 ~0 ~328 ~0.07 ~0.34 ~0.18 ~0 SG_Cloth_Ochre ~#9e7333ff ~0.200 Cube
+3^2157430^8267547^~BloomPetal_1 ~0.06798374 ~0.44 ~0.209232435 ~0 ~288 ~328 ~0.07 ~0.34 ~0.18 ~0 SG_Cloth_Ochre ~#9e7333ff ~0.200 Cube
+3^2191412^8267547^~BloomPetal_2 ~-0.177983746 ~0.44 ~0.129312754 ~8.53773656e-7 ~216 ~328 ~0.07 ~0.34 ~0.18 ~0 SG_Cloth_Ochre ~#9e7333ff ~0.200 Cube
+3^0944118^8267547^~BloomPetal_3 ~-0.177983746 ~0.44 ~-0.129312754 ~-8.53773656e-7 ~144 ~328 ~0.07 ~0.34 ~0.18 ~0 SG_Cloth_Ochre ~#9e7333ff ~0.200 Cube
+3^8418422^8267547^~BloomPetal_4 ~0.06798374 ~0.44 ~-0.209232435 ~0 ~71.99999 ~328 ~0.07 ~0.34 ~0.18 ~0 SG_Cloth_Ochre ~#9e7333ff ~0.200 Cube
+3^9843031^8267547^~BloomCrystalA ~0 ~0.48 ~0 ~18.0000038 ~35 ~24 ~0.22 ~0.3 ~0.22 ~0 SG_Resin ~#ff9e2eff ~0.800 Cube
+3^3188488^8267547^~BloomCrystalB ~0.08 ~0.44 ~-0.06 ~338 ~71.99999 ~340 ~0.16 ~0.24 ~0.16 ~0 SG_LanternGlass ~#ebb85cff ~0.800 Cube
+3^6278367^8267547^~BloomRoot_0 ~0.2 ~0.12 ~0 ~0 ~0 ~334 ~0.32 ~0.14 ~0.14 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube
+3^8251153^8267547^~BloomRoot_1 ~1.22464677e-17 ~0.12 ~0.2 ~0 ~270 ~334 ~0.32 ~0.14 ~0.14 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube
+3^9577827^8267547^~BloomRoot_2 ~-0.2 ~0.12 ~2.44929354e-17 ~0 ~180 ~334 ~0.32 ~0.14 ~0.14 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube
+3^9796715^8267547^~BloomRoot_3 ~-3.67394056e-17 ~0.12 ~-0.2 ~0 ~90 ~334 ~0.32 ~0.14 ~0.14 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube
+2^0411579^0304189^~ResinPod ~-3.2 ~12 ~3.8 ~0 ~0 ~0 ~1 ~1 ~1 BoxCollider Center ~0 ~0.3 ~0 Size ~0.6 ~0.6 ~0.6 StaysDrained
+3^5779571^0411579^~Pod Husk ~0 ~0.14 ~0 ~0 ~0 ~0 ~0.34 ~0.24 ~0.34 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Sphere
+3^0975584^0411579^~Pod Resin ~0 ~0.3199997 ~0.100000143 ~0 ~0 ~0 ~0.2 ~0.22 ~0.1 ~0 SG_ResinGoo Resin Goo CoreGlow ~#8c3305ff DeepColor ~#6b2605ff Gloss ~0.98 WobbleAmount ~0.07 WobbleScale ~4 WobbleSpeed ~0.35 Sphere
+3^3098094^0411579^~PodCradle ~0 ~0.05 ~0 ~0 ~0 ~0 ~0.44 ~0.08 ~0.44 ~0 thick wet forest moss carpet with small ~#f2ffe6ff tex ~0.550 ~1.000 Cylinder
+3^6010354^0411579^~PodLeaves ~0 ~0.06 ~0 ~0 ~0 ~0 ~0.36 ~0.32 ~0.36
+4^8260862^6010354^~Fern_A2 ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+5^8091610^8260862^~Fern_A2_LOD0 ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+6^8664296^8091610^~Fern_A2_LOD0 (1) ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1 ~0 Fern glTF PBR (Metallic) Read-only. Use “Edit Material” below to make an editable copy. Alpha Cutoff ~0.500 ~#ffffffff ferns_albedo_2b119d7024d523941978270a3c642141 Roughness ~0.500 Edit Material Scene.005
+3^4129642^0411579^~PodSepal_0 ~0.16 ~0.22 ~0 ~0 ~0 ~334 ~0.06 ~0.24 ~0.14 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cube
+3^4279605^0411579^~PodSepal_1 ~9.797174e-18 ~0.22 ~0.16 ~0 ~270 ~334 ~0.06 ~0.24 ~0.14 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cube
+3^3558560^0411579^~PodSepal_2 ~-0.16 ~0.22 ~1.95943486e-17 ~0 ~180 ~334 ~0.06 ~0.24 ~0.14 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cube
+3^6698729^0411579^~PodSepal_3 ~-2.93915238e-17 ~0.22 ~-0.16 ~0 ~90 ~334 ~0.06 ~0.24 ~0.14 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cube
+3^1904860^0411579^~PodCrystalA ~0 ~0.24 ~0 ~18 ~25 ~21.9999981 ~0.14 ~0.22 ~0.14 ~0 SG_Resin ~#ff9e2eff ~0.800 Cube
+3^3817036^0411579^~PodCrystalB ~0.06 ~0.2 ~-0.05 ~336 ~60.0000038 ~342 ~0.11 ~0.18 ~0.11 ~0 SG_LanternGlass ~#ebb85cff ~0.800 Cube
+3^5435830^0411579^~PodHuskBlade_0 ~0.15 ~0.18 ~0 ~0 ~0 ~336 ~0.05 ~0.28 ~0.12 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube
+3^9548548^0411579^~PodHuskBlade_1 ~0.075 ~0.18 ~0.129903808 ~0 ~300 ~336 ~0.05 ~0.28 ~0.12 ~0 thick wet forest moss carpet with small ~#f2ffe6ff tex ~0.550 ~1.000 Cube
+3^1864933^0411579^~PodHuskBlade_2 ~-0.075 ~0.18 ~0.129903808 ~0 ~240 ~336 ~0.05 ~0.28 ~0.12 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube
+3^1598164^0411579^~PodHuskBlade_3 ~-0.15 ~0.18 ~1.83697028e-17 ~0 ~180 ~336 ~0.05 ~0.28 ~0.12 ~0 thick wet forest moss carpet with small ~#f2ffe6ff tex ~0.550 ~1.000 Cube
+3^9067704^0411579^~PodHuskBlade_4 ~-0.075 ~0.18 ~-0.129903808 ~8.53773656e-7 ~119.999992 ~336 ~0.05 ~0.28 ~0.12 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube
+3^1113038^0411579^~PodHuskBlade_5 ~0.075 ~0.18 ~-0.129903808 ~-8.53773656e-7 ~60.0000076 ~336 ~0.05 ~0.28 ~0.12 ~0 thick wet forest moss carpet with small ~#f2ffe6ff tex ~0.550 ~1.000 Cube
+3^5140964^0411579^~Resin Seed Pod ~0 ~-0.02999878 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+4^0532501^5140964^~Pod Root Knot ~0 ~0.03 ~0 ~0 ~20.0000019 ~0 ~0.36 ~0.1 ~0.32 ~0 SG_Bark ~#c7ad8fff SG Bark Grain ~0.350 Sphere
+4^3085712^5140964^~Pod Body ~0 ~0.2 ~0 ~4 ~-1.33727882e-8 ~354 ~0.24 ~0.34 ~0.22 ~0 Pod Resin Amber ~#8c3d0aff ~0.880 Sphere
+4^9720134^5140964^~Pod Neck ~-0.015 ~0.4 ~0 ~0 ~0 ~350 ~0.07 ~0.08 ~0.07 ~0 Pod Resin Amber ~#8c3d0aff ~0.880 Capsule
+4^2191504^5140964^~Pod Stem Nub ~-0.03 ~0.48 ~0 ~0 ~0 ~338 ~0.035 ~0.05 ~0.035 ~0 SG_Bark ~#c7ad8fff SG Bark Grain ~0.350 Capsule
+4^3685790^5140964^~Pod Sepal 0 ~0.0173648186 ~0.12 ~0.098480776 ~27.5746155 ~99.99999 ~355.137848 ~0.05 ~0.24 ~0.12 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Sphere
+4^8700082^5140964^~Pod Sepal 1 ~0.09902681 ~0.12 ~0.01391731 ~3.896847 ~172 ~332.2725 ~0.05 ~0.24 ~0.12 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Sphere
+4^9972715^5140964^~Pod Sepal 2 ~0.0438371152 ~0.12 ~-0.0898794 ~334.833771 ~244 ~347.725616 ~0.05 ~0.24 ~0.12 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Sphere
+4^9731962^5140964^~Pod Sepal 3 ~-0.07193398 ~0.12 ~-0.06946584 ~340.549561 ~316 ~20.1415138 ~0.05 ~0.24 ~0.12 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Sphere
+4^5170802^5140964^~Pod Sepal 4 ~-0.08829476 ~0.12 ~0.0469471551 ~13.1452045 ~27.9999866 ~24.72253 ~0.05 ~0.24 ~0.12 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Sphere
+4^0855905^5140964^~Pod Blister 0 ~0.1 ~0.25 ~0.05 ~0 ~0 ~0 ~0.07 ~0.056 ~0.07 ~0 Pod Resin Amber ~#8c3d0aff ~0.880 Sphere
+4^7227263^5140964^~Pod Blister 1 ~-0.08 ~0.15 ~0.08 ~0 ~0 ~0 ~0.055 ~0.044 ~0.055 ~0 Pod Resin Amber ~#8c3d0aff ~0.880 Sphere
+4^8572199^5140964^~Pod Blister 2 ~0.03 ~0.3 ~-0.1 ~0 ~0 ~0 ~0.05 ~0.04 ~0.05 ~0 Pod Resin Amber ~#8c3d0aff ~0.880 Sphere
+2^9287972^0304189^~ResinPod ~-9.2 ~4 ~-2 ~0 ~0 ~0 ~1 ~1 ~1 BoxCollider Center ~0 ~0.3 ~0 Size ~0.6 ~0.6 ~0.6 StaysDrained
+3^8081691^9287972^~Pod Husk ~0 ~0.14 ~0 ~0 ~0 ~0 ~0.34 ~0.24 ~0.34 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Sphere
+3^2872196^9287972^~Pod Resin ~0 ~0.320000172 ~0.100000024 ~0 ~0 ~0 ~0.2 ~0.22 ~0.1 ~0 SG_ResinGoo Resin Goo CoreGlow ~#8c3305ff DeepColor ~#6b2605ff Gloss ~0.98 WobbleAmount ~0.07 WobbleScale ~4 WobbleSpeed ~0.35 Sphere
+3^5800894^9287972^~PodCradle ~0 ~0.05 ~0 ~0 ~0 ~0 ~0.44 ~0.08 ~0.44 ~0 thick wet forest moss carpet with small ~#f2ffe6ff tex ~0.550 ~1.000 Cylinder
+3^7526379^9287972^~PodLeaves ~0 ~0.06 ~0 ~0 ~0 ~0 ~0.36 ~0.32 ~0.36
+4^5569186^7526379^~Fern_A2 ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+5^1387428^5569186^~Fern_A2_LOD0 ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+6^6492387^1387428^~Fern_A2_LOD0 (1) ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1 ~0 Fern glTF PBR (Metallic) Read-only. Use “Edit Material” below to make an editable copy. Alpha Cutoff ~0.500 ~#ffffffff ferns_albedo_2b119d7024d523941978270a3c642141 Roughness ~0.500 Edit Material Scene.005
+3^8196274^9287972^~PodSepal_0 ~0.16 ~0.22 ~0 ~0 ~0 ~334 ~0.06 ~0.24 ~0.14 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cube
+3^4446104^9287972^~PodSepal_1 ~9.797174e-18 ~0.22 ~0.16 ~0 ~270 ~334 ~0.06 ~0.24 ~0.14 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cube
+3^4496168^9287972^~PodSepal_2 ~-0.16 ~0.22 ~1.95943486e-17 ~0 ~180 ~334 ~0.06 ~0.24 ~0.14 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cube
+3^9127619^9287972^~PodSepal_3 ~-2.93915238e-17 ~0.22 ~-0.16 ~0 ~90 ~334 ~0.06 ~0.24 ~0.14 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cube
+3^4533961^9287972^~PodCrystalA ~0 ~0.24 ~0 ~18 ~25 ~21.9999981 ~0.14 ~0.22 ~0.14 ~0 SG_Resin ~#ff9e2eff ~0.800 Cube
+3^0601786^9287972^~PodCrystalB ~0.06 ~0.2 ~-0.05 ~336 ~60.0000038 ~342 ~0.11 ~0.18 ~0.11 ~0 SG_LanternGlass ~#ebb85cff ~0.800 Cube
+3^5813214^9287972^~PodHuskBlade_0 ~0.15 ~0.18 ~0 ~0 ~0 ~336 ~0.05 ~0.28 ~0.12 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube
+3^9106362^9287972^~PodHuskBlade_1 ~0.075 ~0.18 ~0.129903808 ~0 ~300 ~336 ~0.05 ~0.28 ~0.12 ~0 thick wet forest moss carpet with small ~#f2ffe6ff tex ~0.550 ~1.000 Cube
+3^9150162^9287972^~PodHuskBlade_2 ~-0.075 ~0.18 ~0.129903808 ~0 ~240 ~336 ~0.05 ~0.28 ~0.12 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube
+3^4956794^9287972^~PodHuskBlade_3 ~-0.15 ~0.18 ~1.83697028e-17 ~0 ~180 ~336 ~0.05 ~0.28 ~0.12 ~0 thick wet forest moss carpet with small ~#f2ffe6ff tex ~0.550 ~1.000 Cube
+3^9270510^9287972^~PodHuskBlade_4 ~-0.075 ~0.18 ~-0.129903808 ~8.53773656e-7 ~119.999992 ~336 ~0.05 ~0.28 ~0.12 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube
+3^7352454^9287972^~PodHuskBlade_5 ~0.075 ~0.18 ~-0.129903808 ~-8.53773656e-7 ~60.0000076 ~336 ~0.05 ~0.28 ~0.12 ~0 thick wet forest moss carpet with small ~#f2ffe6ff tex ~0.550 ~1.000 Cube
+3^2563971^9287972^~Resin Seed Pod ~0 ~-0.029999733 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+4^9830836^2563971^~Pod Root Knot ~0 ~0.03 ~0 ~0 ~20.0000019 ~0 ~0.36 ~0.1 ~0.32 ~0 SG_Bark ~#c7ad8fff SG Bark Grain ~0.350 Sphere
+4^2424566^2563971^~Pod Body ~0 ~0.2 ~0 ~4 ~-1.33727882e-8 ~354 ~0.24 ~0.34 ~0.22 ~0 Pod Resin Amber ~#8c3d0aff ~0.880 Sphere
+4^5739787^2563971^~Pod Neck ~-0.015 ~0.4 ~0 ~0 ~0 ~350 ~0.07 ~0.08 ~0.07 ~0 Pod Resin Amber ~#8c3d0aff ~0.880 Capsule
+4^9964284^2563971^~Pod Stem Nub ~-0.03 ~0.48 ~0 ~0 ~0 ~338 ~0.035 ~0.05 ~0.035 ~0 SG_Bark ~#c7ad8fff SG Bark Grain ~0.350 Capsule
+4^0166023^2563971^~Pod Sepal 0 ~0.0173648186 ~0.12 ~0.098480776 ~27.5746155 ~99.99999 ~355.137848 ~0.05 ~0.24 ~0.12 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Sphere
+4^9253058^2563971^~Pod Sepal 1 ~0.09902681 ~0.12 ~0.01391731 ~3.896847 ~172 ~332.2725 ~0.05 ~0.24 ~0.12 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Sphere
+4^9434324^2563971^~Pod Sepal 2 ~0.0438371152 ~0.12 ~-0.0898794 ~334.833771 ~244 ~347.725616 ~0.05 ~0.24 ~0.12 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Sphere
+4^1753134^2563971^~Pod Sepal 3 ~-0.07193398 ~0.12 ~-0.06946584 ~340.549561 ~316 ~20.1415138 ~0.05 ~0.24 ~0.12 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Sphere
+4^2646990^2563971^~Pod Sepal 4 ~-0.08829476 ~0.12 ~0.0469471551 ~13.1452045 ~27.9999866 ~24.72253 ~0.05 ~0.24 ~0.12 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Sphere
+4^3312021^2563971^~Pod Blister 0 ~0.1 ~0.25 ~0.05 ~0 ~0 ~0 ~0.07 ~0.056 ~0.07 ~0 Pod Resin Amber ~#8c3d0aff ~0.880 Sphere
+4^2614676^2563971^~Pod Blister 1 ~-0.08 ~0.15 ~0.08 ~0 ~0 ~0 ~0.055 ~0.044 ~0.055 ~0 Pod Resin Amber ~#8c3d0aff ~0.880 Sphere
+4^9050922^2563971^~Pod Blister 2 ~0.03 ~0.3 ~-0.1 ~0 ~0 ~0 ~0.05 ~0.04 ~0.05 ~0 Pod Resin Amber ~#8c3d0aff ~0.880 Sphere
+2^3409272^0304189^~ResinPod ~0.8 ~12 ~33 ~0 ~0 ~0 ~1 ~1 ~1 BoxCollider Center ~0 ~0.3 ~0 Size ~0.6 ~0.6 ~0.6 StaysDrained
+3^6233952^3409272^~Pod Husk ~0 ~0.14 ~0 ~0 ~0 ~0 ~0.34 ~0.24 ~0.34 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Sphere
+3^6241760^3409272^~Pod Resin ~0 ~0.3199997 ~0.0999984741 ~0 ~0 ~0 ~0.2 ~0.22 ~0.1 ~0 SG_ResinGoo Resin Goo CoreGlow ~#8c3305ff DeepColor ~#6b2605ff Gloss ~0.98 WobbleAmount ~0.07 WobbleScale ~4 WobbleSpeed ~0.35 Sphere
+3^3705935^3409272^~PodCradle ~0 ~0.05 ~0 ~0 ~0 ~0 ~0.44 ~0.08 ~0.44 ~0 thick wet forest moss carpet with small ~#f2ffe6ff tex ~0.550 ~1.000 Cylinder
+3^7042838^3409272^~PodLeaves ~0 ~0.06 ~0 ~0 ~0 ~0 ~0.36 ~0.32 ~0.36
+4^1305452^7042838^~Fern_A2 ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+5^2988613^1305452^~Fern_A2_LOD0 ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+6^0493356^2988613^~Fern_A2_LOD0 (1) ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1 ~0 Fern glTF PBR (Metallic) Read-only. Use “Edit Material” below to make an editable copy. Alpha Cutoff ~0.500 ~#ffffffff ferns_albedo_2b119d7024d523941978270a3c642141 Roughness ~0.500 Edit Material Scene.005
+3^9252439^3409272^~PodSepal_0 ~0.16 ~0.22 ~0 ~0 ~0 ~334 ~0.06 ~0.24 ~0.14 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cube
+3^1295207^3409272^~PodSepal_1 ~9.797174e-18 ~0.22 ~0.16 ~0 ~270 ~334 ~0.06 ~0.24 ~0.14 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cube
+3^9402576^3409272^~PodSepal_2 ~-0.16 ~0.22 ~1.95943486e-17 ~0 ~180 ~334 ~0.06 ~0.24 ~0.14 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cube
+3^8791153^3409272^~PodSepal_3 ~-2.93915238e-17 ~0.22 ~-0.16 ~0 ~90 ~334 ~0.06 ~0.24 ~0.14 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cube
+3^5474704^3409272^~PodCrystalA ~0 ~0.24 ~0 ~18 ~25 ~21.9999981 ~0.14 ~0.22 ~0.14 ~0 SG_Resin ~#ff9e2eff ~0.800 Cube
+3^2567279^3409272^~PodCrystalB ~0.06 ~0.2 ~-0.05 ~336 ~60.0000038 ~342 ~0.11 ~0.18 ~0.11 ~0 SG_LanternGlass ~#ebb85cff ~0.800 Cube
+3^7090595^3409272^~PodHuskBlade_0 ~0.15 ~0.18 ~0 ~0 ~0 ~336 ~0.05 ~0.28 ~0.12 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube
+3^8872375^3409272^~PodHuskBlade_1 ~0.075 ~0.18 ~0.129903808 ~0 ~300 ~336 ~0.05 ~0.28 ~0.12 ~0 thick wet forest moss carpet with small ~#f2ffe6ff tex ~0.550 ~1.000 Cube
+3^3259608^3409272^~PodHuskBlade_2 ~-0.075 ~0.18 ~0.129903808 ~0 ~240 ~336 ~0.05 ~0.28 ~0.12 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube
+3^6359069^3409272^~PodHuskBlade_3 ~-0.15 ~0.18 ~1.83697028e-17 ~0 ~180 ~336 ~0.05 ~0.28 ~0.12 ~0 thick wet forest moss carpet with small ~#f2ffe6ff tex ~0.550 ~1.000 Cube
+3^0022350^3409272^~PodHuskBlade_4 ~-0.075 ~0.18 ~-0.129903808 ~8.53773656e-7 ~119.999992 ~336 ~0.05 ~0.28 ~0.12 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube
+3^4396937^3409272^~PodHuskBlade_5 ~0.075 ~0.18 ~-0.129903808 ~-8.53773656e-7 ~60.0000076 ~336 ~0.05 ~0.28 ~0.12 ~0 thick wet forest moss carpet with small ~#f2ffe6ff tex ~0.550 ~1.000 Cube
+3^3050703^3409272^~Resin Seed Pod ~0 ~-0.02999878 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+4^6335725^3050703^~Pod Root Knot ~0 ~0.03 ~0 ~0 ~20.0000019 ~0 ~0.36 ~0.1 ~0.32 ~0 SG_Bark ~#c7ad8fff SG Bark Grain ~0.350 Sphere
+4^2112436^3050703^~Pod Body ~0 ~0.2 ~0 ~4 ~-1.33727882e-8 ~354 ~0.24 ~0.34 ~0.22 ~0 Pod Resin Amber ~#8c3d0aff ~0.880 Sphere
+4^8396681^3050703^~Pod Neck ~-0.015 ~0.4 ~0 ~0 ~0 ~350 ~0.07 ~0.08 ~0.07 ~0 Pod Resin Amber ~#8c3d0aff ~0.880 Capsule
+4^3269159^3050703^~Pod Stem Nub ~-0.03 ~0.48 ~0 ~0 ~0 ~338 ~0.035 ~0.05 ~0.035 ~0 SG_Bark ~#c7ad8fff SG Bark Grain ~0.350 Capsule
+4^7226804^3050703^~Pod Sepal 0 ~0.0173648186 ~0.12 ~0.098480776 ~27.5746155 ~99.99999 ~355.137848 ~0.05 ~0.24 ~0.12 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Sphere
+4^1065816^3050703^~Pod Sepal 1 ~0.09902681 ~0.12 ~0.01391731 ~3.896847 ~172 ~332.2725 ~0.05 ~0.24 ~0.12 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Sphere
+4^3277298^3050703^~Pod Sepal 2 ~0.0438371152 ~0.12 ~-0.0898794 ~334.833771 ~244 ~347.725616 ~0.05 ~0.24 ~0.12 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Sphere
+4^3621122^3050703^~Pod Sepal 3 ~-0.07193398 ~0.12 ~-0.06946584 ~340.549561 ~316 ~20.1415138 ~0.05 ~0.24 ~0.12 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Sphere
+4^7452563^3050703^~Pod Sepal 4 ~-0.08829476 ~0.12 ~0.0469471551 ~13.1452045 ~27.9999866 ~24.72253 ~0.05 ~0.24 ~0.12 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Sphere
+4^4599572^3050703^~Pod Blister 0 ~0.1 ~0.25 ~0.05 ~0 ~0 ~0 ~0.07 ~0.056 ~0.07 ~0 Pod Resin Amber ~#8c3d0aff ~0.880 Sphere
+4^1355341^3050703^~Pod Blister 1 ~-0.08 ~0.15 ~0.08 ~0 ~0 ~0 ~0.055 ~0.044 ~0.055 ~0 Pod Resin Amber ~#8c3d0aff ~0.880 Sphere
+4^7264337^3050703^~Pod Blister 2 ~0.03 ~0.3 ~-0.1 ~0 ~0 ~0 ~0.05 ~0.04 ~0.05 ~0 Pod Resin Amber ~#8c3d0aff ~0.880 Sphere
+2^3766786^0304189^~DrainPlant ~-10.8 ~4 ~12 ~0 ~0 ~0 ~1 ~1 ~1 BoxCollider Center ~0 ~0.35 ~0 Size ~0.7 ~0.7 ~0.7 StaysDrained
+3^3720793^3766786^~Sap Stem ~0 ~0.3499999 ~0 ~0 ~0 ~0 ~0.05 ~0.35 ~0.05 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cylinder
+3^2248621^3766786^~Sap Stem ~0.119999886 ~0.2800002 ~0.07999992 ~0 ~0 ~0 ~0.05 ~0.28 ~0.05 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cylinder
+3^8045166^3766786^~Sap Stem ~-0.09999943 ~0.25 ~0.06000042 ~0 ~0 ~0 ~0.05 ~0.25 ~0.05 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cylinder
+3^3844011^3766786^~Sap Leaves ~0 ~0.5999999 ~0 ~0 ~0 ~0 ~0.45 ~0.25 ~0.45 ~0 SG_Cloth_Sage ~#66755cff ~0.200 Sphere
+3^9104696^3766786^~SapRootBulb ~0 ~0.08 ~0 ~0 ~0 ~0 ~0.42 ~0.22 ~0.42 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Sphere
+3^7602751^3766786^~SapFernCrown ~0 ~0.14 ~0 ~0 ~0 ~0 ~0.55 ~0.65 ~0.55
+4^2141784^7602751^~Fern_A2 ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+5^3644783^2141784^~Fern_A2_LOD0 ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+6^9816497^3644783^~Fern_A2_LOD0 (1) ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1 ~0 Fern glTF PBR (Metallic) Read-only. Use “Edit Material” below to make an editable copy. Alpha Cutoff ~0.500 ~#ffffffff ferns_albedo_2b119d7024d523941978270a3c642141 Roughness ~0.500 Edit Material Scene.005
+3^7582147^3766786^~SapHeartBud ~0 ~0.34 ~0 ~0 ~0 ~0 ~0.16 ~0.2 ~0.16 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Sphere
+3^8722445^3766786^~SapRootClaw_0 ~0.128948539 ~0.1 ~0.05451857 ~0 ~337.0817 ~332 ~0.26 ~0.1 ~0.11 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube
+3^0023172^3766786^~SapRootClaw_1 ~-0.05451857 ~0.1 ~0.128948539 ~0 ~247.0817 ~332 ~0.26 ~0.1 ~0.11 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube
+3^1807826^3766786^~SapRootClaw_2 ~-0.128948539 ~0.1 ~-0.05451857 ~-4.26886828e-7 ~157.0817 ~332 ~0.26 ~0.1 ~0.11 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube
+3^6065965^3766786^~SapRootClaw_3 ~0.05451857 ~0.1 ~-0.128948539 ~0 ~67.0817 ~332 ~0.26 ~0.1 ~0.11 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube
+3^5864242^3766786^~SapFernUpper ~0 ~0.22 ~0 ~8 ~52.0000038 ~0 ~0.58 ~0.62 ~0.58
+4^2950778^5864242^~Fern_A2 ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+5^3960032^2950778^~Fern_A2_LOD0 ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+6^0037976^3960032^~Fern_A2_LOD0 (1) ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1 ~0 Fern glTF PBR (Metallic) Read-only. Use “Edit Material” below to make an editable copy. Alpha Cutoff ~0.500 ~#ffffffff ferns_albedo_2b119d7024d523941978270a3c642141 Roughness ~0.500 Edit Material Scene.005
+3^0257835^3766786^~SapShootA ~0.04 ~0.36 ~0 ~14.000001 ~20 ~342 ~0.07 ~0.26 ~0.07 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cube
+3^2282212^3766786^~SapShootB ~-0.05 ~0.32 ~0.04 ~348 ~75.0000153 ~16 ~0.06 ~0.22 ~0.06 ~0 thick wet forest moss carpet with small ~#f2ffe6ff tex ~0.550 ~1.000 Cube
+2^9707795^0304189^~DrainPlant ~-0.9 ~12 ~8 ~0 ~0 ~0 ~1 ~1 ~1 BoxCollider Center ~0 ~0.35 ~0 Size ~0.7 ~0.7 ~0.7 StaysDrained
+3^2552667^9707795^~Sap Stem ~0 ~0.350000381 ~0 ~0 ~0 ~0 ~0.05 ~0.35 ~0.05 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cylinder
+3^1648367^9707795^~Sap Stem ~0.120000005 ~0.279999733 ~0.07999992 ~0 ~0 ~0 ~0.05 ~0.28 ~0.05 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cylinder
+3^9654883^9707795^~Sap Stem ~-0.100000024 ~0.25 ~0.06000042 ~0 ~0 ~0 ~0.05 ~0.25 ~0.05 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cylinder
+3^9930176^9707795^~Sap Leaves ~0 ~0.6000004 ~0 ~0 ~0 ~0 ~0.45 ~0.25 ~0.45 ~0 SG_Cloth_Sage ~#66755cff ~0.200 Sphere
+3^0548225^9707795^~SapRootBulb ~0 ~0.08 ~0 ~0 ~0 ~0 ~0.42 ~0.22 ~0.42 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Sphere
+3^3461026^9707795^~SapFernCrown ~0 ~0.14 ~0 ~0 ~0 ~0 ~0.55 ~0.65 ~0.55
+4^4153019^3461026^~Fern_A2 ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+5^1027116^4153019^~Fern_A2_LOD0 ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+6^6495550^1027116^~Fern_A2_LOD0 (1) ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1 ~0 Fern glTF PBR (Metallic) Read-only. Use “Edit Material” below to make an editable copy. Alpha Cutoff ~0.500 ~#ffffffff ferns_albedo_2b119d7024d523941978270a3c642141 Roughness ~0.500 Edit Material Scene.005
+3^7275284^9707795^~SapHeartBud ~0 ~0.34 ~0 ~0 ~0 ~0 ~0.16 ~0.2 ~0.16 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Sphere
+3^9842397^9707795^~SapRootClaw_0 ~0.128948539 ~0.1 ~0.05451857 ~0 ~337.0817 ~332 ~0.26 ~0.1 ~0.11 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube
+3^6520110^9707795^~SapRootClaw_1 ~-0.05451857 ~0.1 ~0.128948539 ~0 ~247.0817 ~332 ~0.26 ~0.1 ~0.11 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube
+3^1903297^9707795^~SapRootClaw_2 ~-0.128948539 ~0.1 ~-0.05451857 ~-4.26886828e-7 ~157.0817 ~332 ~0.26 ~0.1 ~0.11 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube
+3^4249887^9707795^~SapRootClaw_3 ~0.05451857 ~0.1 ~-0.128948539 ~0 ~67.0817 ~332 ~0.26 ~0.1 ~0.11 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube
+3^3827742^9707795^~SapFernUpper ~0 ~0.22 ~0 ~8 ~52.0000038 ~0 ~0.58 ~0.62 ~0.58
+4^9699073^3827742^~Fern_A2 ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+5^7511389^9699073^~Fern_A2_LOD0 ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+6^3528879^7511389^~Fern_A2_LOD0 (1) ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1 ~0 Fern glTF PBR (Metallic) Read-only. Use “Edit Material” below to make an editable copy. Alpha Cutoff ~0.500 ~#ffffffff ferns_albedo_2b119d7024d523941978270a3c642141 Roughness ~0.500 Edit Material Scene.005
+3^9630777^9707795^~SapShootA ~0.04 ~0.36 ~0 ~14.000001 ~20 ~342 ~0.07 ~0.26 ~0.07 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cube
+3^3975159^9707795^~SapShootB ~-0.05 ~0.32 ~0.04 ~348 ~75.0000153 ~16 ~0.06 ~0.22 ~0.06 ~0 thick wet forest moss carpet with small ~#f2ffe6ff tex ~0.550 ~1.000 Cube
+2^8565617^0304189^~DrainPlant ~1.8 ~4.5 ~22 ~0 ~0 ~0 ~1 ~1 ~1 BoxCollider Center ~0 ~0.35 ~0 Size ~0.7 ~0.7 ~0.7 StaysDrained
+3^0417129^8565617^~Sap Stem ~0 ~0.3499999 ~0 ~0 ~0 ~0 ~0.05 ~0.35 ~0.05 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cylinder
+3^8427212^8565617^~Sap Stem ~0.120000005 ~0.2800002 ~0.07999992 ~0 ~0 ~0 ~0.05 ~0.28 ~0.05 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cylinder
+3^6343402^8565617^~Sap Stem ~-0.0999999046 ~0.25 ~0.0599994659 ~0 ~0 ~0 ~0.05 ~0.25 ~0.05 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cylinder
+3^8033450^8565617^~Sap Leaves ~0 ~0.5999999 ~0 ~0 ~0 ~0 ~0.45 ~0.25 ~0.45 ~0 SG_Cloth_Sage ~#66755cff ~0.200 Sphere
+3^0795654^8565617^~SapRootBulb ~0 ~0.08 ~0 ~0 ~0 ~0 ~0.42 ~0.22 ~0.42 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Sphere
+3^3697920^8565617^~SapFernCrown ~0 ~0.14 ~0 ~0 ~0 ~0 ~0.55 ~0.65 ~0.55
+4^2854570^3697920^~Fern_A2 ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+5^7119787^2854570^~Fern_A2_LOD0 ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+6^5643866^7119787^~Fern_A2_LOD0 (1) ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1 ~0 Fern glTF PBR (Metallic) Read-only. Use “Edit Material” below to make an editable copy. Alpha Cutoff ~0.500 ~#ffffffff ferns_albedo_2b119d7024d523941978270a3c642141 Roughness ~0.500 Edit Material Scene.005
+3^9500446^8565617^~SapHeartBud ~0 ~0.34 ~0 ~0 ~0 ~0 ~0.16 ~0.2 ~0.16 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Sphere
+3^9706245^8565617^~SapRootClaw_0 ~0.128948539 ~0.1 ~0.05451857 ~0 ~337.0817 ~332 ~0.26 ~0.1 ~0.11 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube
+3^7867421^8565617^~SapRootClaw_1 ~-0.05451857 ~0.1 ~0.128948539 ~0 ~247.0817 ~332 ~0.26 ~0.1 ~0.11 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube
+3^6301956^8565617^~SapRootClaw_2 ~-0.128948539 ~0.1 ~-0.05451857 ~-4.26886828e-7 ~157.0817 ~332 ~0.26 ~0.1 ~0.11 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube
+3^6056687^8565617^~SapRootClaw_3 ~0.05451857 ~0.1 ~-0.128948539 ~0 ~67.0817 ~332 ~0.26 ~0.1 ~0.11 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube
+3^4262631^8565617^~SapFernUpper ~0 ~0.22 ~0 ~8 ~52.0000038 ~0 ~0.58 ~0.62 ~0.58
+4^5453286^4262631^~Fern_A2 ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+5^3697732^5453286^~Fern_A2_LOD0 ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+6^8466347^3697732^~Fern_A2_LOD0 (1) ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1 ~0 Fern glTF PBR (Metallic) Read-only. Use “Edit Material” below to make an editable copy. Alpha Cutoff ~0.500 ~#ffffffff ferns_albedo_2b119d7024d523941978270a3c642141 Roughness ~0.500 Edit Material Scene.005
+3^7005290^8565617^~SapShootA ~0.04 ~0.36 ~0 ~14.000001 ~20 ~342 ~0.07 ~0.26 ~0.07 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cube
+3^2880631^8565617^~SapShootB ~-0.05 ~0.32 ~0.04 ~348 ~75.0000153 ~16 ~0.06 ~0.22 ~0.06 ~0 thick wet forest moss carpet with small ~#f2ffe6ff tex ~0.550 ~1.000 Cube
+1^6158166^^~ArtPass_RainMast ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+2^5998982^6158166^~StormBeaconPool_0 ~0 ~14.5 ~6 ~0 ~0 ~0 ~1 ~1 ~1 Light Type Point Color ~#f5c270 Intensity ~3.40 Range ~15.0 Shadows Shadow Type None
+2^3821861^6158166^~StormBeaconPool_1 ~0 ~14.5 ~16 ~0 ~0 ~0 ~1 ~1 ~1 Light Type Point Color ~#f5c270 Intensity ~3.40 Range ~15.0 Shadows Shadow Type None
+2^7796767^6158166^~StormBeaconPool_2 ~0 ~15 ~28 ~0 ~0 ~0 ~1 ~1 ~1 Light Type Point Color ~#ffc761 Intensity ~4.50 Range ~18.0 Shadows Shadow Type None
+2^0698447^6158166^~StormBeaconPool_3 ~0 ~22 ~42 ~0 ~0 ~0 ~1 ~1 ~1 Light Type Point Color ~#ffc761 Intensity ~4.50 Range ~18.0 Shadows Shadow Type None
+2^3479498^6158166^~StormBeaconPool_4 ~-6 ~10.5 ~22 ~0 ~0 ~0 ~1 ~1 ~1 Light Type Point Color ~#ffb85c Intensity ~3.40 Range ~16.0 Shadows Shadow Type None
+2^3128228^6158166^~StormBeaconPool_5 ~6 ~14.5 ~36 ~0 ~0 ~0 ~1 ~1 ~1 Light Type Point Color ~#ffc761 Intensity ~4.50 Range ~18.0 Shadows Shadow Type None
+2^3232329^6158166^~CanopyLeafBoughs ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+3^9627936^3232329^~Fern_A2_LOD0 (1) ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1 Scene.005 ~0 Fern (Instanced) 8 Instanced glTF Metallic Roughness (Alpha Clip) (Double-Sided) AlphaClip ~0 Blend ~0 Cull ~2 QueueOffset ~0 ~0 WorkflowMode ~1 _CLEARCOAT ~0 _EMISSIVE ~1 alphaCutoff ~0.500 baseColorFactor ~#ffffffff baseColorTexture ferns_albedo_2b119d7024d523941978270a3c642141 Tiling ~1 ~1 Offset ~0 ~0 baseColorTexture_Rotation ~0 ~0 ~0 ~0 W baseColorTexture_texCoord ~0 clearcoatFactor clearcoatRoughnessFactor clearcoatRoughnessTexture Tiling ~1 ~1 Offset ~0 ~0 clearcoatRoughnessTexture_Rotation ~0 ~0 ~0 ~0 W clearcoatRoughnessTexture_texCoord ~0 clearcoatTexture Tiling ~1 ~1 Offset ~0 ~0 clearcoatTexture_Rotation ~0 ~0 ~0 ~0 W clearcoatTexture_texCoord ~0 emissiveFactor ~#000000ff emissiveTexture Tiling ~1 ~1 Offset ~0 ~0 emissiveTexture_Rotation ~0 ~0 ~0 ~0 W emissiveTexture_texCoord ~0 metallicFactor meta
+2^3158037^6158166^~GorgeBraidedVines ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+3^0883945^3158037^~_VT ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1 Cylinder ~0 SG_Vine (Instanced) 5 Instanced Lit AlphaClip ~0 BaseColor ~#427538ff BaseMap SG Moss Grain Tiling ~1 ~1 Offset ~0 ~0 Blend ~0 BumpMap Tiling ~1 ~1 Offset ~0 ~0 BumpScale ~1 Cull ~2 Cutoff ~0.500 EmissionColor ~#000000ff EmissionMap Tiling ~1 ~1 Offset ~0 ~0 MetallicGlossMap Tiling ~1 ~1 Offset ~0 ~0 OcclusionMap Tiling ~1 ~1 Offset ~0 ~0 OcclusionStrength ~1.000 QueueOffset ~0 ~0.350 SpecColor SpecGlossMap Tiling ~1 ~1 Offset ~0 ~0 ~0 WorkflowMode ~1 _EMISSION ~0 InstancedMeshRenderer Count ~18 Update Once Graph Place Copies Draws all 18 copies Graph Properties Copies GorgeBraidedVines__VT_Transforms
+2^4669077^6158166^~GorgeMist ~0 ~2.5 ~24 ~90 ~0 ~0 ~130 ~130 ~1 ~0 SG_SinkholeMist Unlit Transparent Blend Mode Alpha ~#9ecccc4d SG_Tex_Mist Quad
+2^1744484^6158166^~GorgeMist ~-24 ~4 ~35 ~90 ~0 ~0 ~80 ~80 ~1 ~0 SG_SinkholeMist Unlit Transparent Blend Mode Alpha ~#9ecccc4d SG_Tex_Mist Quad
+2^0736004^6158166^~GorgeMist ~24 ~4 ~15 ~90 ~0 ~0 ~80 ~80 ~1 ~0 SG_SinkholeMist Unlit Transparent Blend Mode Alpha ~#9ecccc4d SG_Tex_Mist Quad
+2^8470945^6158166^~DistantCalyxSilhouettes ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+3^8911125^8470945^~_ST ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1 Cube ~0 SG_DistantSilhouette (Instanced) Instanced Lit AlphaClip ~0 BaseColor ~#293d3bff BaseMap Tiling ~1 ~1 Offset ~0 ~0 Blend ~0 BumpMap Tiling ~1 ~1 Offset ~0 ~0 BumpScale ~1 Cull ~2 Cutoff ~0.500 EmissionColor ~#000000ff EmissionMap Tiling ~1 ~1 Offset ~0 ~0 MetallicGlossMap Tiling ~1 ~1 Offset ~0 ~0 OcclusionMap Tiling ~1 ~1 Offset ~0 ~0 OcclusionStrength ~1.000 QueueOffset ~0 ~0.150 SpecColor SpecGlossMap Tiling ~1 ~1 Offset ~0 ~0 ~0 WorkflowMode ~1 _EMISSION ~0 InstancedMeshRenderer Count ~15 Update Once Graph Place Copies Draws all 15 copies Graph Properties Copies DistantCalyxSilhouettes__ST_Transforms
+2^2569716^6158166^~RainMast_FixPass ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+3^0977585^2569716^~WalkwayEdgeFerns ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+4^7672111^0977585^~Fern_A2_LOD0 (1) ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1 Scene.005 ~0 Fern (Instanced) 12 Instanced glTF Metallic Roughness (Alpha Clip) (Double-Sided) AlphaClip ~0 Blend ~0 Cull ~2 QueueOffset ~0 ~0 WorkflowMode ~1 _CLEARCOAT ~0 _EMISSIVE ~1 alphaCutoff ~0.500 baseColorFactor ~#ffffffff baseColorTexture ferns_albedo_2b119d7024d523941978270a3c642141 Tiling ~1 ~1 Offset ~0 ~0 baseColorTexture_Rotation ~0 ~0 ~0 ~0 W baseColorTexture_texCoord ~0 clearcoatFactor clearcoatRoughnessFactor clearcoatRoughnessTexture Tiling ~1 ~1 Offset ~0 ~0 clearcoatRoughnessTexture_Rotation ~0 ~0 ~0 ~0 W clearcoatRoughnessTexture_texCoord ~0 clearcoatTexture Tiling ~1 ~1 Offset ~0 ~0 clearcoatTexture_Rotation ~0 ~0 ~0 ~0 W clearcoatTexture_texCoord ~0 emissiveFactor ~#000000ff emissiveTexture Tiling ~1 ~1 Offset ~0 ~0 emissiveTexture_Rotation ~0 ~0 ~0 ~0 W emissiveTexture_texCoord ~0 metallicFactor met
+3^8656818^2569716^~StairAndDeckPilings ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+4^3120365^8656818^~_PT ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1 Cylinder ~0 wet dark tropical tree bark, deep vertic (Instanced) 11 Instanced Lit AlphaClip ~0 BaseColor ~#fff0dbff BaseMap tex Tiling ~1 ~1 Offset ~0 ~0 Blend ~0 BumpMap Material-1797981536094-normal.png Tiling ~1 ~1 Offset ~0 ~0 BumpScale ~1.85 Cull ~2 Cutoff ~0.500 EmissionColor ~#000000ff EmissionMap Tiling ~1 ~1 Offset ~0 ~0 ~1.000 MetallicGlossMap Material-1797981536094-metallic-smoothness.png Tiling ~1 ~1 Offset ~0 ~0 OcclusionMap Tiling ~1 ~1 Offset ~0 ~0 OcclusionStrength ~1.000 QueueOffset ~0 ~0.420 SpecColor SpecGlossMap Tiling ~1 ~1 Offset ~0 ~0 ~0 WorkflowMode ~1 _EMISSION ~0 InstancedMeshRenderer Count ~21 Update Once Graph Place Copies Draws all 21 copies Graph Properties Copies StairAndDeckPilings__PT_Transforms
+3^9477719^2569716^~RootStairStringerL ~-6.8 ~9 ~0.6 ~322 ~0 ~0 ~0.3 ~0.45 ~6.8 ~0 SG_FreshTimber ~#6b5740ff ~0.250 Cube
+3^3035895^2569716^~RootStairStringerR ~-5.2 ~9 ~0.6 ~322 ~0 ~0 ~0.3 ~0.45 ~6.8 ~0 SG_FreshTimber ~#6b5740ff ~0.250 Cube
+3^2290299^2569716^~SpanStairStringerL ~1.7 ~9 ~13 ~37.9999962 ~0 ~0 ~0.3 ~0.45 ~6.8 ~0 SG_FreshTimber ~#6b5740ff ~0.250 Cube
+3^5832877^2569716^~SpanStairStringerR ~3.3 ~9 ~13 ~37.9999962 ~0 ~0 ~0.3 ~0.45 ~6.8 ~0 SG_FreshTimber ~#6b5740ff ~0.250 Cube
+3^6167168^2569716^~GentleShaft_0 ~0 ~22 ~26 ~14.0000019 ~16.0000019 ~346 ~5.5 ~16 ~1 ~0 SG_SunShaft Unlit Transparent Blend Mode Alpha ~#dbf0c716 SG_Tex_SoftSunShaft Quad
+3^8946991^2569716^~GentleShaft_1 ~0 ~24 ~42 ~12.000001 ~346 ~348 ~6 ~17 ~1 ~0 SG_SunShaft Unlit Transparent Blend Mode Alpha ~#dbf0c716 SG_Tex_SoftSunShaft Quad
+3^2230634^2569716^~VisibleStairPier ~-3.8 ~2.95 ~13 ~0 ~0 ~0 ~0.44 ~8.45 ~0.44 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cylinder
+3^7667368^2569716^~VisibleStairPier ~-2.2 ~2.95 ~13 ~0 ~0 ~0 ~0.44 ~8.45 ~0.44 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cylinder
+3^2558902^2569716^~VisibleStairPier ~-3.8 ~2.05 ~15.5 ~0 ~0 ~0 ~0.44 ~7.55 ~0.44 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cylinder
+3^1347399^2569716^~VisibleStairPier ~-2.2 ~2.05 ~15.5 ~0 ~0 ~0 ~0.44 ~7.55 ~0.44 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cylinder
+3^8867338^2569716^~VisibleStairPier ~-3.8 ~1.05 ~18 ~0 ~0 ~0 ~0.44 ~6.55 ~0.44 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cylinder
+3^8744266^2569716^~VisibleStairPier ~-2.2 ~1.05 ~18 ~0 ~0 ~0 ~0.44 ~6.55 ~0.44 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cylinder
+2^0218931^6158166^~RainMast_LeftoversFix ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+3^0269234^0218931^~GorgeTreeRockIslands ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+4^5085002^0269234^~_RK2 ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1 Sphere ~0 wet dark basalt rock surface, rough, pat (Instanced) 2 Instanced Lit AlphaClip ~0 BaseColor ~#c7c7c7ff BaseMap tex Tiling ~1 ~1 Offset ~0 ~0 Blend ~0 BumpMap Material-1797981556615-normal.png Tiling ~1 ~1 Offset ~0 ~0 BumpScale ~1 Cull ~2 Cutoff ~0.500 EmissionColor ~#000000ff EmissionMap Tiling ~1 ~1 Offset ~0 ~0 ~1.000 MetallicGlossMap Material-1797981556615-metallic-smoothness.png Tiling ~1 ~1 Offset ~0 ~0 OcclusionMap Tiling ~1 ~1 Offset ~0 ~0 OcclusionStrength ~1.000 QueueOffset ~0 ~0.550 SpecColor SpecGlossMap Tiling ~1 ~1 Offset ~0 ~0 ~0 WorkflowMode ~1 _EMISSION ~0 InstancedMeshRenderer Count ~16 Update Once Graph Place Copies Draws all 16 copies Graph Properties Copies GorgeTreeRockIslands__RK2_Transforms
+3^0120607^0218931^~GorgeTreeIslandMoss ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+4^5425499^0120607^~_MS2 ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1 Sphere ~0 thick wet forest moss carpet with small (Instanced) 3 Instanced Lit AlphaClip ~0 BaseColor ~#f2ffe6ff BaseMap tex Tiling ~1 ~1 Offset ~0 ~0 Blend ~0 BumpMap Material-1797981635200-normal.png Tiling ~1 ~1 Offset ~0 ~0 BumpScale ~1 Cull ~2 Cutoff ~0.500 EmissionColor ~#000000ff EmissionMap Tiling ~1 ~1 Offset ~0 ~0 ~1.000 MetallicGlossMap Material-1797981635200-metallic-smoothness.png Tiling ~1 ~1 Offset ~0 ~0 OcclusionMap Tiling ~1 ~1 Offset ~0 ~0 OcclusionStrength ~1.000 QueueOffset ~0 ~0.550 SpecColor SpecGlossMap Tiling ~1 ~1 Offset ~0 ~0 ~0 WorkflowMode ~1 _EMISSION ~0 InstancedMeshRenderer Count ~16 Update Once Graph Place Copies Draws all 16 copies Graph Properties Copies GorgeTreeIslandMoss__MS2_Transforms
+3^7464356^0218931^~GorgeTreeIslandFerns ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+4^1808940^7464356^~Fern_A2_LOD0 (1) ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1 Scene.005 ~0 Fern (Instanced) 15 Instanced glTF Metallic Roughness (Alpha Clip) (Double-Sided) AlphaClip ~0 Blend ~0 Cull ~2 QueueOffset ~0 ~0 WorkflowMode ~1 _CLEARCOAT ~0 _EMISSIVE ~1 alphaCutoff ~0.500 baseColorFactor ~#ffffffff baseColorTexture ferns_albedo_2b119d7024d523941978270a3c642141 Tiling ~1 ~1 Offset ~0 ~0 baseColorTexture_Rotation ~0 ~0 ~0 ~0 W baseColorTexture_texCoord ~0 clearcoatFactor clearcoatRoughnessFactor clearcoatRoughnessTexture Tiling ~1 ~1 Offset ~0 ~0 clearcoatRoughnessTexture_Rotation ~0 ~0 ~0 ~0 W clearcoatRoughnessTexture_texCoord ~0 clearcoatTexture Tiling ~1 ~1 Offset ~0 ~0 clearcoatTexture_Rotation ~0 ~0 ~0 ~0 W clearcoatTexture_texCoord ~0 emissiveFactor ~#000000ff emissiveTexture Tiling ~1 ~1 Offset ~0 ~0 emissiveTexture_Rotation ~0 ~0 ~0 ~0 W emissiveTexture_texCoord ~0 metallicFactor met
+3^1428848^0218931^~AnchorFernCollar ~-1.2 ~12 ~19.6 ~0 ~0 ~0 ~0.9 ~0.9 ~0.9
+4^3886696^1428848^~Fern_A2 ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+5^2787328^3886696^~Fern_A2_LOD0 ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+6^5366314^2787328^~Fern_A2_LOD0 (1) ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1 ~0 Fern glTF PBR (Metallic) Read-only. Use “Edit Material” below to make an editable copy. Alpha Cutoff ~0.500 ~#ffffffff ferns_albedo_2b119d7024d523941978270a3c642141 Roughness ~0.500 Edit Material Scene.005
+3^5607113^0218931^~Passage Wall L_Cap ~-11.75 ~11.12 ~26 ~0 ~0 ~0 ~0.84 ~0.28 ~16.3 ~0 SG_FreshTimber ~#6b5740ff ~0.250 Cube
+3^3989596^0218931^~Passage Wall L_MossTop ~-11.75 ~11.28 ~26 ~0 ~0 ~0 ~0.62 ~0.1 ~15.4 ~0 thick wet forest moss carpet with small ~#f2ffe6ff tex ~0.550 ~1.000 Cube
+3^7139646^0218931^~Passage Wall L_Rib_0 ~-11.75 ~6.5 ~18.8 ~0 ~0 ~0 ~0.88 ~9.5 ~0.42 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube
+3^9268977^0218931^~Passage Wall L_Rib_1 ~-11.75 ~6.5 ~22.4 ~0 ~0 ~0 ~0.88 ~9.5 ~0.42 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube
+3^6279021^0218931^~Passage Wall L_Rib_2 ~-11.75 ~6.5 ~26 ~0 ~0 ~0 ~0.88 ~9.5 ~0.42 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube
+3^4627212^0218931^~Passage Wall L_Rib_3 ~-11.75 ~6.5 ~29.6 ~0 ~0 ~0 ~0.88 ~9.5 ~0.42 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube
+3^8034065^0218931^~Passage Wall L_Rib_4 ~-11.75 ~6.5 ~33.2 ~0 ~0 ~0 ~0.88 ~9.5 ~0.42 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube
+3^3038312^0218931^~Passage Wall L_IronBand ~-11.75 ~9.35 ~26 ~0 ~0 ~0 ~0.72 ~0.22 ~16.1 ~0 SG_Iron ~#383633ff ~0.400 ~0.800 Cube
+3^9915085^0218931^~Passage Wall R_Cap ~-8.25 ~11.12 ~26 ~0 ~0 ~0 ~0.84 ~0.28 ~16.3 ~0 SG_FreshTimber ~#6b5740ff ~0.250 Cube
+3^9601169^0218931^~Passage Wall R_MossTop ~-8.25 ~11.28 ~26 ~0 ~0 ~0 ~0.62 ~0.1 ~15.4 ~0 thick wet forest moss carpet with small ~#f2ffe6ff tex ~0.550 ~1.000 Cube
+3^7962535^0218931^~Passage Wall R_Rib_0 ~-8.25 ~6.5 ~18.8 ~0 ~0 ~0 ~0.88 ~9.5 ~0.42 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube
+3^2012050^0218931^~Passage Wall R_Rib_1 ~-8.25 ~6.5 ~22.4 ~0 ~0 ~0 ~0.88 ~9.5 ~0.42 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube
+3^2305727^0218931^~Passage Wall R_Rib_2 ~-8.25 ~6.5 ~26 ~0 ~0 ~0 ~0.88 ~9.5 ~0.42 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube
+3^7764166^0218931^~Passage Wall R_Rib_3 ~-8.25 ~6.5 ~29.6 ~0 ~0 ~0 ~0.88 ~9.5 ~0.42 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube
+3^3755377^0218931^~Passage Wall R_Rib_4 ~-8.25 ~6.5 ~33.2 ~0 ~0 ~0 ~0.88 ~9.5 ~0.42 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cube
+3^6318189^0218931^~Passage Wall R_IronBand ~-8.25 ~9.35 ~26 ~0 ~0 ~0 ~0.72 ~0.22 ~16.1 ~0 SG_Iron ~#383633ff ~0.400 ~0.800 Cube
+3^5855355^0218931^~SluiceTieBeam_19.5 ~-10.05 ~11.12 ~19.5 ~0 ~0 ~0 ~4.3 ~0.32 ~0.32 ~0 SG_FreshTimber ~#6b5740ff ~0.250 Cube
+3^6505670^0218931^~SluiceTieBeam_23.8 ~-10.05 ~11.12 ~23.8 ~0 ~0 ~0 ~4.3 ~0.32 ~0.32 ~0 SG_FreshTimber ~#6b5740ff ~0.250 Cube
+3^8197413^0218931^~SluiceTieBeam_28.2 ~-10.05 ~11.12 ~28.2 ~0 ~0 ~0 ~4.3 ~0.32 ~0.32 ~0 SG_FreshTimber ~#6b5740ff ~0.250 Cube
+3^1485098^0218931^~SluiceTieBeam_32.5 ~-10.05 ~11.12 ~32.5 ~0 ~0 ~0 ~4.3 ~0.32 ~0.32 ~0 SG_FreshTimber ~#6b5740ff ~0.250 Cube
+2^8240989^6158166^~PlaneCrash_Dressing ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+3^8074884^8240989^~FuselageTear ~0.4 ~12.35 ~-2 ~350 ~64 ~18.0000038 ~1 ~1 ~1
+4^1771256^8074884^~TornRoofFlap ~0.1 ~1.05 ~-0.1 ~28.0000038 ~348 ~345 ~1.45 ~0.1 ~0.95 ~0 rusted corrugated tin roofing sheet, pat ~#c7c7c7ff tex ~0.550 ~1.000 Cube
+4^1364568^8074884^~JaggedRib_0 ~-0.55 ~0.75 ~0.65 ~18 ~346 ~0 ~0.08 ~0.08 ~1.15 ~0 SG_CharredMetal ~#383330ff ~0.360 ~0.620 Cube
+4^7906888^8074884^~JaggedRib_1 ~0.45 ~0.85 ~0.75 ~348 ~21.9999981 ~0 ~0.08 ~0.08 ~1.15 ~0 SG_CharredMetal ~#383330ff ~0.360 ~0.620 Cube
+4^7567665^8074884^~JaggedRib_2 ~-0.3 ~0.15 ~0.8 ~6 ~352 ~-2.682739e-8 ~0.08 ~0.08 ~1.15 ~0 SG_CharredMetal ~#383330ff ~0.360 ~0.620 Cube
+4^8026370^8074884^~JaggedRib_3 ~0.62 ~0.3 ~0.68 ~15.000001 ~28 ~-2.20972879e-7 ~0.08 ~0.08 ~1.15 ~0 SG_CharredMetal ~#383330ff ~0.360 ~0.620 Cube
+4^2506616^8074884^~JaggedRib_4 ~0.05 ~0.95 ~0.6 ~336 ~4 ~0 ~0.08 ~0.08 ~1.15 ~0 SG_CharredMetal ~#383330ff ~0.360 ~0.620 Cube
+4^6689284^8074884^~CabinEmberA ~0.15 ~0.1 ~0.1 ~0 ~0 ~0 ~0.48 ~0.22 ~0.42 ~0 SG_Ember ~#4c1905ff ~0.200 Sphere
+4^1245798^8074884^~CabinEmberB ~-0.35 ~0.05 ~0.35 ~0 ~0 ~0 ~0.32 ~0.16 ~0.3 ~0 SG_Ember ~#4c1905ff ~0.200 Sphere
+4^4203657^8074884^~CrashEmberLight ~0.1 ~0.65 ~0.3 ~348.15 ~296.175 ~343.137 ~0.999999762 ~1 ~0.999999762 Light Type Point Color ~#ff7324 Intensity ~3.00 Range ~9.0 Shadows Shadow Type None
+4^7941779^8074884^~BentFrameL ~-0.78 ~0.45 ~0.1 ~9.999998 ~0 ~21.9999981 ~0.12 ~1.3 ~0.14 ~0 SG_CharredMetal ~#383330ff ~0.360 ~0.620 Cube
+4^2427834^8074884^~BentFrameR ~0.8 ~0.35 ~0.15 ~352 ~0 ~336 ~0.12 ~1.2 ~0.14 ~0 SG_CharredMetal ~#383330ff ~0.360 ~0.620 Cube
+4^6094549^8074884^~TornSideSkin ~-0.88 ~0.5 ~-0.15 ~14 ~338 ~28 ~0.08 ~0.95 ~0.85 ~0 rusted corrugated tin roofing sheet, pat ~#c7c7c7ff tex ~0.550 ~1.000 Cube
+3^6971303^8240989^~SeparatedNoseSection ~-1.9 ~12.18 ~-3.2 ~14.0000038 ~328 ~334 ~1 ~1 ~1
+4^7529067^6971303^~NoseShell ~0 ~0.35 ~0 ~90 ~0 ~0 ~1.35 ~0.95 ~1.25 ~0 SG_WreckHullMetal ~#ffffffff SG_Tex_RivetedHull ~0.340 ~0.480 Cylinder
+4^2241217^6971303^~CharredCavity ~0 ~0.35 ~0.55 ~90 ~0 ~0 ~1.18 ~0.45 ~1.08 ~0 SG_CharredMetal ~#383330ff ~0.360 ~0.620 Cylinder
+4^8943525^6971303^~NoseRibA ~-0.45 ~0.35 ~1.05 ~12.000001 ~342 ~2.18211824e-7 ~0.08 ~0.09 ~0.85 ~0 SG_CharredMetal ~#383330ff ~0.360 ~0.620 Cube
+4^7944102^6971303^~NoseRibB ~0.4 ~0.55 ~1.1 ~344 ~21.9999981 ~-2.22045031e-7 ~0.08 ~0.09 ~0.95 ~0 SG_CharredMetal ~#383330ff ~0.360 ~0.620 Cube
+4^2741807^6971303^~CowlTearFlapA ~-0.58 ~0.55 ~0.58 ~24.0000019 ~16 ~37.9999962 ~0.55 ~0.07 ~0.72 ~0 rusted corrugated tin roofing sheet, pat ~#c7c7c7ff tex ~0.550 ~1.000 Cube
+4^2038605^6971303^~CowlTearFlapB ~0.54 ~0.62 ~0.5 ~342 ~348 ~328 ~0.5 ~0.07 ~0.65 ~0 rusted corrugated tin roofing sheet, pat ~#c7c7c7ff tex ~0.550 ~1.000 Cube
+3^0223162^8240989^~SnappedWingDebris ~-1.85 ~12.22 ~-1.1 ~7.999999 ~34 ~346 ~1 ~1 ~1
+4^9547148^0223162^~WingInnerPanel ~0 ~0 ~0 ~0 ~0 ~0 ~2.35 ~0.24 ~1.35 ~0 SG_WreckHullMetal ~#ffffffff SG_Tex_RivetedHull ~0.340 ~0.480 Cube
+4^8257076^0223162^~WingOuterTaper ~-1.45 ~-0.04 ~0.12 ~0 ~9.999999 ~12.000001 ~1.45 ~0.16 ~0.92 ~0 SG_WreckHullMetal ~#ffffffff SG_Tex_RivetedHull ~0.340 ~0.480 Cube
+4^8195077^0223162^~WingTipStripe ~-1.95 ~0.02 ~0.18 ~0 ~9.999999 ~12.000001 ~0.48 ~0.19 ~0.86 ~0 SG_Cloth_Rust ~#803824ff ~0.200 Cube
+4^9086710^0223162^~BentAileron ~-0.35 ~0.05 ~-0.78 ~32.0000076 ~-2.51687851e-7 ~354 ~1.85 ~0.08 ~0.34 ~0 rusted corrugated tin roofing sheet, pat ~#c7c7c7ff tex ~0.550 ~1.000 Cube
+4^3387331^0223162^~WingRootChar ~1.15 ~0 ~0 ~0 ~0 ~0 ~0.2 ~0.28 ~1.32 ~0 SG_CharredMetal ~#383330ff ~0.360 ~0.620 Cube
+4^8001827^0223162^~SnappedSpar1 ~1.55 ~0.06 ~0.28 ~-1.06721707e-7 ~14.000001 ~12 ~0.95 ~0.1 ~0.1 ~0 SG_CharredMetal ~#383330ff ~0.360 ~0.620 Cube
+4^0164162^0223162^~SnappedSpar2 ~1.5 ~-0.04 ~-0.25 ~0 ~342 ~352 ~0.85 ~0.09 ~0.1 ~0 SG_CharredMetal ~#383330ff ~0.360 ~0.620 Cube
+4^0963178^0223162^~SnappedSkinFlap ~1.35 ~0.18 ~0.05 ~0 ~0 ~36 ~0.65 ~0.06 ~0.95 ~0 rusted corrugated tin roofing sheet, pat ~#c7c7c7ff tex ~0.550 ~1.000 Cube
+3^5620007^8240989^~ScorchMark_0 ~1.4 ~12.025 ~1.8 ~90 ~28 ~0 ~2.2 ~2.8 ~1 ~0 SG_ScorchMark Unlit Transparent Blend Mode Alpha ~#140f0dd9 SG_Tex_ScorchMark Quad
+3^7568107^8240989^~ScorchMark_1 ~0.4 ~12.028 ~0.2 ~90 ~42.0000038 ~0 ~2.8 ~3.2 ~1 ~0 SG_ScorchMark Unlit Transparent Blend Mode Alpha ~#140f0dd9 SG_Tex_ScorchMark Quad
+3^2571294^8240989^~ScorchMark_2 ~-0.8 ~12.03 ~-1.3 ~90 ~18 ~0 ~3.2 ~3.4 ~1 ~0 SG_ScorchMark Unlit Transparent Blend Mode Alpha ~#140f0dd9 SG_Tex_ScorchMark Quad
+3^9771884^8240989^~ScorchMark_3 ~1 ~12.028 ~-2.2 ~90 ~345 ~0 ~3.4 ~3 ~1 ~0 SG_ScorchMark Unlit Transparent Blend Mode Alpha ~#140f0dd9 SG_Tex_ScorchMark Quad
+3^6423427^8240989^~ScorchMark_4 ~-2.1 ~12.026 ~-2.9 ~90 ~55.0000038 ~0 ~2.6 ~2.6 ~1 ~0 SG_ScorchMark Unlit Transparent Blend Mode Alpha ~#140f0dd9 SG_Tex_ScorchMark Quad
+3^6575349^8240989^~HullScrap_1 ~0.8 ~12.06 ~1.9 ~4 ~24.0000038 ~352 ~0.75 ~0.05 ~0.55 ~0 SG_WreckHullMetal ~#ffffffff SG_Tex_RivetedHull ~0.340 ~0.480 Cube
+3^7459517^8240989^~HullScrap_2 ~-0.4 ~12.07 ~1.2 ~354 ~322 ~9.999999 ~0.65 ~0.06 ~0.85 ~0 SG_WreckHullMetal ~#ffffffff SG_Tex_RivetedHull ~0.340 ~0.480 Cube
+3^8656858^8240989^~HullScrap_3 ~0.3 ~12.08 ~-0.3 ~10 ~52 ~346 ~0.95 ~0.05 ~0.6 ~0 SG_WreckHullMetal ~#ffffffff SG_Tex_RivetedHull ~0.340 ~0.480 Cube
+3^3054547^8240989^~SplinterPlank_1 ~0.1 ~12.14 ~1.4 ~13.999999 ~338 ~6.00000048 ~0.18 ~0.08 ~1.35 ~0 SG_FreshTimber ~#6b5740ff ~0.250 Cube
+3^2299667^8240989^~SplinterPlank_2 ~-0.7 ~12.16 ~-0.2 ~344 ~35.9999962 ~352 ~0.22 ~0.08 ~1.45 ~0 SG_FreshTimber ~#6b5740ff ~0.250 Cube
+3^7422018^8240989^~SplinterPlank_3 ~1.5 ~12.14 ~-0.9 ~18.0000019 ~65.00001 ~9.999998 ~0.2 ~0.08 ~1.25 ~0 SG_FreshTimber ~#6b5740ff ~0.250 Cube
+3^8489745^8240989^~BentStrut_1 ~0.5 ~12.1 ~0.8 ~84.00008 ~29.9999981 ~0 ~0.08 ~0.75 ~0.08 ~0 SG_CharredMetal ~#383330ff ~0.360 ~0.620 Cylinder
+3^6140082^8240989^~BentStrut_2 ~-1.2 ~12.12 ~-1.9 ~78.00002 ~317.999969 ~-0.000008212853 ~0.09 ~0.85 ~0.09 ~0 SG_CharredMetal ~#383330ff ~0.360 ~0.620 Cylinder
+3^3183140^8240989^~TurbineRing ~0.9 ~12.22 ~-0.6 ~68.0000153 ~24.9999962 ~342 ~0.72 ~0.16 ~0.72 ~0 SG_WreckHullMetal ~#ffffffff SG_Tex_RivetedHull ~0.340 ~0.480 Cylinder
+3^0393958^8240989^~RustPanel_1 ~-0.2 ~12.12 ~-1.6 ~21.9999981 ~342 ~16 ~0.85 ~0.05 ~0.75 ~0 SG_Cloth_Rust ~#803824ff ~0.200 Cube
+3^5418023^8240989^~WreckOvergrowthFerns ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+4^0088788^5418023^~Fern_A2_LOD0 (1) ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1 Scene.005 ~0 Fern (Instanced) 16 Instanced glTF Metallic Roughness (Alpha Clip) (Double-Sided) AlphaClip ~0 Blend ~0 Cull ~2 QueueOffset ~0 ~0 WorkflowMode ~1 _CLEARCOAT ~0 _EMISSIVE ~1 alphaCutoff ~0.500 baseColorFactor ~#ffffffff baseColorTexture ferns_albedo_2b119d7024d523941978270a3c642141 Tiling ~1 ~1 Offset ~0 ~0 baseColorTexture_Rotation ~0 ~0 ~0 ~0 W baseColorTexture_texCoord ~0 clearcoatFactor clearcoatRoughnessFactor clearcoatRoughnessTexture Tiling ~1 ~1 Offset ~0 ~0 clearcoatRoughnessTexture_Rotation ~0 ~0 ~0 ~0 W clearcoatRoughnessTexture_texCoord ~0 clearcoatTexture Tiling ~1 ~1 Offset ~0 ~0 clearcoatTexture_Rotation ~0 ~0 ~0 ~0 W clearcoatTexture_texCoord ~0 emissiveFactor ~#000000ff emissiveTexture Tiling ~1 ~1 Offset ~0 ~0 emissiveTexture_Rotation ~0 ~0 ~0 ~0 W emissiveTexture_texCoord ~0 metallicFactor met
+3^2553435^8240989^~ImpactBough ~1.5 ~13.35 ~-2.7 ~67.9999847 ~42 ~22.0000019 ~0.28 ~2.3 ~0.28 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cylinder
+3^8272422^8240989^~WreckClaimingVines ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+4^1517744^8272422^~_VT2 ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1 Cylinder ~0 SG_Vine (Instanced) 9 Instanced Lit AlphaClip ~0 BaseColor ~#427538ff BaseMap SG Moss Grain Tiling ~1 ~1 Offset ~0 ~0 Blend ~0 BumpMap Tiling ~1 ~1 Offset ~0 ~0 BumpScale ~1 Cull ~2 Cutoff ~0.500 EmissionColor ~#000000ff EmissionMap Tiling ~1 ~1 Offset ~0 ~0 MetallicGlossMap Tiling ~1 ~1 Offset ~0 ~0 OcclusionMap Tiling ~1 ~1 Offset ~0 ~0 OcclusionStrength ~1.000 QueueOffset ~0 ~0.350 SpecColor SpecGlossMap Tiling ~1 ~1 Offset ~0 ~0 ~0 WorkflowMode ~1 _EMISSION ~0 InstancedMeshRenderer Count ~14 Update Once Graph Place Copies Draws all 14 copies Graph Properties Copies WreckClaimingVines__VT2_Transforms
+1^7118303^^~PrimitivesPass ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+2^1468147^7118303^~FoliageSphereReplacements ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+3^8440598^1468147^~Fern_A2_LOD0 (1) ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1 Scene.005 ~0 Fern (Instanced) 17 Instanced glTF Metallic Roughness (Alpha Clip) (Double-Sided) AlphaClip ~0 Blend ~0 Cull ~2 QueueOffset ~0 ~0 WorkflowMode ~1 _CLEARCOAT ~0 _EMISSIVE ~1 alphaCutoff ~0.500 baseColorFactor ~#ffffffff baseColorTexture ferns_albedo_2b119d7024d523941978270a3c642141 Tiling ~1 ~1 Offset ~0 ~0 baseColorTexture_Rotation ~0 ~0 ~0 ~0 W baseColorTexture_texCoord ~0 clearcoatFactor clearcoatRoughnessFactor clearcoatRoughnessTexture Tiling ~1 ~1 Offset ~0 ~0 clearcoatRoughnessTexture_Rotation ~0 ~0 ~0 ~0 W clearcoatRoughnessTexture_texCoord ~0 clearcoatTexture Tiling ~1 ~1 Offset ~0 ~0 clearcoatTexture_Rotation ~0 ~0 ~0 ~0 W clearcoatTexture_texCoord ~0 emissiveFactor ~#000000ff emissiveTexture Tiling ~1 ~1 Offset ~0 ~0 emissiveTexture_Rotation ~0 ~0 ~0 ~0 W emissiveTexture_texCoord ~0 metallicFactor met
+2^2279291^7118303^~LanternCapsAndCups ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+3^4164429^2279291^~_LC ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1 Cube ~0 SG_OfficialBrass (Instanced) Instanced Lit AlphaClip ~0 BaseColor ~#b88f47ff BaseMap Tiling ~1 ~1 Offset ~0 ~0 Blend ~0 BumpMap Tiling ~1 ~1 Offset ~0 ~0 BumpScale ~1 Cull ~2 Cutoff ~0.500 EmissionColor ~#000000ff EmissionMap Tiling ~1 ~1 Offset ~0 ~0 ~0.900 MetallicGlossMap Tiling ~1 ~1 Offset ~0 ~0 OcclusionMap Tiling ~1 ~1 Offset ~0 ~0 OcclusionStrength ~1.000 QueueOffset ~0 ~0.750 SpecColor SpecGlossMap Tiling ~1 ~1 Offset ~0 ~0 ~0 WorkflowMode ~1 _EMISSION ~0 InstancedMeshRenderer Count ~15 Update Once Graph Place Copies Draws all 15 copies Graph Properties Copies LanternCapsAndCups__LC_Transforms
+2^2674650^7118303^~LanternCageRibs ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+3^5307803^2674650^~_LR ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1 Cube ~0 SG_Iron (Instanced) Instanced Lit AlphaClip ~0 BaseColor ~#383633ff BaseMap Tiling ~1 ~1 Offset ~0 ~0 Blend ~0 BumpMap Tiling ~1 ~1 Offset ~0 ~0 BumpScale ~1 Cull ~2 Cutoff ~0.500 EmissionColor ~#000000ff EmissionMap Tiling ~1 ~1 Offset ~0 ~0 ~0.800 MetallicGlossMap Tiling ~1 ~1 Offset ~0 ~0 OcclusionMap Tiling ~1 ~1 Offset ~0 ~0 OcclusionStrength ~1.000 QueueOffset ~0 ~0.400 SpecColor SpecGlossMap Tiling ~1 ~1 Offset ~0 ~0 ~0 WorkflowMode ~1 _EMISSION ~0 InstancedMeshRenderer Count ~20 Update Once Graph Place Copies Draws all 20 copies Graph Properties Copies LanternCageRibs__LR_Transforms
+2^5548683^7118303^~CabinEmberA_Coal ~0.515426934 ~12.5066748 ~-2.06804323 ~18 ~34 ~22 ~0.34 ~0.16 ~0.28 ~0 SG_Ember ~#4c1905ff ~0.200 Cube
+2^9772603^7118303^~CabinEmberB_Coal ~0.566563666 ~12.3510952 ~-1.53121924 ~18 ~34 ~22 ~0.34 ~0.16 ~0.28 ~0 SG_Ember ~#4c1905ff ~0.200 Cube
+1^8553210^^~RainMast_PolishPass ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+2^2244107^8553210^~WreckEmberGlowA ~0.7 ~13 ~-2 ~0 ~0 ~0 ~1 ~1 ~1 Light Type Point Color ~#ff611a Intensity ~6.40 Range ~14.0 Shadows Shadow Type None
+2^6823194^8553210^~WreckEmberGlowB ~-1.7 ~12.9 ~-2.2 ~0 ~0 ~0 ~1 ~1 ~1 Light Type Point Color ~#ff7524 Intensity ~4.40 Range ~12.0 Shadows Shadow Type None
+2^6546258^8553210^~ClimbRouteGlow ~3.6 ~15 ~45 ~0 ~0 ~0 ~1 ~1 ~1 Light Type Point Color ~#ffc25c Intensity ~4.60 Range ~15.0 Shadows Shadow Type None
+2^2110095^8553210^~MastPlatformBeaconFill ~0 ~16.5 ~45.5 ~0 ~0 ~0 ~1 ~1 ~1 Light Type Point Color ~#ffcc66 Intensity ~5.40 Range ~18.0 Shadows Shadow Type None
+2^9124830^8553210^~GorgeStormGlow ~0 ~4 ~25 ~0 ~0 ~0 ~1 ~1 ~1 Light Type Point Color ~#298fb3 Intensity ~5.80 Range ~30.0 Shadows Shadow Type None
+2^7135332^8553210^~CrashWreckPolish ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+3^4524867^7135332^~TornHullRib_0 ~0.2 ~12.6 ~-2.3 ~28.0000038 ~35.0000038 ~318 ~0.08 ~1.3 ~0.12 ~0 SG_CharredMetal ~#383330ff ~0.360 ~0.620 Cube
+3^2850559^7135332^~TornHullRib_1 ~0.5 ~13 ~-2.6 ~342 ~51.9999962 ~334 ~0.08 ~1.4 ~0.12 ~0 SG_CharredMetal ~#383330ff ~0.360 ~0.620 Cube
+3^6747458^7135332^~TornHullRib_2 ~-0.9 ~12.5 ~-2.8 ~33.9999962 ~338 ~48 ~0.08 ~1.1 ~0.12 ~0 SG_CharredMetal ~#383330ff ~0.360 ~0.620 Cube
+3^2832830^7135332^~TornHullRib_3 ~-1.3 ~12.4 ~-1.5 ~336 ~16 ~296 ~0.08 ~1.2 ~0.12 ~0 SG_CharredMetal ~#383330ff ~0.360 ~0.620 Cube
+3^3071485^7135332^~TornHullRib_4 ~1.1 ~12.8 ~-1.9 ~15.9999981 ~320 ~32 ~0.08 ~1.2 ~0.12 ~0 SG_CharredMetal ~#383330ff ~0.360 ~0.620 Cube
+3^5149160^7135332^~WreckClaimingVine_0 ~0.8 ~13.1 ~-2.1 ~42.0000038 ~23.9999981 ~324 ~0.11 ~1.1 ~0.11 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cylinder
+3^1692607^7135332^~WreckClaimingVine_1 ~-1.5 ~12.6 ~-2.6 ~328 ~48 ~54 ~0.11 ~1 ~0.11 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cylinder
+3^1813383^7135332^~WreckClaimingVine_2 ~-1.9 ~12.4 ~-0.9 ~68.00001 ~338 ~29.9999943 ~0.11 ~0.9 ~0.11 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cylinder
+3^3726689^7135332^~WreckClaimingVine_3 ~1.6 ~13.4 ~-2.5 ~334 ~325 ~44 ~0.11 ~1.2 ~0.11 ~0 SG_Vine ~#427538ff SG Moss Grain ~0.350 Cylinder
+3^5872996^7135332^~WreckOvergrowthFerns ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+4^2119648^5872996^~Fern_A2_LOD0 (1) ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1 Scene.005 ~0 Fern (Instanced) 29 Instanced glTF Metallic Roughness (Alpha Clip) (Double-Sided) AlphaClip ~0 Blend ~0 Cull ~2 QueueOffset ~0 ~0 WorkflowMode ~1 _CLEARCOAT ~0 _EMISSIVE ~1 alphaCutoff ~0.500 baseColorFactor ~#ffffffff baseColorTexture ferns_albedo_2b119d7024d523941978270a3c642141 Tiling ~1 ~1 Offset ~0 ~0 baseColorTexture_Rotation ~0 ~0 ~0 ~0 W baseColorTexture_texCoord ~0 clearcoatFactor clearcoatRoughnessFactor clearcoatRoughnessTexture Tiling ~1 ~1 Offset ~0 ~0 clearcoatRoughnessTexture_Rotation ~0 ~0 ~0 ~0 W clearcoatRoughnessTexture_texCoord ~0 clearcoatTexture Tiling ~1 ~1 Offset ~0 ~0 clearcoatTexture_Rotation ~0 ~0 ~0 ~0 W clearcoatTexture_texCoord ~0 emissiveFactor ~#000000ff emissiveTexture Tiling ~1 ~1 Offset ~0 ~0 emissiveTexture_Rotation ~0 ~0 ~0 ~0 W emissiveTexture_texCoord ~0 metallicFactor met
+2^3911824^8553210^~SeveredCableRoot_GapS ~-1.8 ~11.75 ~19.6 ~8.000001 ~7.999999 ~0 ~1 ~1 ~1
+3^9364860^3911824^~RootShaft ~0 ~0 ~0.9 ~90 ~0 ~0 ~0.84 ~0.9 ~0.84 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cylinder
+3^3314713^3911824^~SawnHeartwoodFace ~0 ~0 ~1.82 ~90 ~0 ~0 ~0.777 ~0.03 ~0.777 ~0 SG_CutHeartwood ~#ffffffff SG_Tex_CutHeartwood ~0.180 Cylinder
+3^6108302^3911824^~CharredScarRing ~0 ~0 ~1.66 ~90 ~0 ~0 ~0.9156 ~0.15 ~0.9156 ~0 SG_CharredMetal ~#383330ff ~0.360 ~0.620 Cylinder
+3^5767209^3911824^~IronClampBand ~0 ~0 ~0.81 ~90 ~0 ~0 ~0.9408 ~0.14 ~0.9408 ~0 SG_Iron ~#383633ff ~0.400 ~0.800 Cylinder
+3^7047506^3911824^~CondemnationBand ~0 ~0 ~1.38 ~90 ~0 ~0 ~0.8904 ~0.1 ~0.8904 ~0 SG_RemovalPaint ~#8c140fff ~0.300 Cylinder
+3^9630644^3911824^~DanglingDeadRoot ~-0.147 ~-1.1 ~1.72 ~8 ~5.38852554e-8 ~348 ~0.07 ~1.2 ~0.07 ~0 SG_WitheredVine ~#4c3017ff ~0.150 Cylinder
+2^4357092^8553210^~SeveredCableRoot_GapN ~-1.8 ~11.75 ~30.2 ~7.999999 ~174 ~0 ~1 ~1 ~1
+3^8405442^4357092^~RootShaft ~0 ~0 ~0.9 ~90 ~0 ~0 ~0.84 ~0.9 ~0.84 ~0 wet dark tropical tree bark, deep vertic ~#fff0dbff tex ~0.420 ~1.000 Cylinder
+3^6549749^4357092^~SawnHeartwoodFace ~0 ~0 ~1.82 ~90 ~0 ~0 ~0.777 ~0.03 ~0.777 ~0 SG_CutHeartwood ~#ffffffff SG_Tex_CutHeartwood ~0.180 Cylinder
+3^8579144^4357092^~CharredScarRing ~0 ~0 ~1.66 ~90 ~0 ~0 ~0.9156 ~0.15 ~0.9156 ~0 SG_CharredMetal ~#383330ff ~0.360 ~0.620 Cylinder
+3^6433513^4357092^~IronClampBand ~0 ~0 ~0.81 ~90 ~0 ~0 ~0.9408 ~0.14 ~0.9408 ~0 SG_Iron ~#383633ff ~0.400 ~0.800 Cylinder
+3^3585220^4357092^~CondemnationBand ~0 ~0 ~1.38 ~90 ~0 ~0 ~0.8904 ~0.1 ~0.8904 ~0 SG_RemovalPaint ~#8c140fff ~0.300 Cylinder
+3^9920341^4357092^~DanglingDeadRoot ~-0.147 ~-1.1 ~1.72 ~8 ~5.38852554e-8 ~348 ~0.07 ~1.2 ~0.07 ~0 SG_WitheredVine ~#4c3017ff ~0.150 Cylinder
+2^2714274^8553210^~StormLanternPosts ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+3^8647200^2714274^~_SP ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1 Cube ~0 SG_FreshTimber (Instanced) Instanced Lit AlphaClip ~0 BaseColor ~#6b5740ff BaseMap Tiling ~1 ~1 Offset ~0 ~0 Blend ~0 BumpMap Tiling ~1 ~1 Offset ~0 ~0 BumpScale ~1 Cull ~2 Cutoff ~0.500 EmissionColor ~#000000ff EmissionMap Tiling ~1 ~1 Offset ~0 ~0 MetallicGlossMap Tiling ~1 ~1 Offset ~0 ~0 OcclusionMap Tiling ~1 ~1 Offset ~0 ~0 OcclusionStrength ~1.000 QueueOffset ~0 ~0.250 SpecColor SpecGlossMap Tiling ~1 ~1 Offset ~0 ~0 ~0 WorkflowMode ~1 _EMISSION ~0 InstancedMeshRenderer Count ~8 Update Once Graph Place Copies Draws all 8 copies Graph Properties Copies StormLanternPosts__SP_Transforms
+2^4681975^8553210^~StormLanternPlinths ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+3^9790876^4681975^~_SPL ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1 Cube ~0 SG_Iron (Instanced) Instanced Lit AlphaClip ~0 BaseColor ~#383633ff BaseMap Tiling ~1 ~1 Offset ~0 ~0 Blend ~0 BumpMap Tiling ~1 ~1 Offset ~0 ~0 BumpScale ~1 Cull ~2 Cutoff ~0.500 EmissionColor ~#000000ff EmissionMap Tiling ~1 ~1 Offset ~0 ~0 ~0.800 MetallicGlossMap Tiling ~1 ~1 Offset ~0 ~0 OcclusionMap Tiling ~1 ~1 Offset ~0 ~0 OcclusionStrength ~1.000 QueueOffset ~0 ~0.400 SpecColor SpecGlossMap Tiling ~1 ~1 Offset ~0 ~0 ~0 WorkflowMode ~1 _EMISSION ~0 InstancedMeshRenderer Count ~8 Update Once Graph Place Copies Draws all 8 copies Graph Properties Copies StormLanternPlinths__SPL_Transforms
+2^2916564^8553210^~StormLanternCaps ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+3^2716961^2916564^~_SC ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1 Cube ~0 SG_OfficialBrass (Instanced) Instanced Lit AlphaClip ~0 BaseColor ~#b88f47ff BaseMap Tiling ~1 ~1 Offset ~0 ~0 Blend ~0 BumpMap Tiling ~1 ~1 Offset ~0 ~0 BumpScale ~1 Cull ~2 Cutoff ~0.500 EmissionColor ~#000000ff EmissionMap Tiling ~1 ~1 Offset ~0 ~0 ~0.900 MetallicGlossMap Tiling ~1 ~1 Offset ~0 ~0 OcclusionMap Tiling ~1 ~1 Offset ~0 ~0 OcclusionStrength ~1.000 QueueOffset ~0 ~0.750 SpecColor SpecGlossMap Tiling ~1 ~1 Offset ~0 ~0 ~0 WorkflowMode ~1 _EMISSION ~0 InstancedMeshRenderer Count ~16 Update Once Graph Place Copies Draws all 16 copies Graph Properties Copies StormLanternCaps__SC_Transforms
+2^3998802^8553210^~StormLanternBulbs ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+3^5594232^3998802^~_SB ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1 Cube ~0 SG_LanternGlass (Instanced) 2 Instanced Lit AlphaClip ~0 BaseColor ~#ebb85cff BaseMap Tiling ~1 ~1 Offset ~0 ~0 Blend ~0 BumpMap Tiling ~1 ~1 Offset ~0 ~0 BumpScale ~1 Cull ~2 Cutoff ~0.500 EmissionColor ~#ffc747ff EmissionMap Tiling ~1 ~1 Offset ~0 ~0 MetallicGlossMap Tiling ~1 ~1 Offset ~0 ~0 OcclusionMap Tiling ~1 ~1 Offset ~0 ~0 OcclusionStrength ~1.000 QueueOffset ~0 ~0.800 SpecColor SpecGlossMap Tiling ~1 ~1 Offset ~0 ~0 ~0 WorkflowMode ~1 _EMISSION ~1 InstancedMeshRenderer Count ~8 Update Once Graph Place Copies Draws all 8 copies Graph Properties Copies StormLanternBulbs__SB_Transforms
+2^5404662^8553210^~MastWinchHouseDressing ~0 ~13 ~48 ~0 ~0 ~0 ~1 ~1 ~1
+3^5655429^5404662^~WinchCornerPost ~-1.02 ~0 ~-1.02 ~0 ~0 ~0 ~0.22 ~2.15 ~0.22 ~0 SG_FreshTimber ~#6b5740ff ~0.250 Cube
+3^4288069^5404662^~WinchCornerPost ~1.02 ~0 ~-1.02 ~0 ~0 ~0 ~0.22 ~2.15 ~0.22 ~0 SG_FreshTimber ~#6b5740ff ~0.250 Cube
+3^2268343^5404662^~WinchCornerPost ~-1.02 ~0 ~1.02 ~0 ~0 ~0 ~0.22 ~2.15 ~0.22 ~0 SG_FreshTimber ~#6b5740ff ~0.250 Cube
+3^3092841^5404662^~WinchCornerPost ~1.02 ~0 ~1.02 ~0 ~0 ~0 ~0.22 ~2.15 ~0.22 ~0 SG_FreshTimber ~#6b5740ff ~0.250 Cube
+3^5481738^5404662^~WinchCornice ~0 ~1.08 ~0 ~0 ~0 ~0 ~2.45 ~0.16 ~2.45 ~0 SG_OfficialBrass ~#b88f47ff ~0.750 ~0.900 Cube
+3^4153173^5404662^~WinchRoofCap ~0 ~1.24 ~0 ~0 ~0 ~0 ~2.6 ~0.18 ~2.6 ~0 SG_Iron ~#383633ff ~0.400 ~0.800 Cube
+3^4427442^5404662^~WinchWindowPane ~0 ~0.15 ~-1.03 ~0 ~0 ~0 ~0.96 ~0.86 ~0.06 ~0 SG_LanternGlass ~#ebb85cff ~0.800 Cube
+3^2117496^5404662^~WinchWinTop ~0 ~0.58 ~-1.05 ~0 ~0 ~0 ~1.06 ~0.09 ~0.1 ~0 SG_FreshTimber ~#6b5740ff ~0.250 Cube
+3^7115000^5404662^~WinchWinBot ~0 ~-0.28 ~-1.05 ~0 ~0 ~0 ~1.06 ~0.09 ~0.1 ~0 SG_FreshTimber ~#6b5740ff ~0.250 Cube
+3^8857395^5404662^~WinchWinL ~-0.48 ~0.15 ~-1.05 ~0 ~0 ~0 ~0.09 ~0.86 ~0.1 ~0 SG_FreshTimber ~#6b5740ff ~0.250 Cube
+3^1037212^5404662^~WinchWinR ~0.48 ~0.15 ~-1.05 ~0 ~0 ~0 ~0.09 ~0.86 ~0.1 ~0 SG_FreshTimber ~#6b5740ff ~0.250 Cube
+3^4822641^5404662^~WinchWinMulV ~0 ~0.15 ~-1.06 ~0 ~0 ~0 ~0.06 ~0.86 ~0.1 ~0 SG_FreshTimber ~#6b5740ff ~0.250 Cube
+3^9155022^5404662^~WinchWinMulH ~0 ~0.15 ~-1.06 ~0 ~0 ~0 ~0.96 ~0.06 ~0.1 ~0 SG_FreshTimber ~#6b5740ff ~0.250 Cube
+2^1861690^8553210^~MastPoleRigging ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+3^9437309^1861690^~MastBrassCollar ~0 ~15.5 ~48 ~0 ~0 ~0 ~0.85 ~0.14 ~0.85 ~0 SG_OfficialBrass ~#b88f47ff ~0.750 ~0.900 Cylinder
+3^9524518^1861690^~MastBrassCollar ~0 ~18 ~48 ~0 ~0 ~0 ~0.85 ~0.14 ~0.85 ~0 SG_OfficialBrass ~#b88f47ff ~0.750 ~0.900 Cylinder
+3^4437977^1861690^~MastBrassCollar ~0 ~20.5 ~48 ~0 ~0 ~0 ~0.85 ~0.14 ~0.85 ~0 SG_OfficialBrass ~#b88f47ff ~0.750 ~0.900 Cylinder
+3^7042877^1861690^~MastBrassCollar ~0 ~22 ~48 ~0 ~0 ~0 ~0.85 ~0.14 ~0.85 ~0 SG_OfficialBrass ~#b88f47ff ~0.750 ~0.900 Cylinder
+3^3699165^1861690^~BeaconCrownHood ~1.1 ~22.2 ~48 ~0 ~0 ~0 ~0.85 ~0.12 ~0.85 ~0 SG_OfficialBrass ~#b88f47ff ~0.750 ~0.900 Cube
+3^9102001^1861690^~BeaconCrownBase ~1.1 ~21.48 ~48 ~0 ~0 ~0 ~0.68 ~0.1 ~0.68 ~0 SG_Iron ~#383633ff ~0.400 ~0.800 Cube
+3^7596695^1861690^~BeaconCrownHood ~-0.6 ~22.2 ~49 ~0 ~0 ~0 ~0.85 ~0.12 ~0.85 ~0 SG_OfficialBrass ~#b88f47ff ~0.750 ~0.900 Cube
+3^7691793^1861690^~BeaconCrownBase ~-0.6 ~21.48 ~49 ~0 ~0 ~0 ~0.68 ~0.1 ~0.68 ~0 SG_Iron ~#383633ff ~0.400 ~0.800 Cube
+3^1844788^1861690^~BeaconCrownHood ~-0.6 ~22.2 ~47 ~0 ~0 ~0 ~0.85 ~0.12 ~0.85 ~0 SG_OfficialBrass ~#b88f47ff ~0.750 ~0.900 Cube
+3^3640849^1861690^~BeaconCrownBase ~-0.6 ~21.48 ~47 ~0 ~0 ~0 ~0.68 ~0.1 ~0.68 ~0 SG_Iron ~#383633ff ~0.400 ~0.800 Cube
+2^4045005^8553210^~RainMastDampSheen ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+3^4350079^4045005^~_RMD ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1 Quad ~0 SG_DampPlankStain (Instanced) 8 Instanced Lit (Transparent) AlphaClip ~0 BaseColor ~#19211f4d BaseMap SG_Tex_DampPlankStain Tiling ~1 ~1 Offset ~0 ~0 Blend ~0 BumpMap Tiling ~1 ~1 Offset ~0 ~0 BumpScale ~1 Cull ~2 Cutoff ~0.500 EmissionColor ~#000000ff EmissionMap Tiling ~1 ~1 Offset ~0 ~0 MetallicGlossMap Tiling ~1 ~1 Offset ~0 ~0 OcclusionMap Tiling ~1 ~1 Offset ~0 ~0 OcclusionStrength ~1.000 QueueOffset ~0 ~0.520 SpecColor SpecGlossMap Tiling ~1 ~1 Offset ~0 ~0 ~0 WorkflowMode ~1 _EMISSION ~0 InstancedMeshRenderer Count ~4 Update Once Graph Place Copies Draws all 4 copies Graph Properties Copies RainMastDampSheen__RMD_Transforms
+1^3271101^^~RainMast_ArtPass ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+2^5844081^3271101^~StormLanternCageRibs ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+3^1945195^5844081^~_SLR ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1 Cube ~0 SG_Iron (Instanced) Instanced Lit AlphaClip ~0 BaseColor ~#383633ff BaseMap Tiling ~1 ~1 Offset ~0 ~0 Blend ~0 BumpMap Tiling ~1 ~1 Offset ~0 ~0 BumpScale ~1 Cull ~2 Cutoff ~0.500 EmissionColor ~#000000ff EmissionMap Tiling ~1 ~1 Offset ~0 ~0 ~0.800 MetallicGlossMap Tiling ~1 ~1 Offset ~0 ~0 OcclusionMap Tiling ~1 ~1 Offset ~0 ~0 OcclusionStrength ~1.000 QueueOffset ~0 ~0.400 SpecColor SpecGlossMap Tiling ~1 ~1 Offset ~0 ~0 ~0 WorkflowMode ~1 _EMISSION ~0 InstancedMeshRenderer Count ~76 Update Once Graph Place Copies Draws all 76 copies Graph Properties Copies StormLanternCageRibs__SLR_Transforms
+2^2370690^3271101^~StormLanternBrassFinials ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+3^4615702^2370690^~_SLF ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1 Cube ~0 SG_OfficialBrass (Instanced) Instanced Lit AlphaClip ~0 BaseColor ~#b88f47ff BaseMap Tiling ~1 ~1 Offset ~0 ~0 Blend ~0 BumpMap Tiling ~1 ~1 Offset ~0 ~0 BumpScale ~1 Cull ~2 Cutoff ~0.500 EmissionColor ~#000000ff EmissionMap Tiling ~1 ~1 Offset ~0 ~0 ~0.900 MetallicGlossMap Tiling ~1 ~1 Offset ~0 ~0 OcclusionMap Tiling ~1 ~1 Offset ~0 ~0 OcclusionStrength ~1.000 QueueOffset ~0 ~0.750 SpecColor SpecGlossMap Tiling ~1 ~1 Offset ~0 ~0 ~0 WorkflowMode ~1 _EMISSION ~0 InstancedMeshRenderer Count ~27 Update Once Graph Place Copies Draws all 27 copies Graph Properties Copies StormLanternBrassFinials__SLF_Transforms
+2^2878459^3271101^~CrashWreckArtPass ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+3^8706224^2878459^~WreckJungleFrond_0 ~0.45 ~12.85 ~-2.15 ~21.9999981 ~160 ~18 ~0.65 ~0.95 ~1 ~0 SG_BotanicalLeaf Unlit Transparent Blend Mode Alpha ~#d9e6d6ff SG_Tex_BotanicalLeaf Quad
+3^7643082^2878459^~WreckJungleFrond_1 ~-0.25 ~12.75 ~-2.4 ~17.9999981 ~130 ~336 ~0.6 ~0.9 ~1 ~0 SG_BotanicalLeaf Unlit Transparent Blend Mode Alpha ~#d9e6d6ff SG_Tex_BotanicalLeaf Quad
+3^9097207^2878459^~WreckJungleFrond_2 ~-1.65 ~12.55 ~-2.85 ~26.0000019 ~200 ~32 ~0.58 ~0.88 ~1 ~0 SG_BotanicalLeaf Unlit Transparent Blend Mode Alpha ~#d9e6d6ff SG_Tex_BotanicalLeaf Quad
+3^5566342^2878459^~WreckJungleFrond_3 ~-1.95 ~12.5 ~-1.05 ~20.0000019 ~145 ~342 ~0.62 ~0.92 ~1 ~0 SG_BotanicalLeaf Unlit Transparent Blend Mode Alpha ~#d9e6d6ff SG_Tex_BotanicalLeaf Quad
+3^0724154^2878459^~WreckJungleFrond_4 ~1.25 ~12.9 ~-1.85 ~16.0000019 ~175 ~28 ~0.6 ~0.88 ~1 ~0 SG_BotanicalLeaf Unlit Transparent Blend Mode Alpha ~#d9e6d6ff SG_Tex_BotanicalLeaf Quad
+3^2527787^2878459^~WreckJungleFrond_5 ~-0.95 ~12.6 ~-1.8 ~24.0000038 ~155 ~330 ~0.55 ~0.82 ~1 ~0 SG_BotanicalLeaf Unlit Transparent Blend Mode Alpha ~#d9e6d6ff SG_Tex_BotanicalLeaf Quad
+3^4757330^2878459^~TornHullShardA ~-0.45 ~12.14 ~-0.35 ~6.000001 ~24 ~348 ~1.25 ~0.06 ~0.72 ~0 SG_WreckHullMetal ~#ffffffff SG_Tex_RivetedHull ~0.340 ~0.480 Cube
+3^6923645^2878459^~BrassFlightLogBox ~0.85 ~12.22 ~-0.65 ~0 ~328 ~0 ~0.52 ~0.3 ~0.38 ~0 SG_OfficialBrass ~#b88f47ff ~0.750 ~0.900 Cube
+3^5157288^2878459^~FlightLogStripe ~0.85 ~12.22 ~-0.65 ~0 ~328 ~0 ~0.54 ~0.08 ~0.4 ~0 SG_Iron ~#383633ff ~0.400 ~0.800 Cube
+2^7711176^3271101^~GapAnchorPlateS ~-1.8 ~12.06 ~19.6 ~0 ~7.999999 ~0 ~0.65 ~0.14 ~0.55 ~0 SG_Iron ~#383633ff ~0.400 ~0.800 Cube
+2^1105932^3271101^~GapAnchorPlateS_Turnbuckle ~-1.65 ~12.22 ~19.6 ~90 ~7.999999 ~0 ~0.14 ~0.38 ~0.14 ~0 SG_OfficialBrass ~#b88f47ff ~0.750 ~0.900 Cylinder
+2^9927989^3271101^~GapAnchorPlateN ~-1.8 ~12.06 ~30.2 ~0 ~174 ~0 ~0.65 ~0.14 ~0.55 ~0 SG_Iron ~#383633ff ~0.400 ~0.800 Cube
+2^8794108^3271101^~GapAnchorPlateN_Turnbuckle ~-1.65 ~12.22 ~30.2 ~90 ~174 ~0 ~0.14 ~0.38 ~0.14 ~0 SG_OfficialBrass ~#b88f47ff ~0.750 ~0.900 Cylinder
+2^6622452^3271101^~RainMastNodeGrandeur ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+3^3302514^6622452^~WinchPlinth ~-1.18 ~12.25 ~46.82 ~0 ~0 ~0 ~0.48 ~0.5 ~0.48 ~0 wet dark basalt rock surface, rough, pat ~#c7c7c7ff tex ~0.550 ~1.000 Cube
+3^4232397^6622452^~WinchCap ~-1.18 ~14.08 ~46.82 ~0 ~0 ~0 ~0.42 ~0.14 ~0.42 ~0 SG_OfficialBrass ~#b88f47ff ~0.750 ~0.900 Cube
+3^1574705^6622452^~WinchPlinth ~1.18 ~12.25 ~46.82 ~0 ~0 ~0 ~0.48 ~0.5 ~0.48 ~0 wet dark basalt rock surface, rough, pat ~#c7c7c7ff tex ~0.550 ~1.000 Cube
+3^0994582^6622452^~WinchCap ~1.18 ~14.08 ~46.82 ~0 ~0 ~0 ~0.42 ~0.14 ~0.42 ~0 SG_OfficialBrass ~#b88f47ff ~0.750 ~0.900 Cube
+3^3653519^6622452^~WinchPlinth ~-1.18 ~12.25 ~49.18 ~0 ~0 ~0 ~0.48 ~0.5 ~0.48 ~0 wet dark basalt rock surface, rough, pat ~#c7c7c7ff tex ~0.550 ~1.000 Cube
+3^2959189^6622452^~WinchCap ~-1.18 ~14.08 ~49.18 ~0 ~0 ~0 ~0.42 ~0.14 ~0.42 ~0 SG_OfficialBrass ~#b88f47ff ~0.750 ~0.900 Cube
+3^2420564^6622452^~WinchPlinth ~1.18 ~12.25 ~49.18 ~0 ~0 ~0 ~0.48 ~0.5 ~0.48 ~0 wet dark basalt rock surface, rough, pat ~#c7c7c7ff tex ~0.550 ~1.000 Cube
+3^2150084^6622452^~WinchCap ~1.18 ~14.08 ~49.18 ~0 ~0 ~0 ~0.42 ~0.14 ~0.42 ~0 SG_OfficialBrass ~#b88f47ff ~0.750 ~0.900 Cube
+3^7253617^6622452^~MastGuyCableSW ~-2.1 ~16.25 ~46.1 ~33.6772537 ~47.8624039 ~180 ~0.06 ~5.107103 ~0.06 ~0 SG_Iron ~#383633ff ~0.400 ~0.800 Cylinder
+3^8891633^6622452^~MastGuyCableSE ~2.1 ~16.25 ~46.1 ~33.6772537 ~312.1376 ~180 ~0.06 ~5.107103 ~0.06 ~0 SG_Iron ~#383633ff ~0.400 ~0.800 Cylinder
+3^0406509^6622452^~MastGuyCableNW ~-2.1 ~16.25 ~49.8 ~33.05572 ~130.601288 ~180 ~0.06 ~5.07074928 ~0.06 ~0 SG_Iron ~#383633ff ~0.400 ~0.800 Cylinder
+3^2555093^6622452^~MastGuyCableNE ~2.1 ~16.25 ~49.8 ~33.05572 ~229.398712 ~180 ~0.06 ~5.07074928 ~0.06 ~0 SG_Iron ~#383633ff ~0.400 ~0.800 Cylinder
+3^9043571^6622452^~ClimbAnchorCollarTop ~4.9 ~14.35 ~44.9 ~0 ~0 ~0 ~0.62 ~0.14 ~0.62 ~0 SG_OfficialBrass ~#b88f47ff ~0.750 ~0.900 Cube
+3^2071449^6622452^~ClimbAnchorCollarBot ~4.9 ~12.25 ~44.9 ~0 ~0 ~0 ~0.66 ~0.22 ~0.66 ~0 SG_Iron ~#383633ff ~0.400 ~0.800 Cube
+3^6584084^6622452^~ClimbPulleyWheel ~4.9 ~14.7 ~44.9 ~90 ~0 ~0 ~0.36 ~0.08 ~0.36 ~0 SG_OfficialBrass ~#b88f47ff ~0.750 ~0.900 Cylinder
+1^7480707^^~PolishPass_EdgeFerns ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+2^9401928^7480707^~Fern_A2_LOD0 (1) ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1 Scene.005 ~0 Fern (Instanced) 35 Instanced glTF Metallic Roughness (Alpha Clip) (Double-Sided) AlphaClip ~0 Blend ~0 Cull ~2 QueueOffset ~0 ~0 WorkflowMode ~1 _CLEARCOAT ~0 _EMISSIVE ~1 alphaCutoff ~0.500 baseColorFactor ~#9ef28cff baseColorTexture ferns_albedo_2b119d7024d523941978270a3c642141 Tiling ~1 ~1 Offset ~0 ~0 baseColorTexture_Rotation ~0 ~0 ~0 ~0 W baseColorTexture_texCoord ~0 clearcoatFactor clearcoatRoughnessFactor clearcoatRoughnessTexture Tiling ~1 ~1 Offset ~0 ~0 clearcoatRoughnessTexture_Rotation ~0 ~0 ~0 ~0 W clearcoatRoughnessTexture_texCoord ~0 clearcoatTexture Tiling ~1 ~1 Offset ~0 ~0 clearcoatTexture_Rotation ~0 ~0 ~0 ~0 W clearcoatTexture_texCoord ~0 emissiveFactor ~#000000ff emissiveTexture Tiling ~1 ~1 Offset ~0 ~0 emissiveTexture_Rotation ~0 ~0 ~0 ~0 W emissiveTexture_texCoord ~0 metallicFactor met
+1^5100419^^~PolishPass_CliffCrags ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+2^8956258^5100419^~Basalt Crag ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1 Cube ~0 wet dark basalt rock surface, rough, pat (Instanced) 6 Instanced Lit AlphaClip ~0 BaseColor ~#c7c7c7ff BaseMap tex Tiling ~1 ~1 Offset ~0 ~0 Blend ~0 BumpMap Material-1797981556615-normal.png Tiling ~1 ~1 Offset ~0 ~0 BumpScale ~1 Cull ~2 Cutoff ~0.500 EmissionColor ~#000000ff EmissionMap Tiling ~1 ~1 Offset ~0 ~0 ~1.000 MetallicGlossMap Material-1797981556615-metallic-smoothness.png Tiling ~1 ~1 Offset ~0 ~0 OcclusionMap Tiling ~1 ~1 Offset ~0 ~0 OcclusionStrength ~1.000 QueueOffset ~0 ~0.550 SpecColor SpecGlossMap Tiling ~1 ~1 Offset ~0 ~0 ~0 WorkflowMode ~1 _EMISSION ~0 InstancedMeshRenderer Count ~71 Update Once Graph Place Copies Draws all 71 copies Graph Properties Copies PolishPass_CliffCrags_Basalt_Crag_Transforms
+1^3511799^^~PolishPass_CliffTreeline ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1
+2^2998365^3511799^~TallJungle ~0 ~0 ~0 ~0 ~0 ~0 ~1 ~1 ~1 TallJungle ~0 8dda7c72b1e3e144ea76cde8cf88e070 (Instanced) 10 Instanced glTF Metallic Roughness AlphaClip ~0 Blend ~0 Cull ~2 QueueOffset ~0 ~0 WorkflowMode ~1 _CLEARCOAT ~0 _EMISSIVE ~1 alphaCutoff baseColorFactor ~#ffffffff baseColorTexture barks_1_88905904a57212c438ca1835b9c2ff83 Tiling ~1 ~4 Offset ~0 ~0 baseColorTexture_Rotation ~0 ~0 ~0 ~0 W baseColorTexture_texCoord ~0 clearcoatFactor clearcoatRoughnessFactor clearcoatRoughnessTexture Tiling ~1 ~1 Offset ~0 ~0 clearcoatRoughnessTexture_Rotation ~0 ~0 ~0 ~0 W clearcoatRoughnessTexture_texCoord ~0 clearcoatTexture Tiling ~1 ~1 Offset ~0 ~0 clearcoatTexture_Rotation ~0 ~0 ~0 ~0 W clearcoatTexture_texCoord ~0 emissiveFactor ~#000000ff emissiveTexture Tiling ~1 ~1 Offset ~0 ~0 emissiveTexture_Rotation ~0 ~0 ~0 ~0 W emissiveTexture_texCoord ~0 metallicFactor metallicRoughnessTex

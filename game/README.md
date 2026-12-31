@@ -100,3 +100,13 @@ Done (petals, so far):
 Next: the art pass (treetop dressing, materials, ferns, moss, lamps, the fork in hand), then polish.
 Decided (Ivy, Dec 31): crate-to-crate grafts stay allowed, unlike the Spark code (one side living),
 so the Archive's hard way (six crates fused into a staircase) works.
+
+## The opening, rebuilt from Spark
+
+`src/levels/opening.js` is generated from the Spark scene itself: every piece's position, size,
+rotation and material was read out of the Spark editor and converted to Three.js coordinates by
+`tools/spark-to-level/build_level.py`. Gameplay roles (the hanging span, the sluice, the lift, the
+mast climb) are mapped by Spark name in `opening.map.json`. Lanterns, the plane wreck and the tall
+jungle are Spark models or instanced copies that couldn't be read out, so they're approximations
+(`opening_extra.py`). Textures come from `tools/gen-textures.py` (run it with Python, numpy and Pillow).
+The first greybox opening lives on as a test fixture in `tests/fixtures/greybox.js`.

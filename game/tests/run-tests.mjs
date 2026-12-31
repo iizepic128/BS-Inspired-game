@@ -4,6 +4,7 @@ import RAPIER from "../vendor/rapier.mjs";
 import { GameWorld } from "../src/world.js";
 import { Player } from "../src/player.js";
 import { opening } from "../src/levels/opening.js";
+import { greybox } from "./fixtures/greybox.js";
 import { center } from "../src/levels/center.js";
 import { wetCrown } from "../src/levels/wet-crown.js";
 import { fallenPetal } from "../src/levels/fallen-petal.js";
@@ -15,7 +16,7 @@ import { interact } from "../src/interact.js";
 const STEP = 1 / 60;
 await RAPIER.init();
 
-function fresh(spawn = opening.spawn, level = opening) {
+function fresh(spawn = greybox.spawn, level = greybox) {
   const world = new GameWorld(RAPIER, level);
   const player = new Player(world, spawn);
   const runState = new Run(world);
@@ -32,10 +33,12 @@ function lookAt(player, x, y, z) {
 }
 const ent = (g, id) => g.world.entities.get(id);
 
-function run({ world, player }, seconds, input = {}) {
+function run(g, seconds, input = {}) {
+  const { world, player } = g;
   const steps = Math.round(seconds / STEP);
   for (let i = 0; i < steps; i += 1) {
     player.update(STEP, typeof input === "function" ? input(i * STEP) : input);
+    g.fork?.tick(STEP);
     world.step(STEP);
   }
 }
@@ -167,6 +170,7 @@ check("graft: two crates fuse into one body and move together", () => {
   expect(g.fork.seated?.entity === a, `first tap: ${first}`);
   lookAt(g.player, b.body.translation().x, 0.5, b.body.translation().z);
   const second = g.fork.tap();
+  run(g, 1.6);                                  // a loose piece grows into the other, as in Spark
   expect(a.body === b.body, `not fused: ${second}`);
   expect(!g.fork.seated, "tine still seated after fusing");
   // The fused pair moves as one when shoved.
@@ -186,7 +190,7 @@ check("graft: once fused, touching the same assembly again just lifts the tine",
   const a = ent(g, "crate-a"), b = ent(g, "crate-b");
   const at = e => { const t = g.world.worldPose(e).t; lookAt(g.player, t.x, 0.5, t.z); };
   at(a); g.fork.tap(); at(b); g.fork.tap();
-  run(g, 0.1);                                  // the world steps between taps in play, too
+  run(g, 1.6);                                  // the crate grows into the other, then they are one
   at(a); g.fork.tap();
   at(b);
   const msg = g.fork.tap();
@@ -220,7 +224,7 @@ check("graft: two fixed things won't fuse, and every tap answers", () => {
   expect(g.fork.seated?.entity === ent(g, "crash-deck"), `first: ${first}`);
   lookAt(g.player, 7.6, 0.8, -2.4);             // the west anchor
   const second = g.fork.tap();
-  expect(/held fast/i.test(second), `got: ${second}`);
+  expect(/two fixed structures/i.test(second), `got: ${second}`);
   lookAt(g.player, 6, 30, -1.5);                // the sky
   g.fork.lift();
   const third = g.fork.tap();
@@ -377,6 +381,7 @@ check("resin: a run starts with 3; each graft costs 1; a dry fork can't fuse", (
   expect(/dry/i.test(msg) && a.body !== b.body, `got: ${msg}`);
   g.run.resin = 2;
   g.fork.tap();
+  run(g, 1.6);
   expect(a.body === b.body && g.run.resin === 1, `fuse with resin: resin ${g.run.resin}`);
 });
 
@@ -469,6 +474,92 @@ check("prune: the strangler curtain can be cut away to reach the nook", () => {
 });
 
 const centre = spawn => fresh(spawn ?? center.entries.gondola, center);
+
+// --- The opening as rebuilt from the Spark scene -------------------------------------------------
+const spark = (spawn = opening.spawn) => fresh(spawn, opening);
+
+check("spark opening: Mara wakes standing on the crash deck", () => {
+  const g = spark();
+  run(g, 1);
+  const p = g.player.position;
+  expect(p.y > 12.5 && p.y < 13.2 && g.player.grounded, `at ${fmt(p)}`);
+});
+
+check("spark opening: the upper walkway leads from the deck to the broken span", () => {
+  const g = spark({ pos: [1, 12.05, -6], yaw: 0 });
+  run(g, 0.5);
+  run(g, 2.6, { forward: 1 });
+  const p = g.player.position;
+  expect(p.z < -12 && p.y > 11.8, `walked to ${fmt(p)}`);
+});
+
+check("spark opening: sample the span's loose end, knit it to the timber post, walk across", () => {
+  const g = spark({ pos: [1.2, 4.85, -24.0], yaw: 0 });
+  run(g, 0.6);
+  lookAt(g.player, 1.0, 5.0, -26.17);
+  const first = g.fork.tap();
+  expect(/sample/i.test(first) && g.fork.seated?.entity.piece.id === "vine-span", `first: ${first}`);
+  // back up on the walkway by the post (the sample lasts 20 s)
+  g.player.body.setTranslation({ x: 1.6, y: 12.95, z: -18.4 }, true);
+  run(g, 0.4);
+  lookAt(g.player, 2.0, 12.6, -19.6);
+  const second = g.fork.tap();
+  expect(/taut/i.test(second), `second: ${second}`);
+  run(g, 0.2);
+  g.player.yaw = 0; g.player.pitch = 0;
+  g.player.body.setTranslation({ x: 1, y: 12.95, z: -19.5 }, true);
+  run(g, 0.3);
+  run(g, 4.5, { forward: 1 });
+  const p = g.player.position;
+  expect(p.z < -30.5 && p.y > 11.5, `crossing ended at ${fmt(p)}`);
+});
+
+check("spark opening: harvest the rootworks bloom, seal the sluice, the passage drains", () => {
+  const g = spark({ pos: [-12.6, 4.05, -10], yaw: Math.PI / 2 });
+  run(g, 0.6);
+  lookAt(g.player, -14.25, 4.85, -10);
+  const harvest = interact(g.world, g.player, g.fork, g.run);
+  expect(g.run.knows.resin, `harvest: ${harvest}`);
+  g.player.body.setTranslation({ x: -10.4, y: 4.95, z: -17.2 }, true);
+  run(g, 0.4);
+  lookAt(g.player, -10.75, 5.2, -17.2);
+  const seal = interact(g.world, g.player, g.fork, g.run);
+  expect(g.run.state.sluiceSealed && !ent(g, "flood-barrier").collider, `seal: ${seal}`);
+});
+
+check("spark opening: sealing the lift bladder sends the root lift up with her", () => {
+  const g = spark({ pos: [-5.5, 2.45, -46.3], yaw: 0 });
+  run(g, 0.5);
+  g.run.knows.resin = true;
+  const leak = ent(g, "lift-leak");
+  const t = leak.body.translation();
+  g.player.yaw = Math.atan2(-(t.x - g.player.eye.x), -(t.z - g.player.eye.z));
+  lookAt(g.player, t.x, t.y, t.z);
+  const msg = interact(g.world, g.player, g.fork, g.run);
+  expect(g.run.state.liftPowered, `seal: ${msg}`);
+  for (let i = 0; i < 60 * 6; i += 1) { g.run.liftStep(STEP, g.player); g.player.update(STEP, {}); g.world.step(STEP); }
+  const p = g.player.position;
+  expect(p.y > 11, `rode to ${fmt(p)}`);
+});
+
+check("spark opening: step, lift segment and plank fuse in place; the mast wakes on arrival", () => {
+  const g = spark({ pos: [3.8, 12.05, -42.6], yaw: 0 });
+  run(g, 1);
+  for (const [prop, anchor] of [["mast-step", "mast-housing"], ["lift-segment", "mast-housing"], ["bridge-plank", "mast-anchor"]]) {
+    const a = ent(g, prop), b = ent(g, anchor);
+    const ta = g.world.worldPose(a).t, tb = b.body.translation();
+    g.player.body.setTranslation({ x: (ta.x + tb.x) / 2, y: Math.max(ta.y, 12.05) + 0.1, z: (ta.z + tb.z) / 2 + 1.0 }, true);
+    run(g, 0.2);
+    lookAt(g.player, ta.x, ta.y, ta.z); g.fork.tap();
+    lookAt(g.player, tb.x, tb.y, tb.z); const msg = g.fork.tap();
+    run(g, 0.2);
+    expect(g.world.isFixed(a), `${prop} not fused to ${anchor}: ${msg}`);
+  }
+  g.player.body.setTranslation({ x: 1.0, y: 14.2, z: -48.0 }, true);
+  run(g, 0.3);
+  g.run.noteStrand(g.player.position);
+  expect(g.run.state.mastReached, "mast didn't wake");
+});
 
 check("calyx center: the avenue leads from the gondola to the ring; the moat vine crosses to the island", () => {
   const g = centre();

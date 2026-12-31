@@ -30,16 +30,18 @@ async function start() {
   function enter(id, entryName) {
     level = LEVELS[id];
     world = new GameWorld(RAPIER, level);
-    const entry = level.entries?.[entryName] ?? level.entries?.start ?? level.spawn;
+    const entry = level.entries?.[entryName] ?? level.entries?.start ?? level.spawn ?? Object.values(level.entries ?? {})[0];
     player = new Player(world, entry);
     run.enter(world);
     fork = new GraftingFork(world, player, run);
     view.load(world, level);
     const done = id === "opening" ? run.state.mastReached : id === "center" && run.state.ending;
     hud.setObjective(done ? level.objectiveDone : level.objective, done ? level.objectiveDoneDetail : level.objectiveDetail);
-    window.calyx = { world, player, view, fork, run, level };
+    window.calyx = { world, player, view, fork, run, level, enter };
   }
-  enter("opening", "start");
+  // A link can open straight into an area for checking, e.g. index.html#area=thornwood.
+  const linked = /area=([a-z-]+)/.exec(window.location.hash)?.[1];
+  enter(LEVELS[linked] ? linked : "opening", "start");
 
   const startScreen = document.getElementById("start-screen");
   const pauseHint = document.getElementById("pause-hint");
@@ -67,6 +69,7 @@ async function start() {
   document.getElementById("start-button").disabled = false;
 
   function step(sample) {
+    run.liftStep(STEP, player);
     player.update(STEP, sample);
     if (sample.prune) {
       const msg = fork.prune();
@@ -76,6 +79,8 @@ async function start() {
     if (sample.store) { const msg = store(world, player, run); if (msg) hud.toast(msg); }
     if (sample.trace) { const msg = run.trace(player.eye); if (msg) hud.toast(msg); }
     run.tick(STEP);
+    const faded = fork.tick(STEP);
+    if (faded) hud.toast(faded);
     run.noteStrand(player.position);
     if (sample.use) {
       hud.toast(interact(world, player, fork, run));
@@ -91,8 +96,8 @@ async function start() {
       if (outcome !== "blackout") hud.toast("You catch yourself on firmer footing. Something tore.");
     }
     const forkEvents = fork.events.splice(0);
-    for (const e of forkEvents) sound.play({ fused: "graft", seated: "seat", pruned: "cut" }[e.type]);
-    if (forkEvents.some(e => e.type === "seated" || e.type === "fused")) view.jab();
+    for (const e of forkEvents) sound.play({ fused: "graft", seated: "seat", pruned: "cut", strand: "graft", growing: "graft" }[e.type]);
+    if (forkEvents.some(e => ["seated", "fused", "strand", "growing"].includes(e.type))) view.jab();
     if (forkEvents.some(e => e.type === "pruned")) view.shear();
     view.carrying = !!run.sample;
     view.handleForkEvents(forkEvents);
@@ -109,6 +114,7 @@ async function start() {
       if (e.type === "travel") travelTo = e;
       if (e.type === "ending") showEnding(e.route);
       if (e.type === "waited") hud.card(`${level.name}: after the monsoon`, e.lines);
+      if (e.type === "card") hud.card(e.title, e.lines);
     }
     for (const e of world.events) if (e.type === "withered") run.markGone(e.entity.piece.id);
     view.handleWorldEvents(world.events.splice(0));

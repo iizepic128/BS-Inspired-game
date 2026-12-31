@@ -11,6 +11,9 @@ import { IDENTITY, ZERO, add, sub, scale, qeuler, qrotate, compose, relative } f
 export const GRAVITY = -9.81;
 
 export function colliderDesc(RAPIER, piece) {
+  if (piece.shape === "sphere") return RAPIER.ColliderDesc.ball(Math.max(...piece.size) / 2);
+  if (piece.shape === "capsule") return RAPIER.ColliderDesc.cuboid(piece.size[0] / 2, piece.size[1] / 2, piece.size[2] / 2);
+  if (piece.shape === "quad") return RAPIER.ColliderDesc.cuboid(piece.size[0] / 2, piece.size[1] / 2, 0.01);
   if (piece.shape === "cylinder") {
     const [radius, height] = piece.size;
     return RAPIER.ColliderDesc.cylinder(height / 2, radius);
@@ -21,7 +24,7 @@ export function colliderDesc(RAPIER, piece) {
 
 function density(piece) {
   if (!piece.mass) return 1;
-  const [w, h, d] = piece.shape === "box" ? piece.size : [piece.size[0] * 2, piece.size[1], piece.size[0] * 2];
+  const [w, h, d] = piece.shape === "cylinder" ? [piece.size[0] * 2, piece.size[1], piece.size[0] * 2] : piece.size;
   return piece.mass / (w * h * d);
 }
 
@@ -52,7 +55,8 @@ export class GameWorld {
     const kind = piece.body ?? "static";
     const entity = { piece, body: null, collider: null, local: { t: ZERO, q: IDENTITY } };
     if (kind !== "none") {
-      const bodyDesc = kind === "dynamic" ? RAPIER.RigidBodyDesc.dynamic() : RAPIER.RigidBodyDesc.fixed();
+      const bodyDesc = kind === "dynamic" ? RAPIER.RigidBodyDesc.dynamic()
+        : kind === "kinematic" ? RAPIER.RigidBodyDesc.kinematicPositionBased() : RAPIER.RigidBodyDesc.fixed();
       bodyDesc.setTranslation(...piece.pos).setRotation(qeuler(piece.rot));
       if (kind === "dynamic") bodyDesc.setLinearDamping(0.05).setAngularDamping(0.2).setCcdEnabled(true);
       entity.body = this.physics.createRigidBody(bodyDesc);

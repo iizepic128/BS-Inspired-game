@@ -112,6 +112,7 @@ export class Run {
       if (!zone) continue;
       const [x, y, z] = e.piece.pos, [w, h, d] = e.piece.size;
       if (Math.abs(position.x - x) <= w / 2 && Math.abs(position.y - y) <= h / 2 && Math.abs(position.z - z) <= d / 2) {
+        if (zone === "mast") { if (!this.state.mastReached) this.arriveAtMast(); continue; }
         this.strand[this.world.level.id] = zone;
       }
     }
@@ -129,6 +130,7 @@ export class Run {
       case "tool-roll": return "E · Open the tool roll";
       case "tank": return "E · Take the larger tank";
       case "sluice": return this.state.sluiceSealed ? "" : "E · Seal the split gasket";
+      case "lift-leak": return this.state.liftPowered ? "" : "E · Seal the leaking lift bladder";
       case "mast": return this.state.mastReached ? "" : "E · Wake the Rain Mast";
       case "gondola": return this.gondolaReady(entity) ? "E · Ride the gondola" : "";
       case "gate": return `E · ${entity.piece.name}`;
@@ -160,6 +162,7 @@ export class Run {
       case "tool-roll": return this.openToolRoll(entity);
       case "tank": return this.takeTank(entity);
       case "sluice": return this.sealSluice(entity);
+      case "lift-leak": return this.sealLift(entity);
       case "mast": return this.wakeMast();
       case "gondola": return this.rideGondola(entity);
       case "gate": return this.tryGate(entity);
@@ -400,6 +403,51 @@ export class Run {
     this.markGone(entity.piece.drains.water);
     this.events.push({ type: "drain", water: entity.piece.drains.water });
     return "Resin seals the split gasket. The flooded channel drains.";
+  }
+
+  // Spark's ResinLift: a leaking water bladder drives the root lift. Seal it with resin and it cycles.
+  sealLift(entity) {
+    if (this.state.liftPowered) return "The bladder holds. The lift cycles between the dock and the mast.";
+    if (!this.knows.resin) return "The lift's bladder is split. Water spurts from the seam. Something has to seal it.";
+    if (!this.spend("seal")) return "Not enough resin to seal the bladder.";
+    this.state.liftPowered = true;
+    this.used.add(entity.piece.id);
+    this.lift = { phase: "waitBottom", t: (this.world.level.lift?.waitBottom ?? 3) - 1.2 };
+    this.events.push({ type: "story", id: entity.piece.id });
+    return "Resin swells into the split. The bladder fills, and the root lift shudders awake.";
+  }
+
+  // Moves the lift platform, carrying Mara when she stands on it. Returns how far it carried her.
+  liftStep(dt, player) {
+    const cfg = this.world.level.lift;
+    if (!cfg || !this.state.liftPowered) return 0;
+    const entity = this.world.entities.get(cfg.platform);
+    if (!entity?.body) return 0;
+    const l = this.lift;
+    l.t += dt;
+    const smooth = x => x * x * (3 - 2 * x);
+    const p = entity.body.translation();
+    let y = p.y;
+    if (l.phase === "waitBottom" && l.t >= cfg.waitBottom) { l.phase = "up"; l.t = 0; }
+    else if (l.phase === "up") { const k = Math.min(1, l.t / cfg.travel); y = cfg.bottomY + (cfg.topY - cfg.bottomY) * smooth(k); if (k >= 1) { l.phase = "waitTop"; l.t = 0; } }
+    else if (l.phase === "waitTop" && l.t >= cfg.waitTop) { l.phase = "down"; l.t = 0; }
+    else if (l.phase === "down") { const k = Math.min(1, l.t / cfg.travel); y = cfg.topY + (cfg.bottomY - cfg.topY) * smooth(k); if (k >= 1) { l.phase = "waitBottom"; l.t = 0; } }
+    const dy = y - p.y;
+    entity.body.setNextKinematicTranslation({ x: p.x, y, z: p.z });
+    const me = player.position, top = p.y + entity.piece.size[1] / 2;
+    const riding = Math.abs(me.x - p.x) < entity.piece.size[0] / 2 + 0.1 && Math.abs(me.z - p.z) < entity.piece.size[2] / 2 + 0.1 && me.y > top - 0.4 && me.y < top + 1.3;
+    if (riding && dy !== 0) player.body.setTranslation({ x: me.x, y: me.y + dy, z: me.z }, true);
+    return riding ? dy : 0;
+  }
+
+  // Spark's MastArrival: walking onto the mast platform wakes it and shows how she came.
+  arriveAtMast() {
+    this.wakeMast();
+    const how = this.knows.resin
+      ? ["You took the rootworks: harvested resin, sealed the sluice", "and walked the drained passage up to the mast.", ...(this.state.liftPowered ? ["You set resin into the lift bladder and rode the lift up."] : []), "", "Fork function earned: RESIN. Seal leaks and set grafts."]
+      : this.flags.spanKnit ? ["You grafted the broken span and took the direct upper route.", "", "Fork functions: Graft. The rootworks hide a resin the fork could learn to set."]
+      : ["You found your own way to the mast."];
+    this.events.push({ type: "card", title: "The Rain Mast", lines: how });
   }
 
   wakeMast() {

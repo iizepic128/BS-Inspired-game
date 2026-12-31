@@ -30,11 +30,22 @@ export class View {
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color(fog);
     this.scene.fog = new THREE.FogExp2(fog, level.sky?.density ?? 0.022);
-    this.addLights();
+    this.addLights(level);
     this.storm = new Storm(this.scene, this.hemi, this.sound);
     this.beacons = [];
     this.meshes = new Map(); // piece id -> mesh
+    this.owned = [];         // meshes that go when the piece they belong to goes (a pod's husk)
+    this.chainPieces = [];   // per hanging-span segment: meshes riding on that segment
+    this.chains = level.chains ?? [];
+    for (const l of level.lights ?? []) {
+      // Spark's point lights: intensity and range as set there, with a softer falloff.
+      const light = new THREE.PointLight(l.color, l.intensity * 1.6, l.range, 1.6);
+      light.position.set(...l.pos);
+      this.scene.add(light);
+    }
     this.knots = [];         // graft knots: { mesh, entity, local } riding on a fused body
+    this.strands = [];       // living strands between two grafted points: { mesh, a, aLocal, b, bLocal, t }
+    this.pulls = [];         // spans drawing up taut after a graft: { entity, from, to, t }
     this.draining = null;
     this.flareT = 0;
     this.residents = [];
@@ -50,17 +61,33 @@ export class View {
     this.scene.add(this.camera);
   }
 
-  // A texture for a piece, repeated by its size so planks and bark keep a real-world scale.
-  textureFor(piece) {
-    const kind = textureKind(piece);
-    if (!kind) return null;
-    const key = `${kind}:${piece.color}`;
-    if (!this.textureCache.has(key)) this.textureCache.set(key, this.textures[kind](piece.color ?? 0x888888));
-    const t = this.textureCache.get(key).clone();
+  // An image texture from textures/ (made by tools/gen-textures.py), shared, cloned per repeat.
+  fileTex(kind, rx = 1, ry = 1, normal = false) {
+    this.fileCache ??= new Map();
+    const file = `textures/${kind}${normal ? "_n" : ""}.jpg`;
+    if (!this.fileCache.has(file)) {
+      const t = new THREE.TextureLoader().load(new URL(`../${file}`, import.meta.url).href);
+      t.wrapS = t.wrapT = THREE.RepeatWrapping;
+      t.anisotropy = 8;
+      if (!normal) t.colorSpace = THREE.SRGBColorSpace;
+      this.fileCache.set(file, t);
+    }
+    const t = this.fileCache.get(file).clone();
+    t.repeat.set(rx, ry);
     t.needsUpdate = true;
-    const [a, b] = piece.shape === "cylinder" ? [piece.size[0] * 2, piece.size[1]] : [Math.max(piece.size[0], piece.size[2]), Math.min(piece.size[0], piece.size[2])];
-    t.repeat.set(Math.max(1, a / 2), Math.max(1, b / 2));
     return t;
+  }
+
+  // Texture maps for a piece, repeated by its size so planks and bark keep a real-world scale.
+  textureFor(piece) {
+    const kind = piece.texture === undefined ? textureKind(piece) : piece.texture;
+    if (!kind || !["planks", "bark", "stone", "rock", "moss", "leaves", "brass", "rope", "canvas"].includes(kind)) return null;
+    const tile = { planks: 2.4, bark: 2.5, stone: 3, rock: 6, moss: 4, leaves: 3, brass: 1, rope: 1, canvas: 3, water: 8 }[kind] ?? 2;
+    const [a, b] = piece.shape === "cylinder"
+      ? [piece.size[0] * 2 * Math.PI, piece.size[1]]
+      : [Math.max(piece.size[0], piece.size[2]), kind === "bark" ? piece.size[1] : Math.min(piece.size[0], piece.size[2])];
+    const rx = Math.max(0.5, a / tile), ry = Math.max(0.5, b / tile);
+    return { map: this.fileTex(kind, rx, ry), normalMap: this.fileTex(kind, rx, ry, true), kind };
   }
 
   // The grafting fork in Mara's hand: a handle, two tines, a resin bead, and a vial when carrying water.
@@ -68,8 +95,8 @@ export class View {
     const g = new THREE.Group();
     const brass = new THREE.MeshStandardMaterial({ color: 0xb08d45, metalness: 0.7, roughness: 0.35 });
     const wood = new THREE.MeshStandardMaterial({ color: 0x5a3b2a, roughness: 0.8 });
-    const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.03, 0.32, 8), wood);
-    handle.rotation.x = Math.PI / 2; handle.position.z = 0.12;
+    const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.02, 0.42, 10), wood);
+    handle.rotation.x = Math.PI / 2; handle.position.z = 0.17;
     const yoke = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.02, 0.02), brass);
     yoke.position.z = -0.04;
     const tineGeo = new THREE.CylinderGeometry(0.008, 0.005, 0.22, 6);
@@ -79,16 +106,16 @@ export class View {
       g.add(t);
       return t;
     });
-    this.bead = new THREE.Mesh(new THREE.SphereGeometry(0.02, 10, 8),
-      new THREE.MeshStandardMaterial({ color: 0xffb04a, emissive: 0xd07a20, emissiveIntensity: 1.5 }));
-    this.bead.position.set(0, 0.03, 0.0);
+    this.bead = new THREE.Mesh(new THREE.SphereGeometry(0.009, 10, 8),
+      new THREE.MeshStandardMaterial({ color: 0xffb04a, emissive: 0xd07a20, emissiveIntensity: 0.8 }));
+    this.bead.position.set(0, 0.016, -0.04);
     this.vial = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.07, 10),
       new THREE.MeshStandardMaterial({ color: 0x6fb3c4, transparent: true, opacity: 0.7, emissive: 0x2a6070, emissiveIntensity: 0.6 }));
     this.vial.position.set(0.05, 0.02, 0.05);
     this.vial.visible = false;
     g.add(handle, yoke, this.bead, this.vial);
-    g.position.set(0.22, -0.2, -0.42);
-    g.rotation.set(0.1, -0.15, 0);
+    g.position.set(0.24, -0.24, -0.6);
+    g.rotation.set(0.25, 0.35, 0.15);
     g.traverse(o => { o.castShadow = false; });
     this.forkAnim = { jab: 0, shear: 0 };
     return g;
@@ -104,11 +131,11 @@ export class View {
     });
   }
 
-  addLights() {
+  addLights(level = {}) {
     // Grey-green sky light filtered through canopy, warm bounce from the bark below.
-    this.hemi = new THREE.HemisphereLight(0x8fb3a4, 0x2a1d14, 1.1);
+    this.hemi = new THREE.HemisphereLight(level.hemi?.[0] ?? 0x8fb3a4, level.hemi?.[1] ?? 0x2a1d14, level.hemi?.[2] ?? 1.1);
     this.scene.add(this.hemi);
-    const sun = new THREE.DirectionalLight(0xf2e2c0, 1.6);
+    const sun = new THREE.DirectionalLight(level.sun?.[0] ?? 0xf2e2c0, level.sun?.[1] ?? 1.6);
     sun.position.set(-20, 40, 12);
     sun.target.position.set(6, 0, 4);
     sun.castShadow = true;
@@ -122,42 +149,31 @@ export class View {
   addPiece(id, entity) {
     const { piece } = entity;
     const tags = piece.tags ?? [];
-    if (tags.includes("invisible") || piece.zone) return;
+    if (tags.includes("invisible") || tags.includes("invisible-mesh") || piece.zone) return;
     if (tags.includes("resident")) return this.addResident(id, piece);
-
-    const geometry = piece.shape === "cylinder"
-      ? new THREE.CylinderGeometry(piece.size[0], piece.size[0], piece.size[1], 20)
-      : new THREE.BoxGeometry(...piece.size);
-    const isLamp = tags.includes("lamp");
-    const isWater = tags.includes("water");
-    const map = this.textureFor(piece);
-    const material = new THREE.MeshStandardMaterial({
-      map,
-      color: map ? 0xffffff : piece.color ?? 0x888888,
-      roughness: isWater ? 0.15 : 0.85,
-      metalness: 0,
-      emissive: isLamp ? piece.color : 0x000000,
-      emissiveIntensity: isLamp ? 2.2 : 0,
-      transparent: isWater,
-      opacity: isWater ? 0.82 : 1
-    });
-    const mesh = new THREE.Mesh(geometry, material);
+    const mesh = this.meshFor(piece);
     mesh.position.set(...piece.pos);
     if (piece.rot) mesh.rotation.set(...piece.rot);
+    for (const part of piece.parts ?? []) {
+      const m = this.meshFor(part);
+      m.position.set(...part.pos);
+      if (part.rot) m.rotation.set(...part.rot);
+      mesh.add(m);
+    }
     if (piece.hidden) {
       mesh.visible = false;
-      material.emissive = new THREE.Color(0x58d6c0);
-      material.emissiveIntensity = 0.9;
-      material.transparent = true;
-      material.opacity = 0.75;
+      mesh.material.emissive = new THREE.Color(0x58d6c0);
+      mesh.material.emissiveIntensity = 0.9;
+      mesh.material.transparent = true;
+      mesh.material.opacity = 0.75;
     }
     if (tags.includes("dry-water")) mesh.visible = false;
-    mesh.castShadow = !isWater && !isLamp && !id.startsWith("canopy");
-    mesh.receiveShadow = !isLamp;
     this.scene.add(mesh);
     this.meshes.set(id, mesh);
+    if (piece.of) this.owned.push({ mesh, of: piece.of });
+    if (piece.chain) (this.chainPieces[piece.chain.index] ??= []).push({ mesh, local: piece.chain });
 
-    if (isLamp) {
+    if (tags.includes("lamp")) {
       // A brass cage around the lamp.
       const cage = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(...piece.size.map(v => v * 1.35))),
         new THREE.LineBasicMaterial({ color: 0x8a6d3a }));
@@ -168,6 +184,44 @@ export class View {
       this.scene.add(light);
       if (tags.includes("beacon")) this.beacons.push({ light, base: light.intensity });
     }
+  }
+
+  // One mesh for a piece or a part: its shape, its texture kind and its tint (Spark's material colour).
+  meshFor(piece) {
+    const tags = piece.tags ?? [];
+    const s = piece.size;
+    const geometry = {
+      cylinder: () => new THREE.CylinderGeometry(s[0], s[0], s[1], 20),
+      sphere: () => { const g = new THREE.SphereGeometry(0.5, 20, 14); g.scale(s[0], s[1], s[2]); return g; },
+      capsule: () => { const g = new THREE.CapsuleGeometry(0.5, 1, 6, 12); g.scale(s[0], s[1] / 2, s[2]); return g; },
+      quad: () => new THREE.PlaneGeometry(s[0], s[1])
+    }[piece.shape]?.() ?? new THREE.BoxGeometry(...s);
+    const isLamp = tags.includes("lamp");
+    const kind = piece.texture === undefined ? (tags.includes("water") ? "water" : null) : piece.texture;
+    const tint = new THREE.Color(piece.tint ?? piece.color ?? 0x888888);
+    let material;
+    if (isLamp || kind === "glow") {
+      material = new THREE.MeshStandardMaterial({ color: tint, emissive: tint, emissiveIntensity: isLamp ? 2.2 : 1.6, roughness: 0.4 });
+    } else if (kind === "water") {
+      material = new THREE.MeshStandardMaterial({ color: piece.tint ?? 0x1c4a52, roughness: 0.06, metalness: 0.3, transparent: true,
+        opacity: piece.opacity ?? 0.85, normalMap: this.fileTex("water", s[0] / 6, (s[2] ?? s[1]) / 6, true) });
+    } else if (kind === "decal") {
+      material = new THREE.MeshBasicMaterial({ color: 0x140e0a, transparent: true, opacity: 0.55, depthWrite: false });
+    } else if (kind === "leafcard") {
+      material = new THREE.MeshStandardMaterial({ map: this.fileTex("leaves", 1, 1), color: tint, side: THREE.DoubleSide, roughness: 0.8 });
+    } else {
+      const tex = (piece.texture !== undefined || piece.color !== undefined) ? this.textureFor(piece) : null;
+      const color = tex ? (piece.tint !== undefined ? tint : tint.lerp(new THREE.Color(0xffffff), 0.55)) : tint;
+      material = new THREE.MeshStandardMaterial({
+        map: tex?.map ?? null, normalMap: tex?.normalMap ?? null, color,
+        roughness: tex?.kind === "brass" ? 0.45 : 0.88, metalness: tex?.kind === "brass" ? 0.55 : 0,
+        transparent: (piece.opacity ?? 1) < 1, opacity: piece.opacity ?? 1
+      });
+    }
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.castShadow = !isLamp && kind !== "water" && kind !== "decal" && !(piece.id ?? "").startsWith("canopy");
+    mesh.receiveShadow = !isLamp && kind !== "glow";
+    return mesh;
   }
 
   // A resident: a simple figure that turns to face Mara when she comes close.
@@ -219,10 +273,89 @@ export class View {
     this.scene.add(mesh);
   }
 
+  localOn(entity, point) {
+    const t = entity.body.translation(), q = entity.body.rotation();
+    const inv = new THREE.Quaternion(q.x, q.y, q.z, q.w).invert();
+    return new THREE.Vector3(point.x - t.x, point.y - t.y, point.z - t.z).applyQuaternion(inv);
+  }
+
+  worldOn(entity, local) {
+    const t = entity.body.translation(), q = entity.body.rotation();
+    return local.clone().applyQuaternion(new THREE.Quaternion(q.x, q.y, q.z, q.w)).add(new THREE.Vector3(t.x, t.y, t.z));
+  }
+
+  // A vine strand grows between two grafted points over 1.4 s and stays, riding on both.
+  addStrand(a, pa, b, pb) {
+    if (!a?.body || !b?.body) return;
+    this.strandMat ??= new THREE.MeshStandardMaterial({ color: 0x5d7a2e, roughness: 0.85, map: this.fileTex?.("bark", 1, 3) ?? null });
+    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1, 8, 1), this.strandMat);
+    mesh.castShadow = true;
+    this.scene.add(mesh);
+    this.strands.push({ mesh, a, aLocal: this.localOn(a, pa), b, bLocal: this.localOn(b, pb), t: 0 });
+    this.addKnot(a, pa);
+  }
+
+  updateStrands(dt) {
+    const up = new THREE.Vector3(0, 1, 0);
+    for (const s of this.strands) {
+      if (!s.a.body || !s.b.body) { s.mesh.visible = false; continue; }
+      s.t = Math.min(1, s.t + dt / 1.4);
+      const k = 1 - (1 - s.t) * (1 - s.t);
+      const pa = this.worldOn(s.a, s.aLocal), pb = this.worldOn(s.b, s.bLocal);
+      const dir = pb.clone().sub(pa);
+      const len = dir.length();
+      s.mesh.visible = len > 0.06;
+      if (!s.mesh.visible) continue;
+      const w = 0.025 + 0.045 * k;
+      s.mesh.position.copy(pa).addScaledVector(dir, 0.5 * k);
+      s.mesh.quaternion.setFromUnitVectors(up, dir.normalize());
+      s.mesh.scale.set(w, len * k, w);
+    }
+    for (const p of [...this.pulls]) {
+      // The span draws up from where it hung to taut, the way Spark's GraftSpan pulls.
+      p.t = Math.min(1, p.t + dt / 2.2);
+      const e = 1 - Math.pow(1 - p.t, 3);
+      const mesh = this.meshes.get(p.entity.piece.id);
+      if (mesh) {
+        const qf = new THREE.Quaternion(p.from.q.x, p.from.q.y, p.from.q.z, p.from.q.w), qt = new THREE.Quaternion(p.to.q.x, p.to.q.y, p.to.q.z, p.to.q.w);
+        mesh.position.set(p.from.t.x + (p.to.t.x - p.from.t.x) * e, p.from.t.y + (p.to.t.y - p.from.t.y) * e, p.from.t.z + (p.to.t.z - p.from.t.z) * e);
+        mesh.quaternion.copy(qf).slerp(qt, e);
+      }
+      if (p.t >= 1) this.pulls.splice(this.pulls.indexOf(p), 1);
+    }
+  }
+
+  // A hanging span made of segments draws up taut, nearest the root first, as Spark's GraftSpan does.
+  updateChain(dt) {
+    const pull = this.chainPull;
+    if (!pull || pull.done) return;
+    const chain = this.chains.find(c => c.span === pull.name);
+    if (!chain) return;
+    pull.t = Math.min(1, pull.t + dt / (chain.pullTime ?? 1.8));
+    const n = chain.segments.length;
+    const ease = x => 1 - Math.pow(1 - x, 3);
+    const q = new THREE.Quaternion(), qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), p = new THREE.Vector3();
+    chain.segments.forEach((seg, i) => {
+      const k = ease(Math.min(1, Math.max(0, pull.t * 1.35 - (i / n) * 0.35)));
+      qa.set(...seg.hang.q); qb.set(...seg.taut.q);
+      q.copy(qa).slerp(qb, k);
+      p.set(...seg.hang.t).lerp(new THREE.Vector3(...seg.taut.t), k);
+      for (const { mesh, local } of this.chainPieces[i] ?? []) {
+        const lq = new THREE.Quaternion(...local.q);
+        mesh.position.copy(new THREE.Vector3(...local.t).applyQuaternion(q)).add(p);
+        mesh.quaternion.copy(q).multiply(lq);
+      }
+    });
+    if (pull.t >= 1) pull.done = true;
+  }
+
   // Reacts to what the fork did since last frame.
   handleForkEvents(events) {
     for (const event of events) {
       if (event.type === "fused") for (const point of event.points) this.addKnot(event.b, point);
+      if (event.type === "strand" || event.type === "growing") this.addStrand(event.a, event.points[0], event.b, event.points[1], event.type === "growing");
+      if (event.type === "fused" && event.pull?.chain) this.chainPull = { name: event.pull.chain, t: 0 };
+      else if (event.type === "fused" && event.pull) this.pulls.push({ entity: event.a, from: event.pull.from, to: event.pull.to, t: 0 });
       if (event.type === "pruned") this.pendingScars = event; // placed once the world reports cut halves
     }
   }
@@ -288,14 +421,19 @@ export class View {
     for (const [id, entity] of this.world.entities) {
       const mesh = this.meshes.get(id);
       if (!mesh) continue;
-      if (entity.removed) { mesh.visible = false; continue; }
-      if (!entity.body || ((entity.piece.body ?? "static") !== "dynamic" && !entity.dropped)) continue;
+      if (entity.removed) { if (!entity.piece.chain) mesh.visible = false; continue; }
+      if (!entity.body || (!["dynamic", "kinematic"].includes(entity.piece.body ?? "static") && !entity.dropped)) continue;
       const t = entity.body.translation(), q = entity.body.rotation();
       quat.set(q.x, q.y, q.z, q.w);
       pos.set(entity.local.t.x, entity.local.t.y, entity.local.t.z).applyQuaternion(quat);
       mesh.position.set(t.x + pos.x, t.y + pos.y, t.z + pos.z);
       mesh.quaternion.copy(quat).multiply(new THREE.Quaternion(entity.local.q.x, entity.local.q.y, entity.local.q.z, entity.local.q.w));
     }
+    for (const o of this.owned) {
+      const owner = this.world.entities.get(o.of);
+      if (owner?.removed) o.mesh.visible = false;
+    }
+    this.updateChain(dt);
     for (const knot of this.knots) {
       if (!knot.entity.body) { knot.mesh.visible = false; continue; }
       const t = knot.entity.body.translation(), q = knot.entity.body.rotation();
@@ -311,6 +449,7 @@ export class View {
       d.mesh.position.y = d.base.y - (1 - d.mesh.scale.y) * (d.mesh.geometry.parameters.height / 2);
       if (d.t >= 1) { d.mesh.visible = false; this.draining = null; }
     }
+    this.updateStrands(dt);
     if (fork?.seated) {
       const p = fork.worldPoint(fork.seated);
       this.tine.position.set(p.x, p.y, p.z);
@@ -335,7 +474,7 @@ export class View {
       a.jab = Math.max(0, a.jab - dt * 5);
       a.shear = Math.max(0, a.shear - dt * 3);
       const bob = Math.sin(performance.now() / 260) * 0.004;
-      this.fork.position.set(0.22 - a.shear * 0.2, -0.2 + bob + a.shear * 0.08, -0.42 - Math.sin(a.jab * Math.PI) * 0.12);
+      this.fork.position.set(0.24 - a.shear * 0.2, -0.24 + bob + a.shear * 0.08, -0.6 - Math.sin(a.jab * Math.PI) * 0.14);
       const close = Math.sin(a.shear * Math.PI) * 0.035;
       this.tines[0].position.x = -0.04 + close;
       this.tines[1].position.x = 0.04 - close;

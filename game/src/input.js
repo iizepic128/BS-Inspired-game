@@ -32,7 +32,11 @@ export class Input {
       this.locked = document.pointerLockElement === canvas;
       if (this.locked) this.ignoreMouse = 2; // the first moves after capture jump; skip them
     });
-    canvas.addEventListener("mousedown", () => { this.dragging = true; });
+    canvas.addEventListener("mousedown", e => {
+      // Click taps the fork, as E does (Spark: [Click / E]). Without pointer lock, the button drags to look.
+      if (this.locked && e.button === 0) this.useQueued = true;
+      else this.dragging = true;
+    });
     window.addEventListener("mouseup", () => { this.dragging = false; });
     document.addEventListener("mousemove", e => {
       if (!this.locked && !this.dragging) return;

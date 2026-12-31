@@ -11,12 +11,11 @@ const hash = str => [...str].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0
 
 export function dress(scene, world, level) {
   const r = rng(hash(level.id ?? "x"));
-  const decks = [...world.entities.values()].filter(e => (e.piece.tags ?? []).includes("deck") && e.piece.shape === "box" && !e.piece.rot);
+  const decks = [...world.entities.values()].filter(e => (e.piece.tags ?? []).includes("deck") && e.piece.shape === "box" && !(e.piece.rot ?? []).some(v => Math.abs(v) > 1e-3));
 
-  // Ferns: a few crossed leaf planes along each deck's long edges.
-  const fernGeo = new THREE.ConeGeometry(0.35, 0.7, 5, 1, true);
-  fernGeo.translate(0, 0.35, 0);
-  const fernMat = new THREE.MeshStandardMaterial({ color: 0x3f6b33, roughness: 0.9, side: THREE.DoubleSide });
+  // Ferns: arching fronds (a leaflet texture with alpha on bent strips) along each deck's long edges.
+  const fernGeo = fernGeometry();
+  const fernMat = new THREE.MeshStandardMaterial({ map: frondTexture(), color: 0x7aa05a, roughness: 0.85, side: THREE.DoubleSide, alphaTest: 0.45 });
   const ferns = [];
   const moss = [];
   for (const d of decks) {
@@ -38,7 +37,7 @@ export function dress(scene, world, level) {
   const m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3();
   ferns.forEach(([x, y, z, k, a], i) => {
     q.setFromEuler(new THREE.Euler((r() - 0.5) * 0.4, a, (r() - 0.5) * 0.4));
-    m.compose(p.set(x, y, z), q, s.set(k * 1.4, k, k * 1.4));
+    m.compose(p.set(x, y, z), q, s.set(k, k, k));
     fernMesh.setMatrixAt(i, m);
   });
   fernMesh.count = ferns.length;
@@ -56,7 +55,7 @@ export function dress(scene, world, level) {
   scene.add(mossMesh);
 
   // Hanging vines around the giant trunks and from the canopy.
-  const trunks = [...world.entities.values()].filter(e => /trunk/.test(e.piece.id) && e.piece.shape === "cylinder");
+  const trunks = level.dressVines === false ? [] : [...world.entities.values()].filter(e => /trunk/.test(e.piece.id) && e.piece.shape === "cylinder");
   const vineGeo = new THREE.CylinderGeometry(0.04, 0.06, 1, 5);
   vineGeo.translate(0, -0.5, 0);
   const vineMat = new THREE.MeshStandardMaterial({ color: 0x31492a, roughness: 0.95 });
@@ -96,4 +95,63 @@ export function dress(scene, world, level) {
   mist.rotation.x = -Math.PI / 2;
   mist.position.set(centre.x, -14, centre.z);
   scene.add(mist);
+}
+
+// A fern: seven fronds, each a strip that arches out and droops, around a short crown.
+function fernGeometry() {
+  const geos = [];
+  const fronds = 7;
+  for (let i = 0; i < fronds; i += 1) {
+    const g = new THREE.PlaneGeometry(0.22, 0.9, 1, 8);
+    g.translate(0, 0.45, 0);
+    const pos = g.attributes.position;
+    for (let v = 0; v < pos.count; v += 1) {
+      const t = pos.getY(v) / 0.9;                     // 0 at the crown, 1 at the tip
+      const out = t * 0.75, up = Math.sin(t * Math.PI * 0.62) * 0.55 - t * t * 0.25;
+      pos.setXYZ(v, pos.getX(v) * (1 - t * 0.55), up, out);
+    }
+    g.computeVertexNormals();
+    g.rotateY((i / fronds) * Math.PI * 2 + (i % 2) * 0.3);
+    geos.push(g);
+  }
+  const merged = new THREE.BufferGeometry();
+  let count = 0;
+  for (const g of geos) count += g.attributes.position.count;
+  const P = new Float32Array(count * 3), N = new Float32Array(count * 3), U = new Float32Array(count * 2);
+  const idx = [];
+  let off = 0;
+  for (const g of geos) {
+    P.set(g.attributes.position.array, off * 3); N.set(g.attributes.normal.array, off * 3); U.set(g.attributes.uv.array, off * 2);
+    for (const i of g.index.array) idx.push(i + off);
+    off += g.attributes.position.count;
+  }
+  merged.setAttribute("position", new THREE.BufferAttribute(P, 3));
+  merged.setAttribute("normal", new THREE.BufferAttribute(N, 3));
+  merged.setAttribute("uv", new THREE.BufferAttribute(U, 2));
+  merged.setIndex(idx);
+  return merged;
+}
+
+// One frond drawn on a canvas: a rib and paired leaflets that shorten toward the tip; clear elsewhere.
+function frondTexture() {
+  const c = document.createElement("canvas");
+  c.width = 128; c.height = 512;
+  const g = c.getContext("2d");
+  g.clearRect(0, 0, 128, 512);
+  g.strokeStyle = "#5d7a3a"; g.lineWidth = 4;
+  g.beginPath(); g.moveTo(64, 512); g.lineTo(64, 8); g.stroke();
+  for (let y = 500; y > 16; y -= 14) {
+    const t = 1 - y / 512, len = 58 * (1 - t * 0.75);
+    for (const side of [-1, 1]) {
+      g.fillStyle = `hsl(${95 + Math.random() * 12}, ${40 + Math.random() * 15}%, ${26 + Math.random() * 12}%)`;
+      g.beginPath();
+      g.moveTo(64, y);
+      g.quadraticCurveTo(64 + side * len * 0.6, y - 10, 64 + side * len, y - 16);
+      g.quadraticCurveTo(64 + side * len * 0.5, y - 2, 64, y - 6);
+      g.fill();
+    }
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
 }

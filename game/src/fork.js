@@ -19,6 +19,9 @@
 import { add, sub, scale, length, qrotate, qeuler, qalong } from "./math.js";
 
 export const REACH = 3.2;
+const KEY = "[Click / E]";
+const SAMPLE_LIFE = 20;        // seconds a carried sample lasts on the tine (Spark: sampleLife)
+const GROW_TIME = 1.4;         // seconds a loose piece takes to grow into what it is grafted to
 const GROWTH_REACH = 9;        // how far a seated vine lets the second tine find an anchor
 const LIVING = "living";
 const ANCHOR = "anchor";
@@ -34,11 +37,54 @@ export class GraftingFork {
     this.run = run;
     this.seated = null;      // { entity, local } first tine, held at a point on that entity's body
     this.events = [];        // { type: "fused" | "seated" | "lifted", ... } drained by the view
+    this.growing = [];       // loose pieces growing into what they were grafted to
+  }
+
+  // Per physics step: carried samples fade, grafted loose pieces grow into place. Returns a message, if any.
+  tick(dt) {
+    let msg = null;
+    if (this.seated) {
+      this.seated.age = (this.seated.age ?? 0) + dt;
+      if (this.seated.age > SAMPLE_LIFE) {
+        this.seated = null;
+        this.events.push({ type: "lifted" });
+        msg = "The sample fades from the tine.";
+      }
+    }
+    for (const g of [...this.growing]) {
+      g.t = Math.min(1, g.t + dt / GROW_TIME);
+      const remaining = Math.max(dt, (1 - g.t) * GROW_TIME);
+      const ownerPoint = this.worldPoint({ entity: g.owner, local: g.ownerLocal });
+      const otherPoint = this.worldPoint({ entity: g.other, local: g.otherLocal });
+      const k = Math.min(1, dt / remaining);
+      const p = g.owner.body.translation();
+      g.owner.body.setNextKinematicTranslation({ x: p.x + (otherPoint.x - ownerPoint.x) * k, y: p.y + (otherPoint.y - ownerPoint.y) * k, z: p.z + (otherPoint.z - ownerPoint.z) * k });
+      if (g.t >= 1) {
+        this.growing.splice(this.growing.indexOf(g), 1);
+        const { Dynamic } = this.world.RAPIER.RigidBodyType;
+        g.owner.body.setBodyType(Dynamic, true);
+        if (g.heldOther) g.other.body.setBodyType(Dynamic, true);
+        this.world.fuse(g.owner, g.other, otherPoint);
+        this.events.push({ type: "fused", a: g.owner, b: g.other, points: [otherPoint] });
+      }
+    }
+    return msg;
+  }
+
+  // Spark's pairing rules: why a second tap would fail, or null if it can take.
+  pairRefusal(first, target) {
+    if (target.body === first.body) return "The second tine needs a different material";
+    const living = e => tagsOf(e).includes(LIVING);
+    const loose = e => (e.piece.body ?? "static") === "dynamic" && !this.world.isFixed(e);
+    if (!first.piece.swing && !first.piece.settle && !living(first) && !living(target) && !loose(first) && !loose(target)) {
+      return `${labelOf(first)} and ${labelOf(target).toLowerCase()}: two fixed structures. Nothing living or loose to carry the graft.`;
+    }
+    return null;
   }
 
   get status() {
     const verbs = this.run?.knows.prune ? "Graft · Prune" : "Graft";
-    return this.seated ? `Tine seated: ${labelOf(this.seated.entity)}` : `${verbs} ready`;
+    return this.seated ? `Sample: ${labelOf(this.seated.entity)}` : `${verbs} ready`;
   }
 
   // What the reticle is on, within reach. Returns { entity, point, distance } or null.
@@ -51,7 +97,8 @@ export class GraftingFork {
     const hit = physics.castRay(ray, far, true, undefined, undefined, this.player.collider, undefined,
       collider => graftable(this.world.entityForCollider(collider)));
     if (!hit) return null;
-    const entity = this.world.entityForCollider(hit.collider);
+    let entity = this.world.entityForCollider(hit.collider);
+    if (entity.piece.spanOf) entity = this.world.entities.get(entity.piece.spanOf) ?? entity;
     const point = add(origin, scale(dir, hit.timeOfImpact));
     // Beyond normal reach, only an anchor for the seated vine counts.
     if (hit.timeOfImpact > REACH && !tagsOf(entity).includes(ANCHOR)) return null;
@@ -67,9 +114,11 @@ export class GraftingFork {
     if (!target) return "";
     const name = labelOf(target.entity);
     const prune = this.run?.knows.prune && this.prunable(target.entity) ? "   Q · Prune" : "";
-    if (!this.seated) return `E · Seat the tine: ${name}${prune}`;
-    if (target.entity.body === this.seated.entity.body) return `E · Lift the tine from ${name}`;
-    return `E · Fuse to ${name}`;
+    if (!this.seated) return `${KEY}  Tap tine: take a sample of the ${name.toLowerCase()}${prune}`;
+    if (target.entity.body === this.seated.entity.body) return "The second tine needs a different material";
+    const why = this.pairRefusal(this.seated.entity, target.entity);
+    if (why) return why;
+    return `${KEY}  Tap second tine: graft ${labelOf(this.seated.entity).toLowerCase()} to ${name.toLowerCase()}${prune}`;
   }
 
   prunable(entity) {
@@ -130,8 +179,8 @@ export class GraftingFork {
     if (!this.seated) {
       this.seated = { entity, local: this.localPoint(entity, point) };
       this.events.push({ type: "seated", entity, point });
-      if (tagsOf(entity).includes(LIVING)) return `The tine sinks into the ${labelOf(entity).toLowerCase()}. It wants an anchor.`;
-      return `First tine seated on the ${labelOf(entity).toLowerCase()}.`;
+      const hint = entity.piece.nextHint ? ` - ${entity.piece.nextHint}` : (tagsOf(entity).includes(LIVING) && entity.piece.swing ? " - it wants an anchor" : "");
+      return `Sample taken: ${labelOf(entity).toLowerCase()}${hint}`;
     }
 
     const first = this.seated.entity;
@@ -143,21 +192,47 @@ export class GraftingFork {
     if (first.piece.swing) return this.graftSpan(first, entity);
     if (first.piece.settle) return this.graftSettle(first, entity);
 
+    const why = this.pairRefusal(first, entity);
+    if (why) return why;
     const firstPoint = this.worldPoint(this.seated);
+    const a = labelOf(first).toLowerCase(), b = labelOf(entity).toLowerCase();
+    const loose = e => (e.piece.body ?? "static") === "dynamic" && !this.world.isFixed(e);
+    // Living growth on fixed structure: a strand grows between them (Spark's cosmetic graft).
+    if (this.world.isFixed(first) && this.world.isFixed(entity)) {
+      this.run.spend("graft");
+      this.seated = null;
+      this.events.push({ type: "strand", a: first, b: entity, points: [firstPoint, point] });
+      return `Grafted ${a} to ${b}`;
+    }
+    // Two loose pieces: a free one grows into the other over a moment, then they are one piece.
+    const free = e => loose(e) && this.world.assemblyOf(e).length === 1;
+    if (loose(first) && loose(entity) && (free(first) || free(entity)) && first.body !== entity.body) {
+      const owner = free(first) ? first : entity, other = owner === first ? entity : first;
+      const ownerLocal = owner === first ? this.seated.local : this.localPoint(entity, point);
+      const otherLocal = owner === first ? this.localPoint(entity, point) : this.seated.local;
+      const { KinematicPositionBased } = this.world.RAPIER.RigidBodyType;
+      owner.body.setBodyType(KinematicPositionBased, true);
+      const heldOther = !this.world.isFixed(other);
+      if (heldOther) other.body.setBodyType(KinematicPositionBased, true);
+      this.growing.push({ owner, other, ownerLocal, otherLocal, heldOther, t: 0 });
+      this.run.spend("graft");
+      this.seated = null;
+      this.events.push({ type: "growing", a: owner, b: other, points: [firstPoint, point] });
+      return `Grafted ${a} to ${b} - they fuse into one piece`;
+    }
     const result = this.world.fuse(first, entity, midpoint(firstPoint, point));
     if (!result.ok) return this.refusal(result.reason, entity);
     this.run.spend("graft");
     this.seated = null;
     this.events.push({ type: "fused", a: first, b: entity, points: [firstPoint, point] });
-    return this.world.isFixed(entity) || this.world.isFixed(first)
-      ? `The ${labelOf(first).toLowerCase()} and the ${labelOf(entity).toLowerCase()} fuse. It won't move again.`
-      : `The ${labelOf(first).toLowerCase()} and the ${labelOf(entity).toLowerCase()} fuse into one.`;
+    return `Grafted ${a} to ${b} - it fuses fast`;
   }
 
   // A hanging span swings from its root; grafting it onto an anchor lays it out to that anchor and holds it.
   graftSpan(span, target) {
+    if (span.piece.swing.chain) return this.graftChain(span, target);
     const what = labelOf(span).toLowerCase();
-    if (!tagsOf(target).includes(ANCHOR)) return `The ${what} won't take there. It needs an anchor.`;
+    if (!tagsOf(target).includes(ANCHOR)) return `The ${what} won't take there. It needs an anchor: a post or deck across the gap.`;
     const swing = span.piece.swing; // { root: [x,y,z], rootAnchor, length, thickness, axis }
     if (target.piece.id === swing.rootAnchor) return `The ${what} already hangs from that anchor. It needs another.`;
     const root = { x: swing.root[0], y: swing.root[1], z: swing.root[2] };
@@ -167,6 +242,7 @@ export class GraftingFork {
     if (reach > swing.length + 0.2) return `The ${what} can't stretch that far.`;
 
     // Lay the span from its root toward the anchor, top face on that line.
+    const from = this.world.worldPose(span);
     const dir = scale(along, 1 / reach);
     const q = qalong(dir, swing.axis);
     const centre = add(add(root, scale(dir, swing.length / 2)), qrotate(q, { x: 0, y: -swing.thickness / 2, z: 0 }));
@@ -178,10 +254,34 @@ export class GraftingFork {
     span.graftLanding = landing;
     if (span.piece.storyFlag) this.run.flags[span.piece.storyFlag] = true;
     this.seated = null;
-    this.events.push({ type: "fused", a: span, b: target, points: [root, landing] });
-    return tagsOf(span).includes(LIVING)
-      ? "The vine pulls taut across the gap and fuses to the anchor. It holds."
-      : `The ${what} swings out and fuses to the ${labelOf(target).toLowerCase()}. It holds.`;
+    this.events.push({ type: "fused", a: span, b: target, points: [root, landing], pull: { from, to: this.world.worldPose(span) } });
+    return `Graft takes - the ${what} knits to the ${labelOf(target).toLowerCase()} and pulls taut`;
+  }
+
+  // Spark's GraftSpan: a chain of slats hanging from its root. Knit it to an anchor across the gap
+  // and it draws up taut, root first, into a walkable span (the view animates the slats).
+  graftChain(span, target) {
+    const what = labelOf(span).toLowerCase();
+    if (!tagsOf(target).includes(ANCHOR)) return `The ${what} won't take there. Knit it to the walkway, the timber post or the living vine.`;
+    const swing = span.piece.swing;
+    const root = { x: swing.root[0], y: swing.root[1], z: swing.root[2] };
+    const landing = this.anchorLanding(target);
+    const along = sub(landing, root);
+    const reach = length(along);
+    if (reach > swing.length + 0.3) return `The ${what} can't stretch that far.`;
+    this.run.spend("graft");
+    const yaw = Math.atan2(along.x, along.z), pitch = -Math.asin(along.y / reach);
+    for (const [id, e] of this.world.entities) if (e.piece.spanOf === span.piece.id) this.world.removePiece(id);
+    this.world.removePiece(span.piece.id);
+    const deck = this.world.addPiece({ id: `${span.piece.id}-knit`, name: span.piece.name, shape: "box",
+      pos: [root.x + along.x / 2, root.y + along.y / 2 - 0.08, root.z + along.z / 2], size: [1.5, 0.16, reach + 0.4],
+      rot: [pitch, yaw, 0], tags: ["deck", "invisible-mesh", "nograft"] });
+    span.graftedTo = target.piece.id;
+    if (span.piece.storyFlag) this.run.flags[span.piece.storyFlag] = true;
+    this.seated = null;
+    this.events.push({ type: "fused", a: span, b: target, points: [landing], pull: { chain: swing.chain } });
+    this.world.events.push({ type: "added", entity: deck });
+    return `Graft takes - the ${what} knits to the ${labelOf(target).toLowerCase()} and pulls taut`;
   }
 
   // A hanging piece that belongs somewhere locks into place when grafted to what holds it.
