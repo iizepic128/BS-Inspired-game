@@ -150,7 +150,7 @@ def build(scene, mapping, out_path, header):
     # hanging span chains: each segment's hanging pose and taut pose, and each piece's place on its segment
     chains = []
     for sp in d:
-        if 'GraftSpan' not in sp['rest']: continue
+        if 'GraftSpan Seg Length' not in sp['rest']: continue
         # segments: the span's children that carry pieces (row order is segment order)
         segs = [c for c in children.get(sp['id'], []) if children.get(c['id'])]
         L = float(re.search(r'Seg Length ~([\d.]+)', sp['rest']).group(1))
@@ -214,7 +214,7 @@ def build(scene, mapping, out_path, header):
                 if k == 'tags+': p['tags'] = list(dict.fromkeys(p.get('tags', []) + v))
                 else: p[k] = v
     # visuals that belong to an interactive group (a pod, a bloom) go when it goes
-    group_sids = {p['_sid'] for p in pieces if p.get('_sid') and (p.get('use') in ('pod', 'resin-bloom') or 'sap' in (p.get('tags') or []))}
+    group_sids = {p['_sid'] for p in pieces if p.get('_sid') and (p.get('use') in ('pod', 'resin-bloom') or 'sap' in (p.get('tags') or []) or p.pop('owns', False))}
     for p in pieces:
         c = byid.get(p.get('_vsid') or '')
     for p in pieces:

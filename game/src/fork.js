@@ -145,8 +145,10 @@ export class GraftingFork {
 
   // Q: cut at the aim point. Needs Prune and 1 resin (or, in Thornwood, a writ for registered growth).
   prune() {
-    if (!this.run?.knows.prune) return null;
     const target = this.aim();
+    // Spark's calibrate cut: the first strangler teaches the shears.
+    if (!this.run?.knows.prune && target?.entity.piece.teaches === "prune") { this.run.knows.prune = true; this.events.push({ type: "learned", verb: "prune" }); }
+    if (!this.run?.knows.prune) return null;
     if (!target) return "The shears close on nothing.";
     if (!this.prunable(target.entity)) return `Nothing on the ${labelOf(target.entity).toLowerCase()} to cut.`;
     const writ = this.needsWrit(target.entity);
@@ -157,7 +159,7 @@ export class GraftingFork {
     if (!result.ok) return `Nothing on the ${labelOf(target.entity).toLowerCase()} to cut.`;
     if (writ) this.run.writs -= 1;
     else this.run.spend("prune");
-    if (target.entity.piece.storyFlag) this.run.flags[target.entity.piece.storyFlag] = true;
+    if (target.entity.piece.storyFlag) { this.run.flags[target.entity.piece.storyFlag] = true; this.run.noteFlag?.(target.entity.piece.storyFlag); }
     this.events.push({ type: "pruned", entity: target.entity, points: result.cuts, kind: result.kind });
     if (result.kind === "span") return "The shears bite through. Both halves recoil and swing back to their posts. The scar stays.";
     if (result.kind === "growth") return "You cut the growth away. It withers. The scar stays.";
@@ -252,7 +254,7 @@ export class GraftingFork {
     this.run.spend("graft");
     span.graftedTo = target.piece.id;
     span.graftLanding = landing;
-    if (span.piece.storyFlag) this.run.flags[span.piece.storyFlag] = true;
+    if (span.piece.storyFlag) { this.run.flags[span.piece.storyFlag] = true; this.run.noteFlag?.(span.piece.storyFlag); }
     this.seated = null;
     this.events.push({ type: "fused", a: span, b: target, points: [root, landing], pull: { from, to: this.world.worldPose(span) } });
     return `Graft takes - the ${what} knits to the ${labelOf(target).toLowerCase()} and pulls taut`;
@@ -279,7 +281,7 @@ export class GraftingFork {
       pos: [root.x + along.x / 2, root.y + along.y / 2 - 0.08, root.z + along.z / 2], size: [1.5, 0.16, reach + 0.4],
       rot: [pitch, yaw, 0], tags: ["deck", "invisible-mesh", "nograft"] });
     span.graftedTo = target.piece.id;
-    if (span.piece.storyFlag) this.run.flags[span.piece.storyFlag] = true;
+    if (span.piece.storyFlag) { this.run.flags[span.piece.storyFlag] = true; this.run.noteFlag?.(span.piece.storyFlag); }
     this.seated = null;
     this.events.push({ type: "fused", a: span, b: target, points: [landing], pull: { chain: swing.chain } });
     this.world.events.push({ type: "added", entity: deck });

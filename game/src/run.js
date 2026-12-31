@@ -165,12 +165,14 @@ export class Run {
       case "ledgers": return this.state.ending ? "" : "E · Read the ledgers";
       case "talk": return `E · Talk to ${entity.piece.name}`;
       case "learn": return `E · ${entity.piece.learn.prompt}`;
-      case "water-source": return this.knows.divert ? (this.sample ? "" : `E · Sample the ${entity.piece.name.toLowerCase()}`) : "";
-      case "dry-bed": return this.sample && this.knows.divert ? `E · Lead the water into the ${entity.piece.name.toLowerCase()}` : "";
+      case "water-source": return (this.knows.divert || entity.piece.teaches) ? (this.sample ? "" : `E · Sample the ${entity.piece.name.toLowerCase()}`) : "";
+      case "dry-bed": return this.sample && (this.knows.divert || entity.piece.divert?.calibrate) ? `E · Lead the water into the ${entity.piece.name.toLowerCase()}` : "";
       case "story": return this.flags[entity.piece.story.flag] ? "" : `E · ${entity.piece.story.prompt}`;
       case "wait": return `E · ${entity.piece.wait.prompt}`;
       case "writ": return "E · Buy a pruning writ (1 resin)";
       case "mirror": return this.flags[entity.piece.mirror.flag] ? "" : "E · Angle the signal mirror";
+      case "act": return this.actPrompt(entity.piece.act);
+      case "seal": return this.flags[entity.piece.seal.flag] ? "" : `E · Set resin in the ${entity.piece.name.toLowerCase()}`;
       default: return "";
     }
   }
@@ -203,8 +205,89 @@ export class Run {
       case "wait": return this.waitOut(entity);
       case "writ": return this.buyWrit();
       case "mirror": return this.signalMirror(entity);
+      case "act": return this.act(entity);
+      case "seal": return this.sealSplit(entity);
       default: return "";
     }
+  }
+
+  // --- Spark's WetCrownDirector: get the ward through the monsoon, by any mix of approaches ---
+  wc() { return (this.state.wc = this.state.wc ?? { hasPass: false, liftCalled: false, readPlan: false, hasLedger: false, sawCut: false, groveOpen: false, exposed: false, wrecked: false, watered: false, gangwayCut: false, done: false }); }
+  wcChoices() { const w = this.wc(); return ["groveOpen", "exposed", "wrecked", "watered", "gangwayCut"].filter(k => w[k]).length; }
+  wcRefresh() {
+    const w = this.wc();
+    if (!this.wcChoices()) { this.events.push({ type: "objective", title: "Get the Wet Crown through the monsoon", detail: "Old graft marks, a cut brace, the crew lift, the pruning winch - choose how." }); return; }
+    const done = [w.groveOpen && "grove path open", w.exposed && "cut exposed", w.wrecked && "winch wrecked", w.watered && "root bed soaked", w.gangwayCut && "gangway cut"].filter(Boolean);
+    this.events.push({ type: "objective", title: "Get the Wet Crown through the monsoon", detail: `${done.join(", ")}. Wait out the storm at the board, or keep going.` });
+  }
+  wcMark(key) { this.wc()[key] = true; this.flags[`wc.${key}`] = true; this.wcRefresh(); }
+
+  // Flags raised by grafts, cuts and diverts that a district's story listens for.
+  noteFlag(flag) {
+    if (this.world.level.id !== "wet-crown") return;
+    const w = this.wc();
+    if (flag === "wcGrove" && !w.groveOpen) { this.wcMark("groveOpen"); this.events.push({ type: "toast", text: "The old grove path holds. Word moves along the terraces faster than you do" }); }
+    if (flag === "wcGangway" && !w.gangwayCut) this.wcMark("gangwayCut");
+    if (flag === "wcWatered" && !w.watered) this.wcMark("watered");
+  }
+
+  actPrompt(id) {
+    const w = this.wc(), K = "E · ";
+    if (id === "listen") return this.knows.trace ? `${K}Listen through the root again` : "Listening root - it hums, but the fork cannot read it yet (the Fallen Petal stump teaches Trace)";
+    if (w.done) return "";
+    switch (id) {
+      case "pass": return w.hasPass ? "Crew toolbox - you have taken a lift pass" : `${K}Take a crew satchel and lift pass`;
+      case "lift": return w.liftCalled ? "Crew lift running - ride it up to the planning platform" : w.hasPass ? `${K}Show the crew pass: start the crew lift` : "Crew lift to the planning platform - locked. Crew pass required.";
+      case "plan": return w.readPlan ? "Turning plan: release the Wet Crown bridges after the consent date" : `${K}Read the Turning plan`;
+      case "ledger": return w.hasLedger ? "" : `${K}Take the consent records`;
+      case "cut": return w.sawCut ? "Saw-cut brace - the cut is painted over in crew grey" : `${K}Examine the brace`;
+      case "winch": return w.wrecked ? "The pruning winch is wrecked" : `${K}Wreck the pruning winch`;
+      case "board":
+        if (!w.exposed && w.sawCut && w.hasLedger) return `${K}Post the cut brace and the forged consent records`;
+        if (this.wcChoices()) return `${K}Wait out the monsoon`;
+        if (w.sawCut || w.hasLedger) return "To expose the Turning you need both: the cut brace and the consent records";
+        return "The renewal notice. Your brother's name, in someone else's hand.";
+      default: return "";
+    }
+  }
+
+  act(entity) {
+    const id = entity.piece.act, w = this.wc();
+    if (id === "listen") return this.knows.trace ? "The root's hum settles into the tines. Trace reads every cut strand around you." : "The root hums through the tines, but the fork cannot read it yet. In the Fallen Petal they say a stump still remembers every cut strand.";
+    if (w.done) return "";
+    if (id === "pass" && !w.hasPass) { w.hasPass = true; this.events.push({ type: "sampled" }); return "Crew satchel and lift pass - no one checks faces in this rain"; }
+    if (id === "lift") {
+      if (w.liftCalled) return "";
+      if (!w.hasPass) { this.events.push({ type: "refused" }); return "The lift gate wants a crew pass"; }
+      w.liftCalled = true; this.powerLift("crew");
+      return "The gate reads the pass. The crew lift clanks into motion";
+    }
+    if (id === "plan" && !w.readPlan) { w.readPlan = true; return "The plan was drawn up months ago: bridges released the day after the \"consent\" date"; }
+    if (id === "ledger" && !w.hasLedger) { w.hasLedger = true; this.world.removePiece(entity.piece.id); this.markGone(entity.piece.id); this.events.push({ type: "harvest" }); return "Consent records: every Wet Crown signature in the same hand"; }
+    if (id === "cut" && !w.sawCut) { w.sawCut = true; return "A clean saw cut, painted over in crew grey. The ward was made unsafe before anyone was asked"; }
+    if (id === "winch" && !w.wrecked) { this.wcMark("wrecked"); this.events.push({ type: "refused" }); return "The winch drum cracks off its frame. The supports will stay up - for now"; }
+    if (id === "board") {
+      if (!w.exposed && w.sawCut && w.hasLedger) { this.wcMark("exposed"); return "The proof goes up beside the notice. A crowd gathers - and so does security"; }
+      if (this.wcChoices()) return this.wcFinish();
+    }
+    return "";
+  }
+
+  wcFinish() {
+    const w = this.wc();
+    w.done = true;
+    const lines = [];
+    if (w.groveOpen) lines.push("Families carried what they could across your graft to the stable grove. They left on their own terms - by a route no official map shows.");
+    if (w.exposed) lines.push("The cut brace and the forged consent list hang on the public board. The Turning is delayed. Renewal security now walks the Wet Crown.");
+    if (w.wrecked) lines.push("Without the winch, the supports hold through the storm. Homes stand - but the planned evacuation is gone too, and the crew will be back.");
+    if (w.gangwayCut) lines.push("With the crew gangway cut, no replacement winch reaches the Wet Crown tonight - and the ward's shortest way to the station went into the gorge with it.");
+    if (w.watered) lines.push("Cistern water soaks the root bed. The Wet Crown's supports swell and hold - and the Lower Ward's service lane floods, so the families who sleep there are the first to move.");
+    if (!lines.length) lines.push("The monsoon breaks over a ward that was told it chose to leave.");
+    this.state.goals = this.state.goals ?? {};
+    this.state.goals["wet-crown"] = true;
+    this.events.push({ type: "card", title: "THE MONSOON BREAKS", lines: [...lines.flatMap(l => [l, ""]), "Calyx remembers what you changed."] });
+    this.events.push({ type: "objective-done" });
+    return "You wait out the monsoon at the board.";
   }
 
   rideGondola(entity) {
@@ -301,7 +384,7 @@ export class Run {
   }
 
   takeSample(entity) {
-    if (!this.knows.divert) return "";
+    if (!this.knows.divert && !entity.piece.teaches) return "";
     if (this.sample) return "The fork already carries a sample.";
     this.sample = { from: entity.piece.id, name: entity.piece.name };
     this.events.push({ type: "sampled" });
@@ -313,9 +396,11 @@ export class Run {
     const divert = entity.piece.divert; // { from, flag, message, fill: [ids], dry: [ids], remove: [ids], excludes }
     if (divert.from && divert.from !== this.sample.from) return "This bed won't take water from there.";
     if (divert.excludes && this.flags[divert.excludes]) return "The spring is already led the other way. Water can't feed both.";
-    if (!this.spend("divert")) return "Diverting takes 2 resin.";
+    if (divert.calibrate) { this.knows.divert = true; this.events.push({ type: "learned", verb: "divert" }); }
+    else if (!this.spend("divert")) return "Diverting takes 2 resin.";
     this.sample = null;
     this.flags[divert.flag] = true;
+    this.noteFlag(divert.flag);
     for (const id of divert.remove ?? []) { this.world.removePiece(id); this.markGone(id); }
     this.events.push({ type: "diverted", fill: divert.fill ?? [], dry: divert.dry ?? [] });
     return divert.message;
@@ -446,26 +531,55 @@ export class Run {
   }
 
   // Moves the lift platform, carrying Mara when she stands on it. Returns how far it carried her.
+  // Spark's ResinLift: each powered lift cycles bottom, up, top, down, carrying Mara when she rides it.
   liftStep(dt, player) {
-    const cfg = this.world.level.lift;
-    if (!cfg || !this.state.liftPowered) return 0;
-    const entity = this.world.entities.get(cfg.platform);
-    if (!entity?.body) return 0;
-    const l = this.lift;
-    l.t += dt;
-    const smooth = x => x * x * (3 - 2 * x);
-    const p = entity.body.translation();
-    let y = p.y;
-    if (l.phase === "waitBottom" && l.t >= cfg.waitBottom) { l.phase = "up"; l.t = 0; }
-    else if (l.phase === "up") { const k = Math.min(1, l.t / cfg.travel); y = cfg.bottomY + (cfg.topY - cfg.bottomY) * smooth(k); if (k >= 1) { l.phase = "waitTop"; l.t = 0; } }
-    else if (l.phase === "waitTop" && l.t >= cfg.waitTop) { l.phase = "down"; l.t = 0; }
-    else if (l.phase === "down") { const k = Math.min(1, l.t / cfg.travel); y = cfg.topY + (cfg.bottomY - cfg.topY) * smooth(k); if (k >= 1) { l.phase = "waitBottom"; l.t = 0; } }
-    const dy = y - p.y;
-    entity.body.setNextKinematicTranslation({ x: p.x, y, z: p.z });
-    const me = player.position, top = p.y + entity.piece.size[1] / 2;
-    const riding = Math.abs(me.x - p.x) < entity.piece.size[0] / 2 + 0.1 && Math.abs(me.z - p.z) < entity.piece.size[2] / 2 + 0.1 && me.y > top - 0.4 && me.y < top + 1.3;
-    if (riding && dy !== 0) player.body.setTranslation({ x: me.x, y: me.y + dy, z: me.z }, true);
-    return riding ? dy : 0;
+    const level = this.world.level;
+    const lifts = level.lifts ?? (level.lift ? [level.lift] : []);
+    let carried = 0;
+    for (const cfg of lifts) {
+      const powered = cfg.id ? this.state.liftsOn?.[`${level.id}:${cfg.id}`] : (level.id === "opening" ? this.state.liftPowered : this.state.wc?.liftCalled);
+      const l = cfg.id ? this.liftStates?.[cfg.id] : this.lift;
+      if (!powered || !l) continue;
+      const entity = this.world.entities.get(cfg.platform);
+      if (!entity?.body) continue;
+      l.t += dt;
+      const smooth = x => x * x * (3 - 2 * x);
+      const p = entity.body.translation();
+      let y = p.y;
+      if (l.phase === "waitBottom" && l.t >= cfg.waitBottom) { l.phase = "up"; l.t = 0; }
+      else if (l.phase === "up") { const k = Math.min(1, l.t / cfg.travel); y = cfg.bottomY + (cfg.topY - cfg.bottomY) * smooth(k); if (k >= 1) { l.phase = "waitTop"; l.t = 0; } }
+      else if (l.phase === "waitTop" && l.t >= cfg.waitTop) { l.phase = "down"; l.t = 0; }
+      else if (l.phase === "down") { const k = Math.min(1, l.t / cfg.travel); y = cfg.topY + (cfg.bottomY - cfg.topY) * smooth(k); if (k >= 1) { l.phase = "waitBottom"; l.t = 0; } }
+      const dy = y - p.y;
+      entity.body.setNextKinematicTranslation({ x: p.x, y, z: p.z });
+      const me = player.position, top = p.y + entity.piece.size[1] / 2;
+      const riding = Math.abs(me.x - p.x) < entity.piece.size[0] / 2 + 0.1 && Math.abs(me.z - p.z) < entity.piece.size[2] / 2 + 0.1 && me.y > top - 0.4 && me.y < top + 1.3;
+      if (riding && dy !== 0) { player.body.setTranslation({ x: me.x, y: me.y + dy, z: me.z }, true); carried = dy; }
+    }
+    return carried;
+  }
+
+  powerLift(id) {
+    const key = `${this.world.level.id}:${id}`;
+    this.state.liftsOn = this.state.liftsOn ?? {};
+    this.liftStates = this.liftStates ?? {};
+    if (this.state.liftsOn[key]) return false;
+    this.state.liftsOn[key] = true;
+    this.liftStates[id] = { phase: "waitBottom", t: 2 };
+    return true;
+  }
+
+  // Spark's ResinSeal: set resin in a split; it powers a lift or swings a plank into place.
+  sealSplit(entity) {
+    const seal = entity.piece.seal; // { lift, reveal: [ids], message, flag }
+    if (this.flags[seal.flag]) return "";
+    if (!this.knows.resin) return "The split weeps sap. The fork would need to set resin to close it.";
+    if (!this.spend("seal")) return "Setting a seal takes 1 resin.";
+    this.flags[seal.flag] = true;
+    if (seal.lift) this.powerLift(seal.lift);
+    for (const id of seal.reveal ?? []) this.world.reveal(id);
+    this.events.push({ type: "sealed" });
+    return seal.message;
   }
 
   // Spark's MastArrival: walking onto the mast platform wakes it and shows how she came.

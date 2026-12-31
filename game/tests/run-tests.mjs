@@ -681,57 +681,67 @@ check("calyx center: the Dead Head span knits to the root knot and carries Mara 
   expect(P.z < -23.5 && P.y > 12.4, `didn't cross: ${fmt(P)} blocked by ${blk.join(", ")}`);
 });
 
-check("wet crown: learn Divert; the spring feeds the shelter line or the trough, never both", () => {
+check("wet crown: a crew pass starts the crew lift; the records and the cut brace go up on the board; the monsoon breaks", () => {
   const g = fresh(wetCrown.entries.center, wetCrown);
   run(g, 0.5);
-  const press = () => interact(g.world, g.player, g.fork, g.run);
-  lookAt(g.player, 1.6, 0.25, -0.6);
-  const kit = press();
-  expect(g.run.knows.divert, `kit: ${kit}`);
-  g.run.resin = 6;
-  climbTo(g, 0, -26.2, 9);
-  lookAt(g.player, 0, 0.3, -28);
-  const sampled = press();
-  expect(g.run.sample, `sample: ${sampled}`);
-  climbTo(g, -4.0, -30.0, 3);
-  lookAt(g.player, -4.6, 0.1, -31.5);
-  const fed = press();
-  expect(g.run.flags["wet-crown.shelter"] && g.run.resin === 4, `shelter: ${fed}, resin ${g.run.resin}`);
-  g.run.sample = { from: "wc-spring", name: "Spring" };
-  const both = g.run.use(ent(g, "wc-trough-bed"));
-  expect(!g.run.flags["wet-crown.trough"] && /both/i.test(both), `trough after shelter: ${both}`);
+  const u = id => g.run.use(ent(g, id));
+  expect(/crew pass/i.test(u("wc-lift-gate")) && !g.run.state.wc.liftCalled, "lift ran without a pass");
+  u("wc-toolbox");
+  u("wc-lift-gate");
+  const y0 = g.world.worldPose(ent(g, "wc-crew-lift")).t.y;
+  run(g, 10, (t) => { g.run.liftStep(1 / 60, g.player); return {}; });
+  const y1 = g.world.worldPose(ent(g, "wc-crew-lift")).t.y;
+  expect(y1 > y0 + 8, `crew lift ${y0.toFixed(1)} -> ${y1.toFixed(1)}`);
+  u("wc-brace-lower");
+  u("wc-plan"); u("wc-ledger");
+  expect(!ent(g, "wc-ledger").body, "ledger not taken");
+  const posted = u("wc-board");
+  expect(g.run.state.wc.exposed, `exposed: ${posted}`);
+  u("wc-winch-drum");
+  u("wc-board");
+  expect(g.run.state.goals?.["wet-crown"] && g.run.events.some(e => e.type === "card" && /MONSOON/.test(e.title)), "no monsoon card");
 });
 
-check("wet crown: grove path, records and winch combine into the monsoon outcome", () => {
-  const g = fresh({ pos: [3.5, 0.05, -31.6], yaw: 0 }, wetCrown);
+check("wet crown: Divert is learned at the garden planter; the spring feeds the shelter line or the crew trough, never both", () => {
+  const g = fresh(wetCrown.entries.center, wetCrown);
   run(g, 0.5);
   g.run.resin = 6;
-  g.run.knows.prune = true;
-  lookAt(g.player, 3.5, 0.1, -33.15); g.fork.tap();
-  lookAt(g.player, 5.0, 0.8, -39.4);
-  const graft = g.fork.tap();
-  expect(g.run.flags["wet-crown.grove"], `grove: ${graft}`);
-  g.run.use(ent(g, "wc-records"));
-  run(g, 0.1);
-  climbTo(g, 5.2, -26.2, 3);
-  lookAt(g.player, 5.2, 2.6, -24.6);
+  const u = id => g.run.use(ent(g, id));
+  u("wc-spring");
+  const cal = u("wc-planter");
+  expect(g.run.knows.divert && g.run.resin === 6, `calibrate: ${cal}`);
+  u("wc-spring"); u("wc-shelter-line");
+  expect(g.run.flags.wcShelter && g.run.resin === 4, "shelter line not watered");
+  u("wc-spring");
+  const second = u("wc-trough");
+  expect(!g.run.flags.wcTrough && /both/i.test(second), `trough: ${second}`);
+  g.run.sample = null;
+  u("wc-cistern"); u("wc-root-bed");
+  expect(g.run.state.wc.watered, "root bed not soaked");
+});
+
+check("wet crown: the old grove span knits from the grove shelf to the hidden walkway", () => {
+  const slat = ent(fresh(wetCrown.entries.center, wetCrown), "wc-grove-span").piece.pos;
+  const g = fresh({ pos: [slat[0] - 1.2, 11.75, slat[2] + 1.2], yaw: 0 }, wetCrown);
+  run(g, 0.5);
+  g.run.resin = 3;
+  lookAt(g.player, slat[0], slat[1], slat[2]);
+  const a = g.fork.tap();
+  expect(g.fork.seated?.entity === ent(g, "wc-grove-span"), `sample: ${a} at ${fmt(g.player.position)}`);
+  g.player.body.setTranslation({ x: -17.0, y: 18.95, z: -7.6 }, true);
+  run(g, 0.4);
+  lookAt(g.player, -17.82, 18.6, -6.93);
+  const b = g.fork.tap();
+  expect(g.world.entities.get("wc-grove-span-knit") && g.run.state.wc.groveOpen, `knit: ${b}`);
+});
+
+check("wet crown: cutting the crew gangway anchor cuts the gangway", () => {
+  const g = fresh({ pos: [11.6, 18.05, 14.2], yaw: 0 }, wetCrown);
+  run(g, 0.5);
+  g.run.knows.prune = true; g.run.resin = 3;
+  lookAt(g.player, 10.13, 18.3, 15.46);
   const cut = g.fork.prune();
-  expect(g.run.flags["wet-crown.winch"], `winch: ${cut}`);
-  g.run.use(ent(g, "wc-eaves"));
-  const waited = g.run.events.find(e => e.type === "waited");
-  expect(waited && waited.lines.length === 3, `outcome: ${JSON.stringify(waited?.lines)}`);
-});
-
-check("wet crown: residents answer to the strand Mara came by", () => {
-  const g = fresh(wetCrown.entries.center, wetCrown);
-  run(g, 0.5);
-  climbTo(g, -4.25, -1.5, 3);
-  climbTo(g, -7, -1.5, 2);
-  climbTo(g, -7, -8, 4);
-  run(g, 0.2, () => { g.run.noteStrand(g.player.position); return {}; });
-  expect(g.run.strand["wet-crown"] === "root", `strand: ${g.run.strand["wet-crown"]}`);
-  const line = g.run.use(ent(g, "wc-ines"));
-  expect(/root way/i.test(line), line);
+  expect(g.run.state.wc?.gangwayCut, `gangway: ${cut}`);
 });
 
 check("fallen petal: the ghost span takes only on the anchor Trace reveals", () => {
