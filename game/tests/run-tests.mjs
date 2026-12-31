@@ -1,0 +1,750 @@
+// Headless checks for the opening. Run from the game folder: node tests/run-tests.mjs
+// They drive the real player and physics code with scripted input, no browser needed.
+import RAPIER from "../vendor/rapier.mjs";
+import { GameWorld } from "../src/world.js";
+import { Player } from "../src/player.js";
+import { opening } from "../src/levels/opening.js";
+import { center } from "../src/levels/center.js";
+import { wetCrown } from "../src/levels/wet-crown.js";
+import { fallenPetal } from "../src/levels/fallen-petal.js";
+import { LEVELS } from "../src/levels/index.js";
+import { GraftingFork } from "../src/fork.js";
+import { Run } from "../src/run.js";
+import { interact } from "../src/interact.js";
+
+const STEP = 1 / 60;
+await RAPIER.init();
+
+function fresh(spawn = opening.spawn, level = opening) {
+  const world = new GameWorld(RAPIER, level);
+  const player = new Player(world, spawn);
+  const runState = new Run(world);
+  const fork = new GraftingFork(world, player, runState);
+  return { world, player, fork, run: runState };
+}
+
+// Turns the player to look straight at a world point.
+function lookAt(player, x, y, z) {
+  const e = player.eye;
+  const dx = x - e.x, dy = y - e.y, dz = z - e.z;
+  player.yaw = Math.atan2(-dx, -dz);
+  player.pitch = Math.atan2(dy, Math.hypot(dx, dz));
+}
+const ent = (g, id) => g.world.entities.get(id);
+
+function run({ world, player }, seconds, input = {}) {
+  const steps = Math.round(seconds / STEP);
+  for (let i = 0; i < steps; i += 1) {
+    player.update(STEP, typeof input === "function" ? input(i * STEP) : input);
+    world.step(STEP);
+  }
+}
+
+// Points the player at a target on the ground plane, then walks there.
+function face(player, x, z) {
+  const p = player.position;
+  player.yaw = Math.atan2(-(x - p.x), -(z - p.z));
+}
+
+const results = [];
+function check(name, fn) {
+  try {
+    fn();
+    results.push([true, name]);
+  } catch (error) {
+    results.push([false, `${name}: ${error.message}`]);
+  }
+}
+function expect(cond, message) {
+  if (!cond) throw new Error(message);
+}
+const fmt = p => `(${p.x.toFixed(2)}, ${p.y.toFixed(2)}, ${p.z.toFixed(2)})`;
+
+check("spawn: Mara lands and stands on the crash deck", () => {
+  const g = fresh();
+  run(g, 1.5);
+  const p = g.player.position;
+  expect(g.player.grounded, `not grounded at ${fmt(p)}`);
+  expect(Math.abs(p.y - 0.85) < 0.1, `standing height wrong at ${fmt(p)}`);
+});
+
+check("walking: forward input moves her across the deck", () => {
+  const g = fresh();
+  run(g, 0.5);
+  const start = g.player.position;
+  face(g.player, 4, 3.5);
+  run(g, 1.5, { forward: 1 });
+  const end = g.player.position;
+  const moved = Math.hypot(end.x - start.x, end.z - start.z);
+  expect(moved > 4.5 && moved < 7, `moved ${moved.toFixed(2)} m in 1.5 s`);
+});
+
+check("rails: the west rail stops her walking off", () => {
+  const g = fresh();
+  run(g, 0.5);
+  face(g.player, -20, 3.5);
+  run(g, 3, { forward: 1 });
+  const p = g.player.position;
+  expect(p.x > -8 && g.player.grounded, `ended at ${fmt(p)}`);
+});
+
+check("falling: walking off the broken span respawns her on firm deck", () => {
+  const g = fresh();
+  run(g, 0.5);
+  face(g.player, 3, 1);
+  run(g, 2, { forward: 1 });         // record firm footing mid-deck
+  face(g.player, 20, -1.5);
+  let fell = false;
+  run(g, 8, () => {
+    if (g.player.events.some(e => e.type === "fell")) fell = true;
+    return fell ? {} : { forward: 1 };
+  });
+  const p = g.player.position;
+  expect(fell, `never fell, ended at ${fmt(p)}`);
+  expect(p.x < 7.3 && p.x > -7.3 && p.y > 0.5 && g.player.grounded, `respawned at ${fmt(p)}`);
+});
+
+check("rootworks: the ramp takes her down to the rootworks deck", () => {
+  const g = fresh({ pos: [5.5, 0.05, 4], yaw: Math.PI });
+  run(g, 0.5);
+  face(g.player, 5.5, 19);
+  run(g, 5, () => (g.player.position.z < 17 ? { forward: 1 } : {}));
+  const p = g.player.position;
+  expect(p.y < -3.8 && p.y > -4.4 && p.z > 15 && g.player.grounded, `ended at ${fmt(p)}`);
+});
+
+check("rootworks: the flood blocks the channel until it drains", () => {
+  const g = fresh({ pos: [8, -4.95, 18.5], yaw: 0 });
+  run(g, 0.5);
+  face(g.player, 19, 18.5);
+  run(g, 3, { forward: 1 });
+  expect(g.player.position.x < 11.2, `got through the flood to ${fmt(g.player.position)}`);
+  g.world.removePiece("flood-barrier");
+  run(g, 4, () => (g.player.position.x < 18 ? { forward: 1 } : {}));
+  const p = g.player.position;
+  expect(p.x > 16 && g.player.grounded, `after draining ended at ${fmt(p)}`);
+});
+
+check("rootworks: the far climb leads up to the outer terrace", () => {
+  const g = fresh({ pos: [19, -4.95, 12], yaw: 0 });
+  run(g, 0.5);
+  face(g.player, 19, -2);
+  run(g, 4, { forward: 1 });
+  const p = g.player.position;
+  expect(p.y > 1.2 && p.z < 2 && g.player.grounded, `ended at ${fmt(p)}`);
+});
+
+check("upper route: the broken span can't be jumped without a graft", () => {
+  const g = fresh({ pos: [6, 0.05, -1.5], yaw: -Math.PI / 2 });
+  run(g, 0.5);
+  face(g.player, 20, -1.5);
+  let fell = false;
+  run(g, 6, t => {
+    if (g.player.events.length) fell = true;
+    return fell ? {} : { forward: 1, sprint: true, jump: g.player.position.x > 7.2 };
+  });
+  expect(fell, `cleared the gap, ended at ${fmt(g.player.position)}`);
+});
+
+check("loose crates settle on the deck and can be shoved", () => {
+  const g = fresh({ pos: [0.5, 0.05, 2.2], yaw: -Math.PI / 2 });
+  run(g, 1);
+  const crate = g.world.entities.get("crate-a").body;
+  const before = crate.translation();
+  expect(Math.abs(before.y - 0.4) < 0.05, `crate resting at ${fmt(before)}`);
+  face(g.player, 2.5, 2.0);
+  run(g, 2.5, { forward: 1 });
+  const after = crate.translation();
+  expect(Math.hypot(after.x - before.x, after.z - before.z) > 0.2, `crate didn't move from ${fmt(before)}`);
+});
+
+check("graft: two crates fuse into one body and move together", () => {
+  const g = fresh({ pos: [2.9, 0.05, 3.6], yaw: 0 });
+  run(g, 1);
+  const a = ent(g, "crate-a"), b = ent(g, "crate-b");
+  lookAt(g.player, a.body.translation().x, 0.5, a.body.translation().z);
+  const first = g.fork.tap();
+  expect(g.fork.seated?.entity === a, `first tap: ${first}`);
+  lookAt(g.player, b.body.translation().x, 0.5, b.body.translation().z);
+  const second = g.fork.tap();
+  expect(a.body === b.body, `not fused: ${second}`);
+  expect(!g.fork.seated, "tine still seated after fusing");
+  // The fused pair moves as one when shoved.
+  const before = [a, b].map(e => g.world.worldPose(e).t);
+  const gap = Math.hypot(before[0].x - before[1].x, before[0].z - before[1].z);
+  a.body.applyImpulse({ x: 0, y: 0, z: -120 }, true);
+  run(g, 1);
+  const after = [a, b].map(e => g.world.worldPose(e).t);
+  const gapAfter = Math.hypot(after[0].x - after[1].x, after[0].z - after[1].z);
+  expect(after[1].z < before[1].z - 0.3, `second crate didn't come along: ${fmt(before[1])} -> ${fmt(after[1])}`);
+  expect(Math.abs(gapAfter - gap) < 0.02, `fused pair came apart: ${gap.toFixed(3)} -> ${gapAfter.toFixed(3)}`);
+});
+
+check("graft: once fused, touching the same assembly again just lifts the tine", () => {
+  const g = fresh({ pos: [2.9, 0.05, 3.6], yaw: 0 });
+  run(g, 1);
+  const a = ent(g, "crate-a"), b = ent(g, "crate-b");
+  const at = e => { const t = g.world.worldPose(e).t; lookAt(g.player, t.x, 0.5, t.z); };
+  at(a); g.fork.tap(); at(b); g.fork.tap();
+  run(g, 0.1);                                  // the world steps between taps in play, too
+  at(a); g.fork.tap();
+  at(b);
+  const msg = g.fork.tap();
+  expect(/lift/i.test(msg) && !g.fork.seated, `got: ${msg}`);
+  expect(a.body === b.body, "came apart");
+});
+
+check("graft: a loose plank fused to the deck is fixed for good", () => {
+  const g = fresh({ pos: [4.5, 0.05, -0.2], yaw: 0 });
+  run(g, 1);
+  const plank = ent(g, "plank-a");
+  const t = plank.body.translation();
+  lookAt(g.player, t.x, t.y + 0.06, t.z + 0.4);
+  const first = g.fork.tap();
+  expect(g.fork.seated?.entity === plank, `first tap: ${first}`);
+  lookAt(g.player, 4.5, 0, -0.9);
+  const second = g.fork.tap();
+  expect(plank.body.isFixed(), `plank not fixed: ${second}`);
+  const before = plank.body.translation();
+  plank.body.applyImpulse({ x: 40, y: 0, z: 0 }, true);
+  run(g, 1);
+  const after = plank.body.translation();
+  expect(Math.hypot(after.x - before.x, after.z - before.z) < 0.001, `fixed plank moved: ${fmt(before)} -> ${fmt(after)}`);
+});
+
+check("graft: two fixed things won't fuse, and every tap answers", () => {
+  const g = fresh({ pos: [6, 0.05, -1.5], yaw: 0 });
+  run(g, 0.5);
+  lookAt(g.player, 6, 0, -0.5);                 // the deck
+  const first = g.fork.tap();
+  expect(g.fork.seated?.entity === ent(g, "crash-deck"), `first: ${first}`);
+  lookAt(g.player, 7.6, 0.8, -2.4);             // the west anchor
+  const second = g.fork.tap();
+  expect(/held fast/i.test(second), `got: ${second}`);
+  lookAt(g.player, 6, 30, -1.5);                // the sky
+  g.fork.lift();
+  const third = g.fork.tap();
+  expect(third.length > 0 && !g.fork.seated, `sky tap: ${third}`);
+});
+
+check("graft: the vine only takes on an anchor, and not its own", () => {
+  const g = fresh({ pos: [7.4, 0.05, -1.5], yaw: -Math.PI / 2 });
+  run(g, 0.5);
+  lookAt(g.player, 8.15, 0.1, -1.5);
+  const first = g.fork.tap();
+  expect(g.fork.seated?.entity === ent(g, "vine-span"), `first: ${first}`);
+  lookAt(g.player, 6, 0, -0.5);
+  expect(/anchor/i.test(g.fork.tap()), "vine took on the deck");
+  lookAt(g.player, 7.6, 0.8, -2.4);
+  expect(/another/i.test(g.fork.tap()), "vine took on its own anchor");
+  expect(!ent(g, "vine-span").body.isFixed(), "vine got fixed");
+});
+
+check("upper route: graft the vine to the east anchor, then walk across", () => {
+  const g = fresh({ pos: [7.4, 0.05, -1.5], yaw: -Math.PI / 2 });
+  run(g, 1);
+  const vine = ent(g, "vine-span");
+  lookAt(g.player, 8.15, 0.1, -1.5);
+  const first = g.fork.tap();
+  expect(g.fork.seated?.entity === vine, `first: ${first}`);
+  lookAt(g.player, 14.4, 1.2, -2.4);
+  const second = g.fork.tap();
+  expect(vine.body.isFixed(), `vine not fixed: ${second}`);
+  run(g, 0.5);
+  face(g.player, 18, -1.5);
+  let fell = false;
+  run(g, 4, () => {
+    if (g.player.events.length) fell = true;
+    return g.player.position.x < 16 ? { forward: 1 } : {};
+  });
+  const p = g.player.position;
+  expect(!fell && p.x > 15 && p.y > 1.2 && g.player.grounded, `ended at ${fmt(p)}, fell: ${fell}`);
+});
+
+check("rootworks: harvest the bloom, seal the sluice, cross the drained channel", () => {
+  const g = fresh({ pos: [8.5, -4.95, 16.6], yaw: 0 });
+  run(g, 0.5);
+  const press = () => interact(g.world, g.player, g.fork, g.run);
+  lookAt(g.player, 10.4, -4.3, 15.6);
+  const early = press();
+  expect(/split/i.test(early) && !g.run.state.sluiceSealed, `sealed without resin: ${early}`);
+  // Walk to the bloom and harvest it.
+  face(g.player, 3.8, 19.8);
+  run(g, 3, () => (Math.hypot(g.player.position.x - 3.8, g.player.position.z - 19.8) > 0.4 ? { forward: 1 } : {}));
+  lookAt(g.player, 3.2, -4.5, 20.5);
+  const harvest = press();
+  expect(g.run.knows.resin && g.run.resin === 5, `harvest: ${harvest}, resin ${g.run.resin}`);
+  expect(!g.world.entities.get("resin-bloom").body, "bloom still there");
+  run(g, 0.1);
+  lookAt(g.player, 3.2, -4.5, 20.5);
+  expect(!/Harvest/.test(press()), "harvested the same bloom twice");
+  // Back to the sluice.
+  face(g.player, 9.6, 16.4);
+  run(g, 4, () => (Math.hypot(g.player.position.x - 9.6, g.player.position.z - 16.4) > 0.4 ? { forward: 1 } : {}));
+  lookAt(g.player, 10.4, -4.3, 15.6);
+  const seal = press();
+  expect(g.run.state.sluiceSealed && g.run.resin === 4, `seal: ${seal}, resin ${g.run.resin}`);
+  run(g, 0.1);
+  face(g.player, 18, 18.5);
+  run(g, 4, () => (g.player.position.x < 17.5 ? { forward: 1 } : {}));
+  const p = g.player.position;
+  expect(p.x > 16 && g.player.grounded, `ended at ${fmt(p)}`);
+});
+
+// Walks toward (x, z), jumping whenever a step is in the way, until close or out of time.
+function climbTo(g, x, z, seconds = 4) {
+  run(g, seconds, () => {
+    const p = g.player.position;
+    if (Math.hypot(p.x - x, p.z - z) < 0.35) return {};
+    face(g.player, x, z);
+    return { forward: 1, jump: true };
+  });
+}
+
+check("mast climb: the hanging lift and bridge plank hang still until grafted", () => {
+  const g = fresh({ pos: [18, 0.55, -3], yaw: 0 });
+  run(g, 3);
+  const lift = ent(g, "lift-segment").body.translation();
+  const plank = ent(g, "bridge-plank").body.translation();
+  expect(Math.abs(lift.y - 2.3) < 0.15 && Math.abs(lift.z + 7.92) < 0.15, `lift drifted to ${fmt(lift)}`);
+  expect(Math.abs(plank.y - 2.55) < 0.15 && Math.abs(plank.z + 11.1) < 0.15, `plank drifted to ${fmt(plank)}`);
+});
+
+check("mast climb: the first ledge is too high without the step", () => {
+  const g = fresh({ pos: [19.5, 0.55, -5.5], yaw: 0 });
+  run(g, 0.5);
+  climbTo(g, 22.5, -5.5, 3);
+  run(g, 1);
+  expect(g.player.position.y < 1.6, `got up to ${fmt(g.player.position)}`);
+});
+
+check("mast climb: step, lift and bridge take her to the Rain Mast", () => {
+  const g = fresh({ pos: [18.5, 0.55, -5.5], yaw: 0 });
+  run(g, 0.5);
+  const press = () => interact(g.world, g.player, g.fork, g.run);
+  // Beat 1: the step pushed against the ledge, fused to the terrace.
+  const step = ent(g, "mast-step");
+  g.world.place(step, { t: { x: 20.55, y: 0.9, z: -5.5 }, q: { x: 0, y: 0, z: 0, w: 1 } });
+  run(g, 0.5);
+  lookAt(g.player, 20.55, 1.0, -5.5);
+  const s1 = press();
+  lookAt(g.player, 20.0, 0.5, -5.0);
+  const s2 = press();
+  expect(step.body.isFixed(), `step not fixed: ${s1} / ${s2}`);
+  climbTo(g, 22.6, -5.6, 4);
+  expect(g.player.position.y > 2.8, `stuck below the first ledge at ${fmt(g.player.position)}`);
+  // Beat 2: the lift locks level on its rail.
+  climbTo(g, 22.5, -6.2, 2);
+  lookAt(g.player, 22.5, 2.5, -7.92);
+  const l1 = press();
+  expect(g.fork.seated?.entity === ent(g, "lift-segment"), `lift seat: ${l1}`);
+  lookAt(g.player, 21.3, 2.1, -5.5);
+  const wrong = press();
+  expect(/rails/.test(wrong), `lift on the ledge: ${wrong}`);
+  lookAt(g.player, 21.5, 3.4, -7.95);
+  const l2 = press();
+  expect(ent(g, "lift-segment").body.isFixed(), `lift: ${l2}`);
+  run(g, 0.2);
+  climbTo(g, 22.5, -9.6, 4);
+  expect(g.player.position.y > 4.4, `stuck below the gantry at ${fmt(g.player.position)}`);
+  // Beat 3: the bridge plank swings out to the mast anchor.
+  climbTo(g, 22.5, -10.5, 2);
+  lookAt(g.player, 22.5, 3.75, -11.1);
+  const b1 = press();
+  expect(g.fork.seated?.entity === ent(g, "bridge-plank"), `plank seat: ${b1}`);
+  lookAt(g.player, 21.0, 5.3, -13.4);
+  const b2 = press();
+  expect(ent(g, "bridge-plank").body.isFixed(), `plank: ${b2}`);
+  run(g, 0.2);
+  climbTo(g, 22.2, -14.6, 4);
+  const p = g.player.position;
+  expect(p.z < -13.5 && p.y > 5.2 && g.player.grounded, `didn't reach the mast platform: ${fmt(p)}`);
+  // The console wakes the mast.
+  lookAt(g.player, 21.4, 5.1, -15.4);
+  const m = press();
+  expect(g.run.state.mastReached, `console: ${m}`);
+});
+
+check("resin: a run starts with 3; each graft costs 1; a dry fork can't fuse", () => {
+  const g = fresh({ pos: [2.9, 0.05, 3.6], yaw: 0 });
+  run(g, 1);
+  expect(g.run.resin === 3, `started with ${g.run.resin}`);
+  g.run.resin = 0;
+  const a = ent(g, "crate-a"), b = ent(g, "crate-b");
+  const at = e => { const t = g.world.worldPose(e).t; lookAt(g.player, t.x, 0.5, t.z); };
+  at(a); g.fork.tap(); at(b);
+  const msg = g.fork.tap();
+  expect(/dry/i.test(msg) && a.body !== b.body, `got: ${msg}`);
+  g.run.resin = 2;
+  g.fork.tap();
+  expect(a.body === b.body && g.run.resin === 1, `fuse with resin: resin ${g.run.resin}`);
+});
+
+check("pods: F stores one for +1 resin, E eats one for +40 health, never both", () => {
+  const g = fresh({ pos: [-6, 0.05, 3.6], yaw: 0 });
+  run(g, 0.5);
+  const pod = ent(g, "pod-crash");
+  lookAt(g.player, -6.6, 0.2, 4.6);
+  g.run.health = 30;
+  const msg = interact(g.world, g.player, g.fork, g.run);
+  expect(g.run.health === 70 && !pod.body, `eat: ${msg}, health ${g.run.health}`);
+  run(g, 0.1);
+  expect(!interact(g.world, g.player, g.fork, g.run).includes("pod"), "ate the same pod twice");
+  const g2 = fresh({ pos: [-6, 0.05, 3.6], yaw: 0 });
+  run(g2, 0.5);
+  lookAt(g2.player, -6.6, 0.2, 4.6);
+  const stored = g2.run.store(ent(g2, "pod-crash"));
+  expect(g2.run.resin === 4 && g2.run.health === 100, `store: ${stored}`);
+});
+
+check("blooms: +2 resin, and a full tank refuses", () => {
+  const g = fresh();
+  const bloom = ent(g, "resin-bloom");
+  g.run.resin = 6;
+  expect(/full/i.test(g.run.use(bloom)) && bloom.body, "full tank took the bloom");
+  g.run.resin = 5;
+  g.run.use(bloom);
+  expect(g.run.resin === 6 && !bloom.body, `resin ${g.run.resin}`);
+});
+
+check("falling hurts; at zero she blacks out, wakes on firm footing and spills 2 resin", () => {
+  const g = fresh();
+  g.run.hurt(35, "fall");
+  expect(g.run.health === 65 && g.run.condition === "winded", `health ${g.run.health} ${g.run.condition}`);
+  g.run.hurt(35, "fall");
+  expect(g.run.condition === "bleeding sap", g.run.condition);
+  const outcome = g.run.hurt(35, "fall");
+  expect(outcome === "blackout" && g.run.resin === 1 && g.run.health === 50, `${outcome}, resin ${g.run.resin}, health ${g.run.health}`);
+});
+
+check("prune: earned from the tool roll; Q does nothing before", () => {
+  const g = fresh({ pos: [-0.6, 0.05, 2.6], yaw: 0 });
+  run(g, 0.5);
+  expect(g.fork.prune() === null, "pruned without the tool roll");
+  lookAt(g.player, -0.6, 0.08, 1.2);
+  const msg = interact(g.world, g.player, g.fork, g.run);
+  expect(g.run.knows.prune, `tool roll: ${msg}`);
+});
+
+check("prune: cutting the grafted vine splits it; both halves hang from their posts", () => {
+  const g = fresh({ pos: [7.4, 0.05, -1.5], yaw: -Math.PI / 2 });
+  run(g, 1);
+  g.run.knows.prune = true;
+  lookAt(g.player, 8.15, 0.1, -1.5); g.fork.tap();
+  lookAt(g.player, 14.4, 1.2, -2.4); g.fork.tap();
+  run(g, 0.3);
+  const before = g.run.resin;
+  lookAt(g.player, 10.0, 0.25, -1.5);
+  const msg = g.fork.prune();
+  expect(g.run.resin === before - 1, `cut: ${msg}, resin ${before} -> ${g.run.resin}`);
+  expect(!ent(g, "vine-span").body, "the whole vine is still there");
+  const root = ent(g, "vine-span-root"), far = ent(g, "vine-span-far");
+  expect(root && far, "no halves");
+  run(g, 3);
+  const r = root.body.translation(), f = far.body.translation();
+  expect(r.y < -0.3 && Math.abs(r.x - 8.15) < 0.5, `root half at ${fmt(r)}`);
+  expect(f.y < -0.5 && Math.abs(f.x - 13.8) < 0.9, `far half at ${fmt(f)}`);
+});
+
+check("prune: cutting a fused crate frees it; the rest stays", () => {
+  const g = fresh({ pos: [2.9, 0.05, 3.6], yaw: 0 });
+  run(g, 1);
+  g.run.knows.prune = true;
+  const a = ent(g, "crate-a"), b = ent(g, "crate-b");
+  const at = e => { const t = g.world.worldPose(e).t; lookAt(g.player, t.x, 0.5, t.z); };
+  at(a); g.fork.tap(); at(b); g.fork.tap();
+  run(g, 0.2);
+  at(b);
+  const msg = g.fork.prune();
+  expect(a.body !== b.body && !b.body.isFixed(), `cut: ${msg}`);
+});
+
+check("prune: the strangler curtain can be cut away to reach the nook", () => {
+  const g = fresh({ pos: [19, -4.95, 17.4], yaw: 0 });
+  run(g, 0.5);
+  g.run.knows.prune = true;
+  lookAt(g.player, 19, -4.2, 19.0);
+  const msg = g.fork.prune();
+  expect(!ent(g, "curtain-nook").body, `curtain: ${msg}`);
+});
+
+const centre = spawn => fresh(spawn ?? center.entries.gondola, center);
+
+check("calyx center: the avenue leads from the gondola to the ring; the moat vine crosses to the island", () => {
+  const g = centre();
+  run(g, 0.5);
+  climbTo(g, 0, 13.4, 8);
+  expect(g.player.position.z < 14 && g.player.position.y > 0.6, `didn't reach the ring: ${fmt(g.player.position)}`);
+  lookAt(g.player, 0, 0.1, 11.85);
+  const a = g.fork.tap();
+  expect(g.fork.seated?.entity === ent(g, "moat-vine"), `vine: ${a}`);
+  lookAt(g.player, 1.4, 0.8, 4.6);
+  const b = g.fork.tap();
+  expect(ent(g, "moat-vine").body.isFixed(), `graft: ${b}`);
+  run(g, 0.2);
+  climbTo(g, 0, 4.4, 5);
+  const p = g.player.position;
+  expect(p.z < 5 && p.y > 0.6 && g.player.grounded, `didn't cross: ${fmt(p)}`);
+});
+
+check("calyx center: the Archive door stays shut until every lock is done", () => {
+  const g = centre({ pos: [-1.1, 0.05, 4.4], yaw: 0 });
+  run(g, 0.5);
+  const press = () => interact(g.world, g.player, g.fork, g.run);
+  lookAt(g.player, -1.1, 1.4, 3.25);
+  expect(/strangler/i.test(press()), "door didn't mention the strangler seal");
+  g.run.knows.prune = true;
+  lookAt(g.player, -1.1, 1.4, 3.25);
+  g.fork.prune();
+  run(g, 0.1);
+  lookAt(g.player, -1.1, 1.4, 3.1);
+  expect(/floodgate/i.test(press()), "door didn't mention the floodgate");
+  g.run.knows.divert = true; g.run.knows.trace = true; g.run.resin = 6;
+  g.run.tryFloodgate(); g.run.trySeam();
+  lookAt(g.player, -1.1, 1.4, 3.1);
+  const open = press();
+  expect(g.run.state.doorOpen, `door: ${open}`);
+});
+
+check("calyx center: unfused, the crate heap won't hold a climb to the clerestory", () => {
+  const g = centre({ pos: [3.2, 0.05, 4.4], yaw: 0 });
+  run(g, 1);
+  let inside = false;
+  run(g, 6, () => {
+    const p = g.player.position;
+    if (p.z < 2.6) inside = true;
+    const target = p.y < 1.0 ? [2.45, 3.62] : p.y < 1.8 ? [1.62, 3.7] : p.y < 2.6 ? [0.85, 3.8] : [1.05, 2.0];
+    face(g.player, target[0], target[1]);
+    return { forward: 1, jump: true };
+  });
+  expect(!inside, `climbed in over loose crates`);
+});
+
+check("calyx center: fuse the crates into a staircase, climb in, read the ledgers", () => {
+  const g = centre({ pos: [3.2, 0.05, 4.6], yaw: 0 });
+  run(g, 1);
+  g.run.resin = 6;
+  const press = () => interact(g.world, g.player, g.fork, g.run);
+  // Fusing by aim is covered above; here the order of the staircase is what matters.
+  const fuse = (a, b) => g.world.fuse(ent(g, a), b === "wall" ? ent(g, "archive-wall-s-low") : ent(g, b), g.world.worldPose(ent(g, a)).t);
+  const log = [];
+  for (const [a2, b2] of [["crate-1", "wall"], ["crate-2", "crate-1"], ["crate-3", "crate-2"], ["crate-4", "crate-2"], ["crate-5", "crate-4"], ["crate-6", "crate-5"]]) {
+    log.push(`${a2}->${b2}: ${JSON.stringify(fuse(a2, b2))}`);
+  }
+  run(g, 0.1);
+  const fixed = ["crate-1", "crate-2", "crate-3", "crate-4", "crate-5", "crate-6"].filter(id => ent(g, id).body.isFixed());
+  expect(fixed.length === 6, `only fixed: ${fixed.join(", ")} | ${log.join(" | ")}`);
+  let inside = false;
+  run(g, 8, () => {
+    const p = g.player.position;
+    if (p.z < 2.6) { inside = true; return {}; }
+    const target = p.y < 1.0 ? [2.45, 3.62] : p.y < 1.8 ? [1.62, 3.7] : p.y < 2.6 ? [0.85, 3.8] : [1.05, 2.0];
+    face(g.player, target[0], target[1]);
+    return { forward: 1, jump: true };
+  });
+  expect(inside, `never got in: ${fmt(g.player.position)}`);
+  run(g, 1);
+  face(g.player, 0, -1.2);
+  run(g, 3, () => (g.player.position.z > -0.9 ? { forward: 1 } : {}));
+  lookAt(g.player, 0, 0.8, -1.8);
+  const msg = press();
+  expect(g.run.state.ending === "window", `ledgers: ${msg}`);
+});
+
+check("wet crown: learn Divert; the spring feeds the shelter line or the trough, never both", () => {
+  const g = fresh(wetCrown.entries.center, wetCrown);
+  run(g, 0.5);
+  const press = () => interact(g.world, g.player, g.fork, g.run);
+  lookAt(g.player, 1.6, 0.25, -0.6);
+  const kit = press();
+  expect(g.run.knows.divert, `kit: ${kit}`);
+  g.run.resin = 6;
+  climbTo(g, 0, -26.2, 9);
+  lookAt(g.player, 0, 0.3, -28);
+  const sampled = press();
+  expect(g.run.sample, `sample: ${sampled}`);
+  climbTo(g, -4.0, -30.0, 3);
+  lookAt(g.player, -4.6, 0.1, -31.5);
+  const fed = press();
+  expect(g.run.flags["wet-crown.shelter"] && g.run.resin === 4, `shelter: ${fed}, resin ${g.run.resin}`);
+  g.run.sample = { from: "wc-spring", name: "Spring" };
+  const both = g.run.use(ent(g, "wc-trough-bed"));
+  expect(!g.run.flags["wet-crown.trough"] && /both/i.test(both), `trough after shelter: ${both}`);
+});
+
+check("wet crown: grove path, records and winch combine into the monsoon outcome", () => {
+  const g = fresh({ pos: [3.5, 0.05, -31.6], yaw: 0 }, wetCrown);
+  run(g, 0.5);
+  g.run.resin = 6;
+  g.run.knows.prune = true;
+  lookAt(g.player, 3.5, 0.1, -33.15); g.fork.tap();
+  lookAt(g.player, 5.0, 0.8, -39.4);
+  const graft = g.fork.tap();
+  expect(g.run.flags["wet-crown.grove"], `grove: ${graft}`);
+  g.run.use(ent(g, "wc-records"));
+  run(g, 0.1);
+  climbTo(g, 5.2, -26.2, 3);
+  lookAt(g.player, 5.2, 2.6, -24.6);
+  const cut = g.fork.prune();
+  expect(g.run.flags["wet-crown.winch"], `winch: ${cut}`);
+  g.run.use(ent(g, "wc-eaves"));
+  const waited = g.run.events.find(e => e.type === "waited");
+  expect(waited && waited.lines.length === 3, `outcome: ${JSON.stringify(waited?.lines)}`);
+});
+
+check("wet crown: residents answer to the strand Mara came by", () => {
+  const g = fresh(wetCrown.entries.center, wetCrown);
+  run(g, 0.5);
+  climbTo(g, -4.25, -1.5, 3);
+  climbTo(g, -7, -1.5, 2);
+  climbTo(g, -7, -8, 4);
+  run(g, 0.2, () => { g.run.noteStrand(g.player.position); return {}; });
+  expect(g.run.strand["wet-crown"] === "root", `strand: ${g.run.strand["wet-crown"]}`);
+  const line = g.run.use(ent(g, "wc-ines"));
+  expect(/root way/i.test(line), line);
+});
+
+check("fallen petal: the ghost span takes only on the anchor Trace reveals", () => {
+  const g = fresh(fallenPetal.entries.center, fallenPetal);
+  run(g, 0.5);
+  g.run.resin = 6;
+  lookAt(g.player, -1.6, 0.6, -0.4);
+  const learned = interact(g.world, g.player, g.fork, g.run);
+  expect(g.run.knows.trace, `stump: ${learned}`);
+  climbTo(g, -4.25, -1.5, 3);
+  climbTo(g, -7, -1.5, 2);
+  climbTo(g, -7, -9.4, 5);
+  lookAt(g.player, -7, 0.1, -10.15); g.fork.tap();
+  expect(g.fork.seated?.entity === ent(g, "fp-ghost-span"), "didn't seat on the ghost span");
+  lookAt(g.player, -5.6, 0.8, -16.4);
+  const before = g.fork.tap();
+  expect(!ent(g, "fp-ghost-span").body.isFixed(), `took before Trace: ${before}`);
+  g.fork.lift();
+  const pulse = g.run.trace(g.player.eye);
+  expect(!ent(g, "fp-ghost-anchor").hidden, `trace: ${pulse}`);
+  run(g, 0.1);
+  lookAt(g.player, -7, 0.1, -10.15); g.fork.tap();
+  lookAt(g.player, -5.6, 0.8, -16.4);
+  const after = g.fork.tap();
+  expect(ent(g, "fp-ghost-span").body.isFixed(), `after Trace: ${after}`);
+  run(g, 0.2);
+  climbTo(g, -7, -24, 6);
+  expect(g.player.position.z < -22 && g.player.grounded, `didn't reach the yard: ${fmt(g.player.position)}`);
+});
+
+const L = id => LEVELS[id];
+const enterAt = (id, pos, yaw = 0) => fresh({ pos, yaw }, L(id));
+
+check("every district: Mara arrives standing, and the gate back to Calyx Center is in reach", () => {
+  for (const id of ["wet-crown", "fallen-petal", "strangler-ward", "dead-head", "firstbloom", "thornwood"]) {
+    const g = fresh(L(id).entries.center, L(id));
+    run(g, 1);
+    expect(g.player.grounded && Math.abs(g.player.position.y - 0.85) < 0.15, `${id}: arrived at ${fmt(g.player.position)}`);
+    const gate = ent(g, `${id}-gate`);
+    expect(gate && gate.piece.travel.to === "center", `${id}: no gate back`);
+  }
+  for (const id of Object.keys(LEVELS).filter(k => !["opening", "center"].includes(k))) {
+    expect(center.entries[`gate-${id}`], `center has no return point for ${id}`);
+  }
+});
+
+check("strangler ward: the mirror draws the guard off the causeway", () => {
+  const g = enterAt("strangler-ward", [0, 0.05, -8]);
+  run(g, 0.5);
+  climbTo(g, 0, -16, 3);
+  expect(g.player.position.z > -11.5, `walked through the guard to ${fmt(g.player.position)}`);
+  g.run.use(ent(g, "sw-mirror"));
+  run(g, 0.1);
+  climbTo(g, 0, -16, 3);
+  expect(g.player.position.z < -15, `still blocked at ${fmt(g.player.position)}`);
+});
+
+check("strangler ward: Divert drains the cistern walk", () => {
+  const g = enterAt("strangler-ward", [7, 0.05, -7]);
+  run(g, 0.5);
+  g.run.knows.divert = true; g.run.resin = 6;
+  climbTo(g, 7, -14, 3);
+  expect(g.player.position.z > -10, "walked through the flood");
+  g.run.sample = { from: "sw-cistern", name: "Cistern" };
+  const msg = g.run.use(ent(g, "sw-channel"));
+  run(g, 0.1);
+  climbTo(g, 7, -14, 3);
+  expect(g.player.position.z < -13, `${msg} / still blocked at ${fmt(g.player.position)}`);
+});
+
+check("strangler ward: cutting the load-bearing strangler brings the stall roof down", () => {
+  const g = enterAt("strangler-ward", [2.8, 0.05, -29.2], 0);
+  run(g, 0.5);
+  g.run.knows.prune = true;
+  lookAt(g.player, 2.8, 1.2, -31.4);
+  const msg = g.fork.prune();
+  run(g, 2);
+  const roof = ent(g, "sw-stall-roof").body.translation();
+  expect(g.run.flags["strangler-ward.stall"] && roof.y < 1.5, `${msg} / roof at ${fmt(roof)}`);
+});
+
+check("dead head: the fallen trunk rolls out unfused, holds fused", () => {
+  const g = enterAt("dead-head", [-7, 0.05, -12.5], 0);
+  run(g, 1);
+  let fell = false;
+  run(g, 4, () => { if (g.player.events.length) fell = true; return g.player.position.z > -21 && !fell ? { forward: 1, jump: true } : {}; });
+  expect(fell, `crossed an unfused trunk to ${fmt(g.player.position)}`);
+  const g2 = enterAt("dead-head", [-7, 0.05, -12.5], 0);
+  run(g2, 1);
+  g2.run.resin = 3;
+  const t = ent(g2, "dh-trunk").body.translation();
+  lookAt(g2.player, t.x, t.y + 0.3, -13.8); g2.fork.tap();
+  lookAt(g2.player, -7.5, 0, -13.2); const fused = g2.fork.tap();
+  expect(ent(g2, "dh-trunk").body.isFixed(), `fuse: ${fused}`);
+  run(g2, 0.2);
+  face(g2.player, -7, -21);
+  let fell2 = false;
+  run(g2, 4, () => { if (g2.player.events.length) fell2 = true; return g2.player.position.z > -21 && !fell2 ? { forward: 1, jump: true } : {}; });
+  expect(!fell2 && g2.player.position.z < -20.5, `fused trunk: ${fmt(g2.player.position)}`);
+});
+
+check("dead head: Drain is learned in the Last Garden; drained plants brown for good", () => {
+  const g = enterAt("dead-head", [-1, 0.05, -27.4], 0);
+  run(g, 0.5);
+  g.run.health = 40;
+  expect(g.run.store(ent(g, "dh-plant-1")) === null, "drained before learning");
+  g.run.use(ent(g, "dh-lesson"));
+  const msg = g.run.store(ent(g, "dh-plant-1"));
+  expect(g.run.health === 75, `drain: ${msg}, health ${g.run.health}`);
+  expect(/brown/i.test(g.run.store(ent(g, "dh-plant-1"))) && g.run.health === 75, "drained the same plant twice");
+});
+
+check("firstbloom: the civic span takes only at the stamped anchor", () => {
+  const g = enterAt("firstbloom", [0, 0.05, -7.2], 0);
+  run(g, 0.5);
+  g.run.resin = 3;
+  lookAt(g.player, 0, 0.1, -8.15); g.fork.tap();
+  lookAt(g.player, -1.0, 0.8, -14.4);
+  const plain = g.fork.tap();
+  expect(/stamped/i.test(plain) && !ent(g, "fb-span").body.isFixed(), `plain post: ${plain}`);
+  lookAt(g.player, 1.0, 0.8, -14.4);
+  const stamped = g.fork.tap();
+  expect(ent(g, "fb-span").body.isFixed(), `stamped: ${stamped}`);
+});
+
+check("thornwood: a registered cut needs a writ; the writ covers it; the root way is free", () => {
+  const g = enterAt("thornwood", [0, 0.05, -7.4], 0);
+  run(g, 0.5);
+  g.run.resin = 3;
+  expect(/shears/i.test(g.run.use(ent(g, "tw-desk"))), "clerk sold a writ without Prune");
+  g.run.knows.prune = true;
+  lookAt(g.player, 0, 1.1, -9);
+  expect(/writ/i.test(g.fork.prune()) && ent(g, "tw-briar-civic").body, "cut without a writ");
+  g.run.use(ent(g, "tw-desk"));
+  expect(g.run.writs === 1 && g.run.resin === 2, `writ: ${g.run.writs}, resin ${g.run.resin}`);
+  const cut = g.fork.prune();
+  expect(!ent(g, "tw-briar-civic").body && g.run.resin === 2 && g.run.writs === 0, `covered cut: ${cut}, resin ${g.run.resin}`);
+});
+
+let failed = 0;
+for (const [ok, name] of results) {
+  if (!ok) failed += 1;
+  console.log(`${ok ? "PASS" : "FAIL"}  ${name}`);
+}
+console.log(`\n${results.length - failed}/${results.length} passed`);
+process.exit(failed ? 1 : 0);
