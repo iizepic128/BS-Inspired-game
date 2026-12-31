@@ -49,7 +49,7 @@ channel, the gap being unjumpable, and loose crates. Playing it is still the rea
 - `src/levels/opening.js`: the crash deck, both routes and the Rain Mast, as plain data.
 - `src/levels/center.js`: Calyx Center and the Archive. `src/levels/index.js` lists every district.
 - `src/levels/shell.js`: the shared frame of a petal (arrival, civic strand, root strand, node).
-- `src/levels/wet-crown.js`, `src/levels/fallen-petal.js`: the petals built so far.
+- `src/levels/*.js`: one file per district (opening, center and the six petals).
 - `tests/run-tests.mjs`: headless checks.
 - `vendor/`: three.js r188 and Rapier 0.21 (compat build), with their licences.
 
@@ -87,9 +87,16 @@ Done (petals, so far):
   winch cable; waiting out the monsoon shows what came of it
 - Fallen Petal: learn Trace (T) at the listening stump; the civic walk is cut; the ghost root span
   takes only on the anchor Trace reveals; the Removal Yard's Turning Order and chalked ghost map
+- Strangler Ward: prune the strangler curtain, flash the signal mirror to draw the causeway guard off,
+  or Divert the cistern to drain the east walk; the load-bearing strangler drops a stall's roof
+- Dead Head: no civic strand; graft the root span across the withdrawn bridge; the fallen trunk rolls
+  out half a second after you trust it unless it's fused; learn Drain (F) in the Last Garden
+- Firstbloom: grafts take only at brass-stamped civic anchors; Prune opens the ornamental curtains
+- Thornwood: cuts on registered growth need a writ from the Writ Desk (1 resin; the clerk refuses without
+  Prune); the writ covers the cut; the root way is unregistered
 - residents turn to Mara and answer to the strand she came by and what she's done
-- every petal has a civic strand and a root strand that rejoin at its node
+- every petal has a civic strand and a root strand that rejoin at its node (Dead Head: root only)
 
-Next: Strangler Ward, Dead Head (Drain), Firstbloom, Thornwood, then the art pass.
+Next: the art pass (treetop dressing, materials, ferns, moss, lamps, the fork in hand), then polish.
 Decided (Ivy, Dec 31): crate-to-crate grafts stay allowed, unlike the Spark code (one side living),
 so the Archive's hard way (six crates fused into a staircase) works.

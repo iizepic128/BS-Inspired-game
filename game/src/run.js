@@ -33,6 +33,7 @@ export class Run {
     this.sample = null;          // a water sample the fork carries for Divert: { from: id, name }
     this.traceCooldown = 0;
     this.strand = {};            // district id -> "civic" | "root": the strand Mara last walked there
+    this.writs = 0;              // Thornwood pruning writs; kept when leaving the district
     this.flags = {};             // district story flags, e.g. flags["wet-crown.grove"] = true
     this.state = {
       sluiceSealed: false, mastReached: false,
@@ -142,6 +143,8 @@ export class Run {
       case "dry-bed": return this.sample && this.knows.divert ? `E · Lead the water into the ${entity.piece.name.toLowerCase()}` : "";
       case "story": return this.flags[entity.piece.story.flag] ? "" : `E · ${entity.piece.story.prompt}`;
       case "wait": return `E · ${entity.piece.wait.prompt}`;
+      case "writ": return "E · Buy a pruning writ (1 resin)";
+      case "mirror": return this.flags[entity.piece.mirror.flag] ? "" : "E · Angle the signal mirror";
       default: return "";
     }
   }
@@ -171,6 +174,8 @@ export class Run {
       case "dry-bed": return this.divertInto(entity);
       case "story": return this.storyBeat(entity);
       case "wait": return this.waitOut(entity);
+      case "writ": return this.buyWrit();
+      case "mirror": return this.signalMirror(entity);
       default: return "";
     }
   }
@@ -285,6 +290,23 @@ export class Run {
     for (const id of divert.remove ?? []) { this.world.removePiece(id); this.markGone(id); }
     this.events.push({ type: "diverted", fill: divert.fill ?? [], dry: divert.dry ?? [] });
     return divert.message;
+  }
+
+  buyWrit() {
+    if (!this.knows.prune) return "The clerk looks at your fork. “A writ to cut? You don't carry shears.”";
+    if (!this.spend("writ")) return "A writ costs 1 resin.";
+    this.writs += 1;
+    this.events.push({ type: "harvest" });
+    return `The clerk stamps a pruning writ. It covers one registered cut. Writs held: ${this.writs}.`;
+  }
+
+  // The signal mirror draws the causeway guard off.
+  signalMirror(entity) {
+    const { flag, moves } = entity.piece.mirror;
+    if (this.flags[flag]) return "";
+    this.flags[flag] = true;
+    for (const id of moves) { this.world.removePiece(id); this.markGone(id); this.events.push({ type: "moved-off", id }); }
+    return "You flash the mirror down the market. The guard turns, swears, and goes to look.";
   }
 
   storyBeat(entity) {

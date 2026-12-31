@@ -59,6 +59,7 @@ export class Player {
   }
 
   update(dt, input) {
+    this.clock = (this.clock ?? 0) + dt;
     this.yaw -= input.lookX ?? 0;
     this.pitch = Math.max(-MAX_PITCH, Math.min(MAX_PITCH, this.pitch - (input.lookY ?? 0)));
 
@@ -108,13 +109,25 @@ export class Player {
   // Mara's weight on whatever loose thing she stands on, pressed in where her feet touch it.
   // This is what makes an unfused heap slump and a precarious trunk roll out from under her.
   pressDown(dt) {
-    const n = this.controller.numComputedCollisions();
-    for (let i = 0; i < n; i += 1) {
-      const hit = this.controller.computedCollision(i);
-      const body = hit?.collider?.parent();
-      if (!body || !body.isDynamic() || !hit.normal2 || hit.normal2.y < 0.5) continue;
-      const point = hit.witness2 ?? body.translation();
+    const { RAPIER, physics } = this.world;
+    const p = this.body.translation();
+    const hit = physics.castRay(new RAPIER.Ray(p, { x: 0, y: -1, z: 0 }), HALF_HEIGHT + RADIUS + 0.15, true,
+      undefined, undefined, this.collider);
+    const body = hit?.collider?.parent();
+    if (body && body.isDynamic()) {
+      const point = { x: p.x, y: p.y - hit.timeOfImpact, z: p.z };
       body.applyImpulseAtPoint({ x: 0, y: -MASS * 9.81 * dt, z: 0 }, point, true);
+      // A precarious trunk takes her weight for about half a second, then rolls out from under her.
+      const entity = this.world.entityForCollider(hit.collider);
+      if (entity?.piece.precarious && !entity.rolled) entity.trustedAt ??= this.clock;
+    }
+    for (const entity of this.world.entities.values()) {
+      if (entity.trustedAt === undefined || entity.rolled || !entity.body?.isDynamic()) continue;
+      if (this.clock - entity.trustedAt > 0.45) {
+        entity.rolled = true;
+        entity.body.applyImpulse({ x: 900, y: 0, z: 0 }, true);
+        entity.body.applyTorqueImpulse({ x: 0, y: 0, z: -500 }, true);
+      }
     }
   }
 

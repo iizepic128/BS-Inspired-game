@@ -225,7 +225,7 @@ export class View {
       const mesh = this.meshes.get(id);
       if (!mesh) continue;
       if (entity.removed) { mesh.visible = false; continue; }
-      if ((entity.piece.body ?? "static") !== "dynamic" || !entity.body) continue;
+      if (!entity.body || ((entity.piece.body ?? "static") !== "dynamic" && !entity.dropped)) continue;
       const t = entity.body.translation(), q = entity.body.rotation();
       quat.set(q.x, q.y, q.z, q.w);
       pos.set(entity.local.t.x, entity.local.t.y, entity.local.t.z).applyQuaternion(quat);

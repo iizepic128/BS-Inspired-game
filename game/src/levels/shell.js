@@ -12,11 +12,13 @@ export const C = {
   PAINT: 0xb3412e, CLOTH: 0x6b4f3a
 };
 
-export function shell({ id, name, civicGap = null, rootGap = null }) {
+export function shell({ id, name, civicGap = null, rootGap = null, civic: hasCivic = true }) {
   const civic = [];
   // The civic walkway, optionally with a cut in it (z1..z2 missing).
   const civicSpan = (z1, z2) => ({ shape: "box", pos: [0, -0.25, (z1 + z2) / 2], size: [3, 0.5, z1 - z2], color: C.STONE, tags: ["deck"] });
-  if (civicGap) {
+  if (!hasCivic) {
+    // No civic strand at all (Dead Head refused the Turning and was cut off).
+  } else if (civicGap) {
     civic.push({ id: `${id}-civic-a`, name: "Civic walk", ...civicSpan(-3, civicGap[0]) });
     civic.push({ id: `${id}-civic-b`, name: "Civic walk", ...civicSpan(civicGap[1], -21) });
   } else {
@@ -40,11 +42,11 @@ export function shell({ id, name, civicGap = null, rootGap = null }) {
       { id: `${id}-gate`, name: "Gate to Calyx Center", shape: "box", pos: [0, 1.4, 3.2], size: [2.4, 2.8, 0.4], color: C.BRASS,
         tags: ["nograft", "gate"], use: "gate", travel: { to: "center", entry: `gate-${id}` } },
       ...civic,
-      { id: `${id}-civic-rail-e`, name: "Brass rail", shape: "box", pos: [1.45, 0.5, -12], size: [0.1, 1, 18], color: C.BRASS },
+      ...(hasCivic ? [{ id: `${id}-civic-rail-e`, name: "Brass rail", shape: "box", pos: [1.45, 0.5, -12], size: [0.1, 1, 18], color: C.BRASS }] : []),
       ...root,
       { id: `${id}-plaza`, name: `${name} node`, shape: "box", pos: [0, -0.25, -28], size: [12, 0.5, 10], color: C.DECK, tags: ["deck"] },
       // Which strand Mara walks (invisible zones; residents at the node speak to it).
-      { id: `${id}-zone-civic`, shape: "box", pos: [0, 1, -12], size: [3, 2.4, 18], body: "none", zone: "civic" },
+      ...(hasCivic ? [{ id: `${id}-zone-civic`, shape: "box", pos: [0, 1, -12], size: [3, 2.4, 18], body: "none", zone: "civic" }] : []),
       { id: `${id}-zone-root`, shape: "box", pos: [-7, 1, -12], size: [3, 2.4, 22], body: "none", zone: "root" },
       // Forest.
       { id: `${id}-trunk-1`, name: "Giant trunk", shape: "cylinder", pos: [-13, -10, -10], size: [2.4, 70], color: C.BARK },

@@ -7,6 +7,7 @@ import { opening } from "../src/levels/opening.js";
 import { center } from "../src/levels/center.js";
 import { wetCrown } from "../src/levels/wet-crown.js";
 import { fallenPetal } from "../src/levels/fallen-petal.js";
+import { LEVELS } from "../src/levels/index.js";
 import { GraftingFork } from "../src/fork.js";
 import { Run } from "../src/run.js";
 import { interact } from "../src/interact.js";
@@ -629,6 +630,115 @@ check("fallen petal: the ghost span takes only on the anchor Trace reveals", () 
   run(g, 0.2);
   climbTo(g, -7, -24, 6);
   expect(g.player.position.z < -22 && g.player.grounded, `didn't reach the yard: ${fmt(g.player.position)}`);
+});
+
+const L = id => LEVELS[id];
+const enterAt = (id, pos, yaw = 0) => fresh({ pos, yaw }, L(id));
+
+check("every district: Mara arrives standing, and the gate back to Calyx Center is in reach", () => {
+  for (const id of ["wet-crown", "fallen-petal", "strangler-ward", "dead-head", "firstbloom", "thornwood"]) {
+    const g = fresh(L(id).entries.center, L(id));
+    run(g, 1);
+    expect(g.player.grounded && Math.abs(g.player.position.y - 0.85) < 0.15, `${id}: arrived at ${fmt(g.player.position)}`);
+    const gate = ent(g, `${id}-gate`);
+    expect(gate && gate.piece.travel.to === "center", `${id}: no gate back`);
+  }
+  for (const id of Object.keys(LEVELS).filter(k => !["opening", "center"].includes(k))) {
+    expect(center.entries[`gate-${id}`], `center has no return point for ${id}`);
+  }
+});
+
+check("strangler ward: the mirror draws the guard off the causeway", () => {
+  const g = enterAt("strangler-ward", [0, 0.05, -8]);
+  run(g, 0.5);
+  climbTo(g, 0, -16, 3);
+  expect(g.player.position.z > -11.5, `walked through the guard to ${fmt(g.player.position)}`);
+  g.run.use(ent(g, "sw-mirror"));
+  run(g, 0.1);
+  climbTo(g, 0, -16, 3);
+  expect(g.player.position.z < -15, `still blocked at ${fmt(g.player.position)}`);
+});
+
+check("strangler ward: Divert drains the cistern walk", () => {
+  const g = enterAt("strangler-ward", [7, 0.05, -7]);
+  run(g, 0.5);
+  g.run.knows.divert = true; g.run.resin = 6;
+  climbTo(g, 7, -14, 3);
+  expect(g.player.position.z > -10, "walked through the flood");
+  g.run.sample = { from: "sw-cistern", name: "Cistern" };
+  const msg = g.run.use(ent(g, "sw-channel"));
+  run(g, 0.1);
+  climbTo(g, 7, -14, 3);
+  expect(g.player.position.z < -13, `${msg} / still blocked at ${fmt(g.player.position)}`);
+});
+
+check("strangler ward: cutting the load-bearing strangler brings the stall roof down", () => {
+  const g = enterAt("strangler-ward", [2.8, 0.05, -29.2], 0);
+  run(g, 0.5);
+  g.run.knows.prune = true;
+  lookAt(g.player, 2.8, 1.2, -31.4);
+  const msg = g.fork.prune();
+  run(g, 2);
+  const roof = ent(g, "sw-stall-roof").body.translation();
+  expect(g.run.flags["strangler-ward.stall"] && roof.y < 1.5, `${msg} / roof at ${fmt(roof)}`);
+});
+
+check("dead head: the fallen trunk rolls out unfused, holds fused", () => {
+  const g = enterAt("dead-head", [-7, 0.05, -12.5], 0);
+  run(g, 1);
+  let fell = false;
+  run(g, 4, () => { if (g.player.events.length) fell = true; return g.player.position.z > -21 && !fell ? { forward: 1, jump: true } : {}; });
+  expect(fell, `crossed an unfused trunk to ${fmt(g.player.position)}`);
+  const g2 = enterAt("dead-head", [-7, 0.05, -12.5], 0);
+  run(g2, 1);
+  g2.run.resin = 3;
+  const t = ent(g2, "dh-trunk").body.translation();
+  lookAt(g2.player, t.x, t.y + 0.3, -13.8); g2.fork.tap();
+  lookAt(g2.player, -7.5, 0, -13.2); const fused = g2.fork.tap();
+  expect(ent(g2, "dh-trunk").body.isFixed(), `fuse: ${fused}`);
+  run(g2, 0.2);
+  face(g2.player, -7, -21);
+  let fell2 = false;
+  run(g2, 4, () => { if (g2.player.events.length) fell2 = true; return g2.player.position.z > -21 && !fell2 ? { forward: 1, jump: true } : {}; });
+  expect(!fell2 && g2.player.position.z < -20.5, `fused trunk: ${fmt(g2.player.position)}`);
+});
+
+check("dead head: Drain is learned in the Last Garden; drained plants brown for good", () => {
+  const g = enterAt("dead-head", [-1, 0.05, -27.4], 0);
+  run(g, 0.5);
+  g.run.health = 40;
+  expect(g.run.store(ent(g, "dh-plant-1")) === null, "drained before learning");
+  g.run.use(ent(g, "dh-lesson"));
+  const msg = g.run.store(ent(g, "dh-plant-1"));
+  expect(g.run.health === 75, `drain: ${msg}, health ${g.run.health}`);
+  expect(/brown/i.test(g.run.store(ent(g, "dh-plant-1"))) && g.run.health === 75, "drained the same plant twice");
+});
+
+check("firstbloom: the civic span takes only at the stamped anchor", () => {
+  const g = enterAt("firstbloom", [0, 0.05, -7.2], 0);
+  run(g, 0.5);
+  g.run.resin = 3;
+  lookAt(g.player, 0, 0.1, -8.15); g.fork.tap();
+  lookAt(g.player, -1.0, 0.8, -14.4);
+  const plain = g.fork.tap();
+  expect(/stamped/i.test(plain) && !ent(g, "fb-span").body.isFixed(), `plain post: ${plain}`);
+  lookAt(g.player, 1.0, 0.8, -14.4);
+  const stamped = g.fork.tap();
+  expect(ent(g, "fb-span").body.isFixed(), `stamped: ${stamped}`);
+});
+
+check("thornwood: a registered cut needs a writ; the writ covers it; the root way is free", () => {
+  const g = enterAt("thornwood", [0, 0.05, -7.4], 0);
+  run(g, 0.5);
+  g.run.resin = 3;
+  expect(/shears/i.test(g.run.use(ent(g, "tw-desk"))), "clerk sold a writ without Prune");
+  g.run.knows.prune = true;
+  lookAt(g.player, 0, 1.1, -9);
+  expect(/writ/i.test(g.fork.prune()) && ent(g, "tw-briar-civic").body, "cut without a writ");
+  g.run.use(ent(g, "tw-desk"));
+  expect(g.run.writs === 1 && g.run.resin === 2, `writ: ${g.run.writs}, resin ${g.run.resin}`);
+  const cut = g.fork.prune();
+  expect(!ent(g, "tw-briar-civic").body && g.run.resin === 2 && g.run.writs === 0, `covered cut: ${cut}, resin ${g.run.resin}`);
 });
 
 let failed = 0;

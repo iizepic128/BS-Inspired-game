@@ -80,17 +80,34 @@ export class GraftingFork {
     return loose && (entity.body.isFixed() || this.world.assemblyOf(entity).length > 1);
   }
 
-  // Q: cut at the aim point. Needs Prune and 1 resin.
+  // District rules on grafting. Firstbloom fuses only at brass-stamped civic anchors.
+  ruleRefuses(first, target) {
+    const rules = this.world.level.rules ?? {};
+    if (rules.permit === "stamped" && !tagsOf(target).includes("stamped") && !tagsOf(first).includes("stamped")) {
+      return "Unpermitted graft. Firstbloom fuses only at stamped civic anchors.";
+    }
+    return null;
+  }
+
+  // Thornwood: a cut on anything registered with the Briar Court needs a writ. A writ covers the cut.
+  needsWrit(entity) {
+    return this.world.level.rules?.writs && tagsOf(entity).includes("registered");
+  }
+
+  // Q: cut at the aim point. Needs Prune and 1 resin (or, in Thornwood, a writ for registered growth).
   prune() {
     if (!this.run?.knows.prune) return null;
     const target = this.aim();
     if (!target) return "The shears close on nothing.";
     if (!this.prunable(target.entity)) return `Nothing on the ${labelOf(target.entity).toLowerCase()} to cut.`;
-    if (!this.run.canAfford("prune")) return "The fork is dry. A cut needs resin.";
+    const writ = this.needsWrit(target.entity);
+    if (writ && !this.run.writs) return "The Briar Court requires a writ for that cut. The Writ Desk sells them.";
+    if (!writ && !this.run.canAfford("prune")) return "The fork is dry. A cut needs resin.";
     if (this.seated && this.world.assemblyOf(target.entity).includes(this.seated.entity)) this.seated = null;
     const result = this.world.sever(target.entity, target.point);
     if (!result.ok) return `Nothing on the ${labelOf(target.entity).toLowerCase()} to cut.`;
-    this.run.spend("prune");
+    if (writ) this.run.writs -= 1;
+    else this.run.spend("prune");
     if (target.entity.piece.storyFlag) this.run.flags[target.entity.piece.storyFlag] = true;
     this.events.push({ type: "pruned", entity: target.entity, points: result.cuts, kind: result.kind });
     if (result.kind === "span") return "The shears bite through. Both halves recoil and swing back to their posts. The scar stays.";
@@ -121,6 +138,8 @@ export class GraftingFork {
     if (entity.body === first.body) return this.lift();
     if (!this.run.canAfford("graft")) return "The fork is dry. It needs resin to fuse.";
 
+    const refusedByRule = this.ruleRefuses(first, entity);
+    if (refusedByRule) return refusedByRule;
     if (first.piece.swing) return this.graftSpan(first, entity);
     if (first.piece.settle) return this.graftSettle(first, entity);
 

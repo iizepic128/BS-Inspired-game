@@ -179,6 +179,12 @@ export class GameWorld {
     const tags = entity.piece.tags ?? [];
     if (entity.piece.swing && entity.body.isFixed() && entity.graftedTo) return this.splitSpan(entity, point);
     if (tags.includes("prunable")) {
+      // Load-bearing growth: whatever it held up comes down.
+      for (const id of entity.piece.holds ?? []) {
+        const held = this.entities.get(id);
+        if (held?.body?.isFixed()) held.body.setBodyType(this.RAPIER.RigidBodyType.Dynamic, true);
+        if (held) held.dropped = true;
+      }
       this.removePiece(entity.piece.id);
       this.events.push({ type: "withered", entity });
       return { ok: true, cuts: [point], kind: "growth" };
