@@ -40,7 +40,9 @@ channel, the gap being unjumpable, and loose crates. Playing it is still the rea
 - `src/world.js`: builds physics from a level's pieces. No three.js, so tests can use it.
 - `src/player.js`: first-person movement on a kinematic capsule; tracks last firm footing.
 - `src/view.js`: draws the level and moves the loose pieces.
-- `src/fork.js`: the grafting fork: aim, seat a tine, fuse.
+- `src/fork.js`: the grafting fork: aim, seat a tine, fuse; hanging spans and settling pieces.
+- `src/run.js`: what Mara knows and carries (resin), and things used with E (bloom, sluice, mast).
+- `src/interact.js`: one E key: use the thing under the reticle, or graft.
 - `src/math.js`: small vector and quaternion helpers.
 - `src/input.js`, `src/hud.js`: keyboard and mouse; objective, prompt, fork status and messages.
 - `src/levels/opening.js`: the crash deck, both routes and the Rain Mast, as plain data.
@@ -49,9 +51,13 @@ channel, the gap being unjumpable, and loose crates. Playing it is still the rea
 
 ## Status
 
-Done: movement, falling and respawn, greybox crash deck, both routes' terrain, Rain Mast placeholder,
-Graft (permanent fusing: loose + loose becomes one body, loose + fixed is fixed for good), the hanging
-vine span that grafts to the east anchor (upper route).
+Done (the opening, crash deck to Rain Mast):
+- movement, falling and respawn on last firm footing
+- Graft: permanent fusing (loose + loose becomes one body, loose + fixed is fixed for good)
+- upper route: the hanging vine span grafts to the east anchor
+- rootworks route: harvest the Resin Bloom (learn Resin, tank 3/6), seal the sluice (1 resin), the flood drains
+- Rain Mast climb: fuse the loose step, lock the broken lift on its rail, swing the bridge plank to the mast anchor
+- Rain Mast console ends the opening objective
 
-Next: the Resin Bloom and sluice, the Rain Mast climb, then the rest of the Spark build.
-See the port plan for the order.
+Next: Prune and the graftwright's tool roll, health and pods, then Calyx Center and the petals.
+Open question: whether grafts cost resin before Resin is learned.

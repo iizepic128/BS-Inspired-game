@@ -9,7 +9,7 @@ const HALF_HEIGHT = 0.5;               // capsule cylinder half height; total he
 const EYE_OFFSET = 0.62;               // eye height above the capsule centre
 const WALK_SPEED = 4.2;
 const SPRINT_SPEED = 6.8;
-const JUMP_SPEED = 6.0;
+const JUMP_SPEED = 6.5;              // about a metre of jump height: clears an 0.8 m step, not a 1.6 m ledge
 const PLAYER_GRAVITY = -20;            // snappier than world gravity, as most first-person games are
 const MAX_PITCH = Math.PI / 2 - 0.05;
 const FOOTING_INTERVAL = 0.25;         // seconds between "last firm footing" checks
@@ -26,8 +26,8 @@ export class Player {
 
     this.controller = physics.createCharacterController(0.02);
     this.controller.setUp({ x: 0, y: 1, z: 0 });
-    this.controller.setMaxSlopeClimbAngle((48 * Math.PI) / 180);
-    this.controller.setMinSlopeSlideAngle((55 * Math.PI) / 180);
+    this.controller.setMaxSlopeClimbAngle((40 * Math.PI) / 180);
+    this.controller.setMinSlopeSlideAngle((45 * Math.PI) / 180);
     this.controller.enableAutostep(0.4, 0.2, false);
     this.controller.enableSnapToGround(0.35);
     this.controller.setApplyImpulsesToDynamicBodies(true);

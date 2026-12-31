@@ -8,6 +8,7 @@ export class Hud {
     this.toastTimer = 0;
     this.promptEl = document.getElementById("prompt");
     this.forkEl = document.getElementById("fork-status");
+    this.resinEl = document.getElementById("resin-status");
   }
 
   setPrompt(text) {
@@ -15,8 +16,10 @@ export class Hud {
     this.promptEl.classList.toggle("visible", !!text);
   }
 
-  setForkStatus(text) {
+  setForkStatus(text, resin = "") {
     if (this.forkEl.textContent !== text) this.forkEl.textContent = text;
+    if (this.resinEl.textContent !== resin) this.resinEl.textContent = resin;
+    this.resinEl.hidden = !resin;
   }
 
   setObjective(title, detail = "") {

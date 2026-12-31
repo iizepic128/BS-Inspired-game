@@ -53,3 +53,36 @@ export function relative(bodyPose, world) {
   const inv = qconj(bodyPose.q);
   return { t: qrotate(inv, sub(world.t, bodyPose.t)), q: qmul(inv, world.q) };
 }
+
+export const cross = (a, b) => ({ x: a.y * b.z - a.z * b.y, y: a.z * b.x - a.x * b.z, z: a.x * b.y - a.y * b.x });
+export const normalize = a => scale(a, 1 / (length(a) || 1));
+
+// Quaternion for the rotation whose columns are the basis vectors bx, by, bz.
+export function qbasis(bx, by, bz) {
+  const m00 = bx.x, m01 = by.x, m02 = bz.x;
+  const m10 = bx.y, m11 = by.y, m12 = bz.y;
+  const m20 = bx.z, m21 = by.z, m22 = bz.z;
+  const trace = m00 + m11 + m22;
+  if (trace > 0) {
+    const s = 0.5 / Math.sqrt(trace + 1);
+    return { w: 0.25 / s, x: (m21 - m12) * s, y: (m02 - m20) * s, z: (m10 - m01) * s };
+  }
+  if (m00 > m11 && m00 > m22) {
+    const s = 2 * Math.sqrt(1 + m00 - m11 - m22);
+    return { w: (m21 - m12) / s, x: 0.25 * s, y: (m01 + m10) / s, z: (m02 + m20) / s };
+  }
+  if (m11 > m22) {
+    const s = 2 * Math.sqrt(1 + m11 - m00 - m22);
+    return { w: (m02 - m20) / s, x: (m01 + m10) / s, y: 0.25 * s, z: (m12 + m21) / s };
+  }
+  const s = 2 * Math.sqrt(1 + m22 - m00 - m11);
+  return { w: (m10 - m01) / s, x: (m02 + m20) / s, y: (m12 + m21) / s, z: 0.25 * s };
+}
+
+// A rotation that points one of a piece's own axes ("x" or "z") along `dir`, keeping its top face up.
+export function qalong(dir, axis = "x") {
+  const f = normalize(dir);
+  const r = normalize(cross(f, { x: 0, y: 1, z: 0 }));
+  const u = cross(r, f);
+  return axis === "z" ? qbasis(cross(u, f), u, f) : qbasis(f, u, cross(f, u));
+}

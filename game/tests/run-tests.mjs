@@ -5,6 +5,8 @@ import { GameWorld } from "../src/world.js";
 import { Player } from "../src/player.js";
 import { opening } from "../src/levels/opening.js";
 import { GraftingFork } from "../src/fork.js";
+import { Run } from "../src/run.js";
+import { interact } from "../src/interact.js";
 
 const STEP = 1 / 60;
 await RAPIER.init();
@@ -13,7 +15,8 @@ function fresh(spawn = opening.spawn) {
   const world = new GameWorld(RAPIER, opening);
   const player = new Player(world, spawn);
   const fork = new GraftingFork(world, player);
-  return { world, player, fork };
+  const runState = new Run(world);
+  return { world, player, fork, run: runState };
 }
 
 // Turns the player to look straight at a world point.
@@ -252,6 +255,110 @@ check("upper route: graft the vine to the east anchor, then walk across", () => 
   });
   const p = g.player.position;
   expect(!fell && p.x > 15 && p.y > 1.2 && g.player.grounded, `ended at ${fmt(p)}, fell: ${fell}`);
+});
+
+check("rootworks: harvest the bloom, seal the sluice, cross the drained channel", () => {
+  const g = fresh({ pos: [8.5, -4.95, 16.6], yaw: 0 });
+  run(g, 0.5);
+  const press = () => interact(g.world, g.player, g.fork, g.run);
+  lookAt(g.player, 10.4, -4.3, 15.6);
+  const early = press();
+  expect(/split/i.test(early) && !g.run.state.sluiceSealed, `sealed without resin: ${early}`);
+  // Walk to the bloom and harvest it.
+  face(g.player, 3.8, 19.8);
+  run(g, 3, () => (Math.hypot(g.player.position.x - 3.8, g.player.position.z - 19.8) > 0.4 ? { forward: 1 } : {}));
+  lookAt(g.player, 3.2, -4.5, 20.5);
+  const harvest = press();
+  expect(g.run.knows.resin && g.run.resin === 3, `harvest: ${harvest}, resin ${g.run.resin}`);
+  expect(!g.world.entities.get("resin-bloom").body, "bloom still there");
+  run(g, 0.1);
+  lookAt(g.player, 3.2, -4.5, 20.5);
+  expect(!/Harvest/.test(press()), "harvested the same bloom twice");
+  // Back to the sluice.
+  face(g.player, 9.6, 16.4);
+  run(g, 4, () => (Math.hypot(g.player.position.x - 9.6, g.player.position.z - 16.4) > 0.4 ? { forward: 1 } : {}));
+  lookAt(g.player, 10.4, -4.3, 15.6);
+  const seal = press();
+  expect(g.run.state.sluiceSealed && g.run.resin === 2, `seal: ${seal}, resin ${g.run.resin}`);
+  run(g, 0.1);
+  face(g.player, 18, 18.5);
+  run(g, 4, () => (g.player.position.x < 17.5 ? { forward: 1 } : {}));
+  const p = g.player.position;
+  expect(p.x > 16 && g.player.grounded, `ended at ${fmt(p)}`);
+});
+
+// Walks toward (x, z), jumping whenever a step is in the way, until close or out of time.
+function climbTo(g, x, z, seconds = 4) {
+  run(g, seconds, () => {
+    const p = g.player.position;
+    if (Math.hypot(p.x - x, p.z - z) < 0.35) return {};
+    face(g.player, x, z);
+    return { forward: 1, jump: true };
+  });
+}
+
+check("mast climb: the hanging lift and bridge plank hang still until grafted", () => {
+  const g = fresh({ pos: [18, 0.55, -3], yaw: 0 });
+  run(g, 3);
+  const lift = ent(g, "lift-segment").body.translation();
+  const plank = ent(g, "bridge-plank").body.translation();
+  expect(Math.abs(lift.y - 2.3) < 0.15 && Math.abs(lift.z + 7.92) < 0.15, `lift drifted to ${fmt(lift)}`);
+  expect(Math.abs(plank.y - 2.55) < 0.15 && Math.abs(plank.z + 11.1) < 0.15, `plank drifted to ${fmt(plank)}`);
+});
+
+check("mast climb: the first ledge is too high without the step", () => {
+  const g = fresh({ pos: [19.5, 0.55, -5.5], yaw: 0 });
+  run(g, 0.5);
+  climbTo(g, 22.5, -5.5, 3);
+  run(g, 1);
+  expect(g.player.position.y < 1.6, `got up to ${fmt(g.player.position)}`);
+});
+
+check("mast climb: step, lift and bridge take her to the Rain Mast", () => {
+  const g = fresh({ pos: [18.5, 0.55, -5.5], yaw: 0 });
+  run(g, 0.5);
+  const press = () => interact(g.world, g.player, g.fork, g.run);
+  // Beat 1: the step pushed against the ledge, fused to the terrace.
+  const step = ent(g, "mast-step");
+  g.world.place(step, { t: { x: 20.55, y: 0.9, z: -5.5 }, q: { x: 0, y: 0, z: 0, w: 1 } });
+  run(g, 0.5);
+  lookAt(g.player, 20.55, 1.0, -5.5);
+  const s1 = press();
+  lookAt(g.player, 20.0, 0.5, -5.0);
+  const s2 = press();
+  expect(step.body.isFixed(), `step not fixed: ${s1} / ${s2}`);
+  climbTo(g, 22.6, -5.6, 4);
+  expect(g.player.position.y > 2.8, `stuck below the first ledge at ${fmt(g.player.position)}`);
+  // Beat 2: the lift locks level on its rail.
+  climbTo(g, 22.5, -6.2, 2);
+  lookAt(g.player, 22.5, 2.5, -7.92);
+  const l1 = press();
+  expect(g.fork.seated?.entity === ent(g, "lift-segment"), `lift seat: ${l1}`);
+  lookAt(g.player, 21.3, 2.1, -5.5);
+  const wrong = press();
+  expect(/rails/.test(wrong), `lift on the ledge: ${wrong}`);
+  lookAt(g.player, 21.5, 3.4, -7.95);
+  const l2 = press();
+  expect(ent(g, "lift-segment").body.isFixed(), `lift: ${l2}`);
+  run(g, 0.2);
+  climbTo(g, 22.5, -9.6, 4);
+  expect(g.player.position.y > 4.4, `stuck below the gantry at ${fmt(g.player.position)}`);
+  // Beat 3: the bridge plank swings out to the mast anchor.
+  climbTo(g, 22.5, -10.5, 2);
+  lookAt(g.player, 22.5, 3.75, -11.1);
+  const b1 = press();
+  expect(g.fork.seated?.entity === ent(g, "bridge-plank"), `plank seat: ${b1}`);
+  lookAt(g.player, 21.0, 5.3, -13.4);
+  const b2 = press();
+  expect(ent(g, "bridge-plank").body.isFixed(), `plank: ${b2}`);
+  run(g, 0.2);
+  climbTo(g, 22.2, -14.6, 4);
+  const p = g.player.position;
+  expect(p.z < -13.5 && p.y > 5.2 && g.player.grounded, `didn't reach the mast platform: ${fmt(p)}`);
+  // The console wakes the mast.
+  lookAt(g.player, 21.4, 5.1, -15.4);
+  const m = press();
+  expect(g.run.state.mastReached, `console: ${m}`);
 });
 
 let failed = 0;

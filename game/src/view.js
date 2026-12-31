@@ -107,6 +107,12 @@ export class View {
     }
   }
 
+  handleRunEvents(events) {
+    for (const event of events) {
+      if (event.type === "drain") this.draining = { mesh: this.meshes.get(event.water), t: 0 };
+    }
+  }
+
   removePiece(id) {
     const mesh = this.meshes.get(id);
     if (mesh) this.scene.remove(mesh);
@@ -141,6 +147,15 @@ export class View {
       const t = knot.entity.body.translation(), q = knot.entity.body.rotation();
       quat.set(q.x, q.y, q.z, q.w);
       knot.mesh.position.copy(knot.local).applyQuaternion(quat).add(new THREE.Vector3(t.x, t.y, t.z));
+    }
+    if (this.draining?.mesh) {
+      // The flood sinks over three seconds, then is gone.
+      const d = this.draining;
+      d.t = Math.min(1, d.t + 1 / 180);
+      d.base ??= { y: d.mesh.position.y, h: d.mesh.scale.y };
+      d.mesh.scale.y = Math.max(0.02, 1 - d.t);
+      d.mesh.position.y = d.base.y - (1 - d.mesh.scale.y) * (d.mesh.geometry.parameters.height / 2);
+      if (d.t >= 1) { d.mesh.visible = false; this.draining = null; }
     }
     if (fork?.seated) {
       const p = fork.worldPoint(fork.seated);

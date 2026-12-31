@@ -6,6 +6,8 @@ import { View } from "./view.js";
 import { Input } from "./input.js";
 import { Hud } from "./hud.js";
 import { GraftingFork } from "./fork.js";
+import { Run } from "./run.js";
+import { interact, interactPrompt } from "./interact.js";
 import { opening } from "./levels/opening.js";
 
 const STEP = 1 / 60;
@@ -17,6 +19,7 @@ async function start() {
   const world = new GameWorld(RAPIER, opening);
   const player = new Player(world, opening.spawn);
   const fork = new GraftingFork(world, player);
+  const run = new Run(world);
   const view = new View(canvas, world);
   const input = new Input(canvas);
   const hud = new Hud();
@@ -51,7 +54,7 @@ async function start() {
         const sample = input.sample(STEP);
         player.update(STEP, sample);
         if (sample.lift) { const msg = fork.lift(); if (msg) hud.toast(msg); }
-        if (sample.use) hud.toast(fork.tap());
+        if (sample.use) hud.toast(interact(world, player, fork, run));
         world.step(STEP);
         acc -= STEP;
         steps += 1;
@@ -61,8 +64,11 @@ async function start() {
         if (event.type === "fell") hud.toast("You come to on firmer footing.");
       }
       view.handleForkEvents(fork.events.splice(0));
-      hud.setPrompt(fork.prompt());
-      hud.setForkStatus(fork.status);
+      const runEvents = run.events.splice(0);
+      if (runEvents.some(e => e.type === "objective-done")) hud.setObjective(opening.objectiveDone, opening.objectiveDoneDetail);
+      view.handleRunEvents(runEvents);
+      hud.setPrompt(interactPrompt(world, player, fork, run));
+      hud.setForkStatus(fork.status, run.resinText);
       hud.update(dt);
     }
     view.render(player, fork);
@@ -78,7 +84,7 @@ async function start() {
     player.yaw = saved.yaw;
     player.pitch = saved.pitch;
   });
-  window.calyx = { world, player, view, fork }; // handy for poking at things from the browser console
+  window.calyx = { world, player, view, fork, run }; // handy for poking at things from the browser console
 }
 
 start().catch(error => {
