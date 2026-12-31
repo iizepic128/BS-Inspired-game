@@ -151,6 +151,7 @@ export class View {
     const tags = piece.tags ?? [];
     if (tags.includes("invisible") || tags.includes("invisible-mesh") || piece.zone) return;
     if (tags.includes("resident")) return this.addResident(id, piece);
+    if (piece.shape === "label") return this.addLabel(id, piece);
     const mesh = this.meshFor(piece);
     mesh.position.set(...piece.pos);
     if (piece.rot) mesh.rotation.set(...piece.rot);
@@ -184,6 +185,34 @@ export class View {
       this.scene.add(light);
       if (tags.includes("beacon")) this.beacons.push({ light, base: light.intensity });
     }
+  }
+
+  // Spark's world-space text (banners, signs): drawn into a canvas and laid on a plane, lines split on "\n".
+  addLabel(id, piece) {
+    const [w, h] = piece.size;
+    const canvas = document.createElement("canvas");
+    canvas.width = 1024; canvas.height = Math.max(64, Math.round(1024 * h / w));
+    const ctx = canvas.getContext("2d");
+    const lines = String(piece.text).split("\n");
+    const color = piece.color ?? "#ffe08a";
+    let size = Math.floor(canvas.height / (lines.length * 1.6));
+    const font = px => `${piece.bold === false ? "" : "bold "}${px}px ${piece.font ?? "'Trebuchet MS', 'Helvetica Neue', Arial, sans-serif"}`;
+    ctx.font = font(size);
+    while (size > 10 && Math.max(...lines.map(l => ctx.measureText(l).width)) > canvas.width * 0.8) { size -= 2; ctx.font = font(size); }
+    ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.shadowColor = "rgba(0,0,0,0.55)"; ctx.shadowBlur = size * 0.12; ctx.shadowOffsetY = size * 0.04;
+    ctx.fillStyle = color;
+    lines.forEach((l, i) => ctx.fillText(l, canvas.width / 2, canvas.height / 2 + (i - (lines.length - 1) / 2) * size * 1.15));
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    texture.anisotropy = 8;
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h),
+      new THREE.MeshBasicMaterial({ map: texture, transparent: true, depthWrite: false, toneMapped: false }));
+    mesh.position.set(...piece.pos);
+    if (piece.rot) mesh.rotation.set(...piece.rot);
+    mesh.renderOrder = 2;
+    this.scene.add(mesh);
+    this.meshes.set(id, mesh);
   }
 
   // One mesh for a piece or a part: its shape, its texture kind and its tint (Spark's material colour).
