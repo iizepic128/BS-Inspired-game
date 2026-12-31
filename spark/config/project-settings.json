@@ -1,0 +1,9 @@
+{
+  "_note": "Copied by hand from Spark's Project settings screen on Dec 31, 2026. Spark has no settings file to export, so this is a record, not something Spark reads.",
+  "projectName": "Impossible City Vibe Code",
+  "startupScene": "Scene",
+  "scenes": ["Scene", "Calyx Center", "Firstbloom", "Wet Crown", "Strangler Ward", "Fallen Petal", "Dead Head", "Thornwood"],
+  "textures": { "maxTextureSize": 2048, "generateMipmaps": true },
+  "audio": { "format": "Auto", "autoWavUpToSeconds": 3, "channels": "Same as source", "maxSampleRateHz": 44100 },
+  "physics": { "rateHz": 50 }
+}
