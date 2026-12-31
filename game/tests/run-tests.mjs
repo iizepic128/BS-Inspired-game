@@ -832,28 +832,40 @@ check("strangler ward: cutting the load-bearing strangler brings the stall roof 
   expect(g.run.flags["strangler-ward.stall"] && roof.y < 1.5, `${msg} / roof at ${fmt(roof)}`);
 });
 
-check("dead head: the fallen trunk rolls out unfused, holds fused", () => {
-  const g = enterAt("dead-head", [-7, 0.05, -12.5], 0);
+check("dead head: the hanging root span knits only to the living root knot", () => {
+  const g = enterAt("dead-head", [0.2, 12.05, 27.5], Math.PI);
+  run(g, 0.5);
+  g.run.resin = 3;
+  const s = ent(g, "dh-span").piece.pos;
+  lookAt(g.player, s[0], s[1], s[2]);
+  const a = g.fork.tap();
+  expect(g.fork.seated?.entity === ent(g, "dh-span"), `sample: ${a} at ${fmt(g.player.position)}`);
+  lookAt(g.player, 1.1, 12.6, 27.4);
+  const b = g.fork.tap();
+  expect(g.world.entities.get("dh-span-knit"), `knit: ${b}`);
+});
+
+check("dead head: the fallen trunk rolls out unfused, holds once fused to the root way, and leads to the Last Garden", () => {
+  const g = enterAt("dead-head", [0, 12.05, 15.5], Math.PI);
   run(g, 1);
   let fell = false;
-  run(g, 4, () => { if (g.player.events.length) fell = true; return g.player.position.z > -21 && !fell ? { forward: 1, jump: true } : {}; });
-  expect(fell, `crossed an unfused trunk to ${fmt(g.player.position)}`);
-  const g2 = enterAt("dead-head", [-7, 0.05, -12.5], 0);
+  run(g, 4, () => { if (g.player.events.length) fell = true; return g.player.position.z > 6 && !fell ? { forward: 1, jump: true } : {}; });
+  expect(fell || g.player.position.y < 11, `crossed an unfused trunk to ${fmt(g.player.position)}`);
+  const g2 = enterAt("dead-head", [0, 12.05, 14.2], Math.PI);
   run(g2, 1);
   g2.run.resin = 3;
   const t = ent(g2, "dh-trunk").body.translation();
-  lookAt(g2.player, t.x, t.y + 0.3, -13.8); g2.fork.tap();
-  lookAt(g2.player, -7.5, 0, -13.2); const fused = g2.fork.tap();
-  expect(ent(g2, "dh-trunk").body.isFixed(), `fuse: ${fused}`);
+  lookAt(g2.player, t.x, t.y + 0.1, 12.4); const a = g2.fork.tap();
+  lookAt(g2.player, 0.6, 12.0, 13.6); const fused = g2.fork.tap();
+  expect(ent(g2, "dh-trunk").body.isFixed(), `fuse: ${a} / ${fused}`);
   run(g2, 0.2);
-  face(g2.player, -7, -21);
   let fell2 = false;
-  run(g2, 4, () => { if (g2.player.events.length) fell2 = true; return g2.player.position.z > -21 && !fell2 ? { forward: 1, jump: true } : {}; });
-  expect(!fell2 && g2.player.position.z < -20.5, `fused trunk: ${fmt(g2.player.position)}`);
+  run(g2, 5, () => { if (g2.player.events.length) fell2 = true; g2.run.noteStrand(g2.player.position); face(g2.player, 0, 5); return g2.player.position.z > 5.5 && !fell2 ? { forward: 1, jump: true } : {}; });
+  expect(!fell2 && g2.player.position.z < 6 && g2.run.state.goals?.["dead-head"], `fused trunk: ${fmt(g2.player.position)}`);
 });
 
-check("dead head: Drain is learned in the Last Garden; drained plants brown for good", () => {
-  const g = enterAt("dead-head", [-1, 0.05, -27.4], 0);
+check("dead head: Drain is learned at the withered ring; drained plants brown for good", () => {
+  const g = enterAt("dead-head", [0, 12.05, 6.5], Math.PI);
   run(g, 0.5);
   g.run.health = 40;
   expect(g.run.store(ent(g, "dh-plant-1")) === null, "drained before learning");
