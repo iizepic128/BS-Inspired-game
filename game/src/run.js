@@ -224,6 +224,7 @@ export class Run {
 
   // Flags raised by grafts, cuts and diverts that a district's story listens for.
   noteFlag(flag) {
+    if (this.world.level.id === "strangler-ward") return this.swNote(flag);
     if (this.world.level.id !== "wet-crown") return;
     const w = this.wc();
     if (flag === "wcGrove" && !w.groveOpen) { this.wcMark("groveOpen"); this.events.push({ type: "toast", text: "The old grove path holds. Word moves along the terraces faster than you do" }); }
@@ -232,6 +233,7 @@ export class Run {
   }
 
   actPrompt(id) {
+    if (this.world.level.id === "strangler-ward") return this.swPrompt(id);
     const w = this.wc(), K = "E · ";
     if (id === "listen") return this.knows.trace ? `${K}Listen through the root again` : "Listening root - it hums, but the fork cannot read it yet (the Fallen Petal stump teaches Trace)";
     if (w.done) return "";
@@ -252,6 +254,7 @@ export class Run {
   }
 
   act(entity) {
+    if (this.world.level.id === "strangler-ward") return this.swAct(entity);
     const id = entity.piece.act, w = this.wc();
     if (id === "listen") return this.knows.trace ? "The root's hum settles into the tines. Trace reads every cut strand around you." : "The root hums through the tines, but the fork cannot read it yet. In the Fallen Petal they say a stump still remembers every cut strand.";
     if (w.done) return "";
@@ -288,6 +291,78 @@ export class Run {
     this.events.push({ type: "card", title: "THE MONSOON BREAKS", lines: [...lines.flatMap(l => [l, ""]), "Calyx remembers what you changed."] });
     this.events.push({ type: "objective-done" });
     return "You wait out the monsoon at the board.";
+  }
+
+  // --- Spark's StranglerWardDirector: reach the Ward Ledger House by any route; the records end the slice ---
+  sw() { return (this.state.sw = this.state.sw ?? { gateOpen: false, stair: false, door: false, cistern: false, weaver: false, mirror: false, survey: false, done: false }); }
+  swRefresh() {
+    const s = this.sw(), box = on => (on ? "[x] " : "[ ] ");
+    this.events.push({ type: "objective", title: "Reach the Ward Ledger House",
+      detail: `Optional: ${box(s.weaver)}free the weaver   ${box(s.mirror)}clear the signal mirror   ${box(s.survey)}cut the survey bridge` });
+  }
+  swOpenGate(msg) {
+    const s = this.sw();
+    if (s.gateOpen) return;
+    s.gateOpen = true;
+    this.world.removePiece("sw-gate"); this.markGone("sw-gate");
+    this.events.push({ type: "toast", text: msg });
+  }
+  swNote(flag) {
+    const s = this.sw(), toast = text => this.events.push({ type: "toast", text });
+    if (flag === "swStair" && !s.stair) { s.stair = true; toast("The strangler curtain drops away from the market stair"); }
+    if (flag === "swDoor" && !s.door) { s.door = true; toast("The root seal parts. The archive's front door stands open for the first time in years"); }
+    if (flag === "swWeaver" && !s.weaver) { s.weaver = true; toast("The creeper falls from the weaver's door"); this.swRefresh(); }
+    if (flag === "swSurvey" && !s.survey) { s.survey = true; toast("The survey bridge drops into the gorge. No one marks this ward \"spent\" this season"); this.swRefresh(); }
+    if (flag === "swCistern" && !s.cistern) s.cistern = true;
+    if (flag === "swMirror" && !s.mirror) {
+      s.mirror = true;
+      // the guard leaves his post to look: he walks off the causeway, toward the market
+      const guard = this.world.entities.get("sw-guard");
+      if (guard) {
+        const piece = { ...guard.piece, pos: [guard.piece.pos[0] - 6, guard.piece.pos[1], guard.piece.pos[2] + 9] };
+        this.world.removePiece("sw-guard"); this.world.addPiece(piece);
+        this.world.events.push({ type: "added", entity: this.world.entities.get("sw-guard") });
+      }
+      this.swOpenGate("The mirror flares across the square. The causeway guard leaves his post to look");
+      this.swRefresh();
+    }
+  }
+  swPrompt(id) {
+    const s = this.sw(), K = "E · ";
+    if (s.done) return "";
+    if (id === "gate") {
+      if (s.gateOpen) return "";
+      return this.state.wc?.hasPass ? `${K}Show the crew pass at the causeway gate` : "Causeway gate - crew pass holders only. The guard watches the square.";
+    }
+    if (id === "records") return `${K}Read the Wet Crown records`;
+    return "";
+  }
+  swAct(entity) {
+    const id = entity.piece.act, s = this.sw();
+    if (s.done) return "";
+    if (id === "gate") {
+      if (s.gateOpen) return "";
+      if (this.state.wc?.hasPass) { this.swOpenGate("The guard squints at the pass and waves you through"); return "The guard squints at the pass and waves you through"; }
+      this.events.push({ type: "refused" });
+      return "No pass. The guard keeps his eyes on the square";
+    }
+    if (id === "records") return this.swFinish();
+    return "";
+  }
+  swFinish() {
+    const s = this.sw(), w = this.state.wc ?? {};
+    s.done = true;
+    const lines = ["The Wet Crown file was drafted two Turnings ago. The consent list was printed before the notice went up - your brother's signature traced from his ration ledger."];
+    if (s.weaver) lines.push("The weaver's family is on the next list. So is the rest of this market.");
+    if (s.mirror) lines.push("Your signal drew half the ward to the archive steps. They saw you come out with the file.");
+    if (s.survey) lines.push("Without the survey, the Strangler Ward cannot be marked spent this season.");
+    const behind = [w.groveOpen && "families in the grove", w.exposed && "proof on the board", w.wrecked && "a wrecked winch", w.watered && "a flooded lane", w.gangwayCut && "a cut gangway"].filter(Boolean);
+    if (behind.length) lines.push(`Behind you in the Wet Crown: ${behind.join(", ")}.`);
+    this.state.goals = this.state.goals ?? {};
+    this.state.goals["strangler-ward"] = this.state.goals["strangler-ward"] ?? true;
+    this.events.push({ type: "card", title: "THE TURNING ARCHIVE", lines: lines.flatMap((l, i) => (i ? ["", l] : [l])) });
+    this.events.push({ type: "objective-done" });
+    return "You open the Wet Crown file.";
   }
 
   rideGondola(entity) {

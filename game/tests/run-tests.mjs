@@ -797,39 +797,76 @@ check("every district: Mara arrives standing, and the gate back to Calyx Center 
   }
 });
 
-check("strangler ward: the mirror draws the guard off the causeway", () => {
-  const g = enterAt("strangler-ward", [0, 0.05, -8]);
+const swWalk = (g, x, z, t) => run(g, t, () => { g.run.noteStrand(g.player.position); const p = g.player.position; if (Math.hypot(p.x - x, p.z - z) < 0.35) return {}; face(g.player, x, z); return { forward: 1 }; });
+
+check("strangler ward: the causeway gate holds without a pass; clearing the signal mirror draws the guard off", () => {
+  const g = enterAt("strangler-ward", [0.8, 12.05, 6.2], Math.PI);
   run(g, 0.5);
-  climbTo(g, 0, -16, 3);
-  expect(g.player.position.z > -11.5, `walked through the guard to ${fmt(g.player.position)}`);
-  g.run.use(ent(g, "sw-mirror"));
-  run(g, 0.1);
-  climbTo(g, 0, -16, 3);
-  expect(g.player.position.z < -15, `still blocked at ${fmt(g.player.position)}`);
+  expect(/no pass/i.test(g.run.use(ent(g, "sw-gate"))) && ent(g, "sw-gate").body, "gate opened without a pass");
+  swWalk(g, 0, -5, 3);
+  expect(g.player.position.z > 2.5, `walked through the gate to ${fmt(g.player.position)}`);
+  g.run.knows.prune = true; g.run.resin = 3;
+  g.player.body.setTranslation({ x: 4.4, y: 12.95, z: 11.8 }, true); run(g, 0.3);
+  lookAt(g.player, 4.4, 14.1, 13.25);
+  const cut = g.fork.prune();
+  expect(g.run.state.sw?.mirror && !ent(g, "sw-gate")?.body, `mirror: ${cut}`);
+  g.player.body.setTranslation({ x: 0.8, y: 12.95, z: 6.2 }, true); run(g, 0.3);
+  swWalk(g, 0.6, -5, 4); swWalk(g, 0, -20, 6); swWalk(g, -2, -26, 3);
+  expect(g.run.state.goals?.["strangler-ward"] === "civic", `goal: ${JSON.stringify(g.run.state.goals)} at ${fmt(g.player.position)}`);
 });
 
-check("strangler ward: Divert drains the cistern walk", () => {
-  const g = enterAt("strangler-ward", [7, 0.05, -7]);
+check("strangler ward: a crew pass from the Wet Crown opens the causeway gate", () => {
+  const g = enterAt("strangler-ward", [0.8, 12.05, 6.2], Math.PI);
+  run(g, 0.5);
+  g.run.state.wc = { hasPass: true };
+  const msg = g.run.use(ent(g, "sw-gate"));
+  expect(!ent(g, "sw-gate")?.body && /pass/i.test(msg), `gate: ${msg}`);
+});
+
+check("strangler ward: prune the market stair curtain and the archive's root seal to reach the yard", () => {
+  const g = enterAt("strangler-ward", [8.0, 12.05, -0.4], Math.PI);
+  run(g, 0.5);
+  g.run.knows.prune = true; g.run.resin = 4;
+  lookAt(g.player, 8, 13.2, -2);
+  g.fork.prune();
+  expect(g.run.state.sw?.stair, "stair curtain still up");
+  swWalk(g, 8, -19.9, 7);
+  lookAt(g.player, 8, 13.2, -21.6);
+  g.fork.prune();
+  expect(g.run.state.sw?.door, `root seal still up at ${fmt(g.player.position)}`);
+  swWalk(g, 8, -24, 2); swWalk(g, -2, -27, 4);
+  expect(g.run.state.goals?.["strangler-ward"] === "root", `goal: ${JSON.stringify(g.run.state.goals)} at ${fmt(g.player.position)}`);
+});
+
+check("strangler ward: Divert drains the cistern walk to the archive's west door; the records end the slice", () => {
+  const g = enterAt("strangler-ward", [-10.6, 12.05, 4.2], Math.PI);
   run(g, 0.5);
   g.run.knows.divert = true; g.run.resin = 6;
-  climbTo(g, 7, -14, 3);
-  expect(g.player.position.z > -10, "walked through the flood");
-  g.run.sample = { from: "sw-cistern", name: "Cistern" };
+  swWalk(g, -11.5, -6, 3);
+  expect(g.player.position.z > 1.5, "walked through the flood");
+  g.run.use(ent(g, "sw-cistern"));
   const msg = g.run.use(ent(g, "sw-channel"));
   run(g, 0.1);
-  climbTo(g, 7, -14, 3);
-  expect(g.player.position.z < -13, `${msg} / still blocked at ${fmt(g.player.position)}`);
+  expect(g.run.state.sw?.cistern, `divert: ${msg}`);
+  swWalk(g, -11.5, -21, 8); swWalk(g, -4, -28, 4);
+  expect(g.run.state.goals?.["strangler-ward"] === "cistern", `goal: ${JSON.stringify(g.run.state.goals)} at ${fmt(g.player.position)}`);
+  g.run.use(ent(g, "sw-records"));
+  expect(g.run.events.some(e => e.type === "card" && e.title === "THE TURNING ARCHIVE"), "no archive card");
 });
 
-check("strangler ward: cutting the load-bearing strangler brings the stall roof down", () => {
-  const g = enterAt("strangler-ward", [2.8, 0.05, -29.2], 0);
+check("strangler ward: freeing the weaver and cutting the survey bridge are optional, and drop the bridge", () => {
+  const g = enterAt("strangler-ward", [-2.2, 12.05, 11.6], 0);
   run(g, 0.5);
-  g.run.knows.prune = true;
-  lookAt(g.player, 2.8, 1.2, -31.4);
-  const msg = g.fork.prune();
+  g.run.knows.prune = true; g.run.resin = 4;
+  lookAt(g.player, -2.2, 13.0, 13.35);
+  g.fork.prune();
+  expect(g.run.state.sw?.weaver, "weaver not freed");
+  g.player.body.setTranslation({ x: 10.0, y: 12.95, z: 1.6 }, true); run(g, 0.3);
+  lookAt(g.player, 11.2, 12.8, 1.6);
+  g.fork.prune();
   run(g, 2);
-  const roof = ent(g, "sw-stall-roof").body.translation();
-  expect(g.run.flags["strangler-ward.stall"] && roof.y < 1.5, `${msg} / roof at ${fmt(roof)}`);
+  const deck = ent(g, "sw-survey-deck").body?.translation();
+  expect(g.run.state.sw?.survey && (!deck || deck.y < 11), `survey: ${deck && fmt(deck)}`);
 });
 
 check("dead head: the hanging root span knits only to the living root knot", () => {
